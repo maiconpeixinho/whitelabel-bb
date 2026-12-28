@@ -9,7 +9,9 @@ import type { SiteConfig } from "../schema.ts";
 export const qcJobsiteRentalsConfig: SiteConfig = {
 	slug: "qcjobsiterentals",
 	workerName: "qcjobsiterentals",
+	primaryDomain: "qcjobsiterentals.com",
 	customDomains: ["qcjobsiterentals.com", "www.qcjobsiterentals.com"],
+	lastModified: "2026-12-28",
 
 	brand: {
 		name: "QC Jobsite Rentals",

@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
 			compatibilityDate: "2026-12-17",
 			entrypoint,
 			assets: {
-				runWorkerFirst: ["/api/*"],
+				runWorkerFirst: true,
 			},
 			domains: site.customDomains?.length ? site.customDomains : undefined,
 			observability: {
@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
 				issues: { enabled: true },
 			},
 			env: {
+				ASSETS: bindings.assets(),
 				DB: bindings.d1({
 					id: SHARED_D1_DATABASE_ID,
 					name: SHARED_D1_DATABASE_NAME,

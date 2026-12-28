@@ -1,4 +1,7 @@
 import { env } from "cloudflare:workers";
+import { getSiteConfig } from "../sites/registry.ts";
+import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml } from "./seo/machine-readable.ts";
+import { resolvePrimaryDomain } from "./seo/structured-data.ts";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -36,6 +39,20 @@ function jsonResponse(data: ApiResponse, status = 200): Response {
 		headers: {
 			"content-type": "application/json; charset=utf-8",
 			"cache-control": "no-store",
+		},
+	});
+}
+
+function textResponse(
+	body: string,
+	contentType: string,
+	cacheControl = "public, max-age=3600",
+): Response {
+	return new Response(body, {
+		status: 200,
+		headers: {
+			"content-type": contentType,
+			"cache-control": cacheControl,
 		},
 	});
 }
@@ -263,8 +280,34 @@ export default {
 	async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url);
 		const { pathname } = url;
+		const site = getSiteConfig(env.SITE_SLUG);
+		const primaryDomain = resolvePrimaryDomain(site);
+
+		// Enforce canonical apex host: redirect https://www.<domain><path><query> -> https://<domain><path><query>
+		if (primaryDomain && url.hostname.toLowerCase() === `www.${primaryDomain}`) {
+			const target = `https://${primaryDomain}${url.pathname}${url.search}`;
+			return new Response(null, {
+				status: 301,
+				headers: {
+					location: target,
+					"cache-control": "public, max-age=86400",
+				},
+			});
+		}
 
 		try {
+			if (pathname === "/robots.txt" && (request.method === "GET" || request.method === "HEAD")) {
+				return textResponse(buildRobotsTxt(site, url.origin), "text/plain; charset=utf-8");
+			}
+
+			if (pathname === "/sitemap.xml" && (request.method === "GET" || request.method === "HEAD")) {
+				return textResponse(buildSitemapXml(site, url.origin), "application/xml; charset=utf-8");
+			}
+
+			if (pathname === "/llms.txt" && (request.method === "GET" || request.method === "HEAD")) {
+				return textResponse(buildLlmsTxt(site, url.origin), "text/markdown; charset=utf-8");
+			}
+
 			if (pathname === "/api/health" && request.method === "GET") {
 				return jsonResponse({ ok: true, siteSlug: env.SITE_SLUG }, 200);
 			}
@@ -286,9 +329,13 @@ export default {
 				return jsonResponse({ ok: false, error: "Not found." }, 404);
 			}
 
+			if (env.ASSETS) {
+				return await env.ASSETS.fetch(request);
+			}
+
 			return new Response("Not found", { status: 404 });
 		} catch (error) {
-			console.error("Worker API error", {
+			console.error("Worker error", {
 				pathname,
 				method: request.method,
 				message: error instanceof Error ? error.message : String(error),

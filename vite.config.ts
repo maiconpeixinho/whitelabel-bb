@@ -1,34 +1,54 @@
 import workersLint from "@cloudflare/oxlint-config/vite-plus";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { defineConfig } from "vite-plus";
+import { LandingPage } from "./shared/ui/LandingPage.tsx";
 import { getSiteConfig, resolveSiteSlug } from "./sites/registry.ts";
-import { renderHeadMeta, renderPageBody } from "./src/render/page.ts";
+import { renderHeadMeta } from "./src/seo/head.ts";
 
-function smokeTestSiteHtmlPlugin() {
+const VIRTUAL_SITE_CONFIG_ID = "virtual:site-config";
+const RESOLVED_VIRTUAL_SITE_CONFIG_ID = `\0${VIRTUAL_SITE_CONFIG_ID}`;
+
+function smokeTestSiteSsgPlugin() {
 	let activeMode: string | undefined;
 
 	return {
-		name: "smoke-test-site-html",
+		name: "smoke-test-site-ssg",
 		configResolved(config: { mode?: string }) {
 			activeMode = config.mode;
+		},
+		resolveId(id: string): string | null {
+			if (id === VIRTUAL_SITE_CONFIG_ID) {
+				return RESOLVED_VIRTUAL_SITE_CONFIG_ID;
+			}
+			return null;
+		},
+		load(id: string): string | null {
+			if (id === RESOLVED_VIRTUAL_SITE_CONFIG_ID) {
+				const slug = resolveSiteSlug(activeMode);
+				const site = getSiteConfig(slug);
+				return `export const siteConfig = ${JSON.stringify(site)};`;
+			}
+			return null;
 		},
 		transformIndexHtml(html: string): string {
 			const slug = resolveSiteSlug(activeMode);
 			const site = getSiteConfig(slug);
-			return html
-				.replace("<!--SITE_HEAD-->", renderHeadMeta(site))
-				.replace("<!--SITE_BODY-->", renderPageBody(site));
+			const headHtml = renderHeadMeta(site);
+			const appHtml = renderToString(createElement(LandingPage, { site }));
+			return html.replace("<!--SITE_HEAD-->", headHtml).replace("<!--SITE_APP-->", appHtml);
 		},
 	};
 }
 
 export default defineConfig({
-	plugins: [smokeTestSiteHtmlPlugin(), cloudflare()],
+	plugins: [smokeTestSiteSsgPlugin(), cloudflare()],
 	fmt: { useTabs: true },
 	lint: {
 		extends: [workersLint],
 		env: workersLint.env,
-		ignorePatterns: [...workersLint.ignorePatterns, "client/**"],
+		ignorePatterns: [...workersLint.ignorePatterns, "client/**", "shared/**"],
 		options: { typeAware: true, typeCheck: true },
 		overrides: [
 			{

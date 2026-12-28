@@ -22,6 +22,15 @@ Apply migrations to the shared D1 database:
 npx cf d1 migrations apply da65533d-76c8-4042-8410-8460fc12527e --dir ./migrations
 ```
 
+## Automatic SEO & AI-Answer (GEO) Outputs
+
+Every site defined in `sites/<slug>/site.config.ts` automatically gets:
+
+- **Build-time React SSG + client hydration:** `LandingPage` is pre-rendered with `renderToString` into `index.html` and hydrated via `hydrateRoot`, so non-JS crawlers read 100% of the page copy, specs, and FAQs.
+- **Canonical `www` → apex 301 redirect:** When `primaryDomain` is set in `site.config.ts`, requests to `https://www.<primaryDomain>` permanently redirect (`301`) to `https://<primaryDomain>` preserving path and query string.
+- **Auto-generated machine-readable endpoints:** `/robots.txt` (allowing major search & AI crawlers and disallowing `/api/`), `/sitemap.xml`, and `/llms.txt` generated directly from `site.config.ts`.
+- **JSON-LD structured data in `<head>`:** `LocalBusiness`/`Organization`, `Service` + `OfferCatalog` (with concrete equipment specs), and `FAQPage`.
+
 ## API Endpoints
 
 - `GET /api/health` — Returns `{ ok: true, siteSlug }`

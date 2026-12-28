@@ -40,8 +40,12 @@ export interface SiteConfig {
 	slug: string;
 	/** Cloudflare Worker name (used for `<workerName>.<subdomain>.workers.dev`). */
 	workerName: string;
+	/** Primary apex domain (e.g. `qcjobsiterentals.com`) used for canonical URLs, sitemaps, and `www` -> apex 301 redirects. */
+	primaryDomain?: string;
 	/** Optional custom domains to bind when ready (leave empty for free `*.workers.dev`). */
 	customDomains?: Array<string>;
+	/** ISO date (`YYYY-MM-DD`) used for `<lastmod>` in `/sitemap.xml`. */
+	lastModified?: string;
 
 	brand: {
 		name: string;
