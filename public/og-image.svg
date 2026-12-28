@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1120"/>
+  <g stroke="#1E293B" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect y="612" width="1200" height="18" fill="#F59E0B"/>
+  <rect x="76" y="72" width="64" height="64" rx="12" fill="#F59E0B"/>
+  <text x="108" y="116" text-anchor="middle" fill="#0B1120" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">QC</text>
+  <text x="160" y="104" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">QC Jobsite Rentals</text>
+  <text x="160" y="132" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="1.5">QCJOBSITERENTALS.COM · COMMERCIAL FLEET DISPATCH</text>
+  <text x="76" y="246" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800">Temporary Fencing,</text>
+  <text x="76" y="314" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800">Ground Protection Mats</text>
+  <text x="76" y="382" fill="#F59E0B" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800">&amp; Towable Light Towers.</text>
+  <text x="76" y="446" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="25">Turnkey jobsite delivery, setup, and haul-away — one coordinated dispatch.</text>
+  <rect x="76" y="492" width="286" height="58" rx="10" fill="#141D31" stroke="#334155" stroke-width="2"/>
+  <text x="100" y="528" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700">6'×12' / 8'×10' Fence</text>
+  <rect x="384" y="492" width="290" height="58" rx="10" fill="#141D31" stroke="#334155" stroke-width="2"/>
+  <text x="408" y="528" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700">4'×8' HDPE Mats</text>
+  <rect x="696" y="492" width="320" height="58" rx="10" fill="#141D31" stroke="#334155" stroke-width="2"/>
+  <text x="720" y="528" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700">30' LED Light Towers</text>
+</svg>

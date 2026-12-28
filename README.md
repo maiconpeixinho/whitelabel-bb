@@ -1,0 +1,106 @@
+# Smoke-Test Product Landing Pages (Cloudflare Workers + Static Assets + Shared D1)
+
+A $0, config-driven multi-site template for launching and comparing smoke-test product landing pages on Cloudflare. Every product site deploys as its own Worker + Static Assets bundle while writing leads and first-party funnel events into one shared Cloudflare D1 database (`smoke-test-leads`).
+
+## Current Sites
+
+| Site Slug          | Brand              | Domain                         | Worker Name        | Config File                             |
+| ------------------ | ------------------ | ------------------------------ | ------------------ | --------------------------------------- |
+| `qcjobsiterentals` | QC Jobsite Rentals | `https://qcjobsiterentals.com` | `qcjobsiterentals` | `sites/qcjobsiterentals/site.config.ts` |
+
+## Shared Cloudflare D1 Database
+
+- **Database name:** `smoke-test-leads`
+- **Database ID:** `da65533d-76c8-4042-8410-8460fc12527e`
+- **Migration:** `migrations/0001_init.sql`
+  - `leads` (`id`, `site_slug`, `email`, `equipment_interest`, `intent_note`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referrer`, `country`, `region`, `city`, `created_at`, `updated_at`)
+  - `events` (`id`, `site_slug`, `event_type`, `utm_source`, `utm_campaign`, `referrer`, `country`, `created_at`)
+
+Apply migrations to the shared D1 database:
+
+```bash
+npx cf d1 migrations apply da65533d-76c8-4042-8410-8460fc12527e --dir ./migrations
+```
+
+## API Endpoints
+
+- `GET /api/health` — Returns `{ ok: true, siteSlug }`
+- `POST /api/signup` — Validates email, silently ignores honeypot bots, captures `request.cf` city/region/country + UTMs + referrer, inserts into `leads`, returns `{ ok: true, leadId }`
+- `PATCH /api/signup/:id` — Updates optional post-signup `equipment_interest` chips and `intent_note`
+- `POST /api/event` — Records lightweight first-party analytics (`page_view`, `cta_click`, `signup_completed`)
+
+## Local Development, Checks & Deployment
+
+```bash
+# Run locally with Vite + Cloudflare Workers runtime
+npm run dev
+
+# Typecheck, lint, and format check
+npm run check
+
+# Run Worker runtime tests (Vitest + Cloudflare plugin)
+npm test
+
+# Deploy the default site (qcjobsiterentals)
+npm run deploy
+
+# Deploy a specific site by slug
+SITE_SLUG=qcjobsiterentals npm run deploy
+```
+
+## Querying Leads & Conversion Rates
+
+Run the included reporting script (uses authenticated `cf` CLI):
+
+```bash
+# Compare all smoke-test sites side by side
+./scripts/leads-report.sh
+
+# Filter to a single site
+./scripts/leads-report.sh qcjobsiterentals
+```
+
+Or run ad-hoc SQL directly via `cf`:
+
+```bash
+npx cf d1 query da65533d-76c8-4042-8410-8460fc12527e --sql \
+  "SELECT site_slug, utm_source, COUNT(*) AS leads FROM leads GROUP BY site_slug, utm_source ORDER BY leads DESC;"
+```
+
+## Adding a Second Smoke-Test Product Site
+
+1. Copy `sites/qcjobsiterentals/site.config.ts` to `sites/<new-slug>/site.config.ts`.
+2. Update `slug`, `workerName`, `customDomains`, `brand`, `seo`, `hero`, `equipmentSection`, `workflowSection`, `industriesSection`, `faqSection`, `footerCta`, and `legal` in that single file (and optionally set `analytics.posthogKey` or `analytics.clarityId`).
+3. Register the new config in `sites/registry.ts`:
+
+```ts
+import { myNewSiteConfig } from "./<new-slug>/site.config.ts";
+
+export const SITE_REGISTRY: Record<string, SiteConfig> = {
+	[qcJobsiteRentalsConfig.slug]: qcJobsiteRentalsConfig,
+	[myNewSiteConfig.slug]: myNewSiteConfig,
+};
+```
+
+4. Preview and deploy:
+
+```bash
+SITE_SLUG=<new-slug> npm run dev
+SITE_SLUG=<new-slug> npm run deploy
+```
+
+All leads and funnel events automatically tag `site_slug = '<new-slug>'` in the shared `smoke-test-leads` D1 database.
+
+## Attaching a Custom Domain Later
+
+When you register or transfer a domain onto Cloudflare DNS:
+
+1. Add the domain(s) to `customDomains` in `sites/<slug>/site.config.ts`:
+
+```ts
+customDomains: ["yourdomain.com", "www.yourdomain.com"],
+```
+
+2. Set `seo.canonicalUrl` to `"https://yourdomain.com"`.
+3. Redeploy with `SITE_SLUG=<slug> npm run deploy`. Cloudflare automatically provisions TLS certificates and routes the domain to the Worker.
+4. For inbound email (`hello@yourdomain.com`), enable **Cloudflare Email Routing** in that zone and forward to your inbox for $0.
