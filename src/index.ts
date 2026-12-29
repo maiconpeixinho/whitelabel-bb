@@ -4,7 +4,12 @@ import { queueLeadAlert } from "./lead-alert.ts";
 import { cleanEquipmentInterest, cleanString, validateLeadInput } from "./leads.ts";
 import type { LeadRecord } from "./leads.ts";
 import { renderNotFoundHtml } from "./not-found-html.ts";
-import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml } from "./seo/machine-readable.ts";
+import {
+	buildLlmsFullTxt,
+	buildLlmsTxt,
+	buildRobotsTxt,
+	buildSitemapXml,
+} from "./seo/machine-readable.ts";
 import { resolvePrimaryDomain } from "./seo/structured-data.ts";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,6 +52,8 @@ function jsonResponse(data: ApiResponse, status = 200): Response {
 		headers: {
 			"content-type": "application/json; charset=utf-8",
 			"cache-control": "no-store",
+			"x-robots-tag": "noindex, nofollow",
+			"x-content-type-options": "nosniff",
 		},
 	});
 }
@@ -61,6 +68,7 @@ function textResponse(
 		headers: {
 			"content-type": contentType,
 			"cache-control": cacheControl,
+			"x-content-type-options": "nosniff",
 		},
 	});
 }
@@ -180,6 +188,7 @@ async function serveNotFoundPage(
 		if (assetResponse.ok) {
 			const headers = new Headers(assetResponse.headers);
 			headers.set("cache-control", "no-store");
+			headers.set("x-robots-tag", "noindex, follow");
 			return new Response(request.method === "HEAD" ? null : assetResponse.body, {
 				status: 404,
 				headers,
@@ -192,6 +201,7 @@ async function serveNotFoundPage(
 		headers: {
 			"content-type": "text/html; charset=utf-8",
 			"cache-control": "no-store",
+			"x-robots-tag": "noindex, follow",
 		},
 	});
 }
@@ -472,6 +482,13 @@ export default {
 
 			if (pathname === "/llms.txt" && (request.method === "GET" || request.method === "HEAD")) {
 				return textResponse(buildLlmsTxt(site, url.origin), "text/markdown; charset=utf-8");
+			}
+
+			if (
+				pathname === "/llms-full.txt" &&
+				(request.method === "GET" || request.method === "HEAD")
+			) {
+				return textResponse(buildLlmsFullTxt(site, url.origin), "text/markdown; charset=utf-8");
 			}
 
 			if (pathname === "/api/health" && request.method === "GET") {

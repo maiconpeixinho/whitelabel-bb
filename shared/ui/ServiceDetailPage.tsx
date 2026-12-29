@@ -241,7 +241,10 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 				<section className="footer-cta-section" id="bottom-signup">
 					<div className="container footer-cta-inner">
 						<p className="eyebrow">REQUEST LOCAL AVAILABILITY</p>
-						<h2>Need {page.navLabel} on a Quad Cities jobsite?</h2>
+						<h2>
+							Need {page.navLabel} on a {site.serviceArea?.regionName ?? site.brand.regionLabel}{" "}
+							jobsite?
+						</h2>
 						<p className="footer-cta-sub">{site.footerCta.subheading}</p>
 						<div className="footer-signup-wrap">
 							<SignupWidget

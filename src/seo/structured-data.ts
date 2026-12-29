@@ -32,7 +32,7 @@ export function resolvePrimaryDomain(site: SiteConfig): string | null {
 	return null;
 }
 
-function resolveAbsoluteAssetUrl(assetPath: string, baseUrl: string): string {
+export function resolveAbsoluteAssetUrl(assetPath: string, baseUrl: string): string {
 	if (assetPath.startsWith("https://") || assetPath.startsWith("http://")) {
 		return assetPath;
 	}
@@ -40,8 +40,13 @@ function resolveAbsoluteAssetUrl(assetPath: string, baseUrl: string): string {
 	return `${baseUrl}${path}`;
 }
 
+const US_STATE_NAMES: Record<string, string> = {
+	IA: "Iowa",
+	IL: "Illinois",
+};
+
 export interface AreaServedPlace {
-	"@type": "City" | "AdministrativeArea";
+	"@type": "City" | "AdministrativeArea" | "State";
 	name: string;
 }
 
@@ -60,6 +65,10 @@ export function buildAreaServedList(site: SiteConfig): Array<AreaServedPlace> {
 			"@type": "AdministrativeArea",
 			name: site.serviceArea.regionName,
 		},
+		...site.serviceArea.states.map((stateCode) => ({
+			"@type": "State" as const,
+			name: US_STATE_NAMES[stateCode.toUpperCase()] ?? stateCode,
+		})),
 		...site.serviceArea.coreCities.map((city) => ({
 			"@type": "City" as const,
 			name: `${city.name}, ${city.state}`,
@@ -84,12 +93,48 @@ export interface OrganizationJsonLd {
 	slogan: string;
 	image: string;
 	logo?: string;
+	knowsAbout: Array<string>;
 	areaServed: Array<AreaServedPlace>;
 	contactPoint: {
 		"@type": "ContactPoint";
 		contactType: "sales";
 		email: string;
 		availableLanguage: Array<string>;
+		areaServed?: Array<string>;
+	};
+}
+
+export interface WebSiteJsonLd {
+	"@context": "https://schema.org";
+	"@type": "WebSite";
+	"@id": string;
+	url: string;
+	name: string;
+	description: string;
+	inLanguage: string;
+	publisher: {
+		"@id": string;
+	};
+}
+
+export interface WebPageJsonLd {
+	"@context": "https://schema.org";
+	"@type": "WebPage";
+	"@id": string;
+	url: string;
+	name: string;
+	description: string;
+	inLanguage: string;
+	isPartOf: {
+		"@id": string;
+	};
+	about: {
+		"@id": string;
+	};
+	dateModified?: string;
+	speakable: {
+		"@type": "SpeakableSpecification";
+		cssSelector: Array<string>;
 	};
 }
 
@@ -101,6 +146,7 @@ export interface ServiceJsonLd {
 	serviceType: string;
 	description: string;
 	url?: string;
+	image?: string;
 	provider: {
 		"@id": string;
 		"@type": "Organization";
@@ -108,6 +154,10 @@ export interface ServiceJsonLd {
 		url: string;
 	};
 	areaServed?: Array<AreaServedPlace>;
+	availableChannel?: {
+		"@type": "ServiceChannel";
+		serviceUrl: string;
+	};
 	additionalProperty?: Array<{
 		"@type": "PropertyValue";
 		name: string;
@@ -163,6 +213,8 @@ export interface FaqPageJsonLd {
 
 export type JsonLdDocument =
 	| OrganizationJsonLd
+	| WebSiteJsonLd
+	| WebPageJsonLd
 	| ServiceJsonLd
 	| BreadcrumbListJsonLd
 	| FaqPageJsonLd;
@@ -177,6 +229,8 @@ export function buildStructuredData(
 		? resolveAbsoluteAssetUrl(site.brand.logo.src, baseUrl)
 		: undefined;
 	const orgId = `${baseUrl}/#organization`;
+	const websiteId = `${baseUrl}/#website`;
+	const serviceId = `${baseUrl}/#rental-service`;
 	const areaServed = buildAreaServedList(site);
 
 	const organization: OrganizationJsonLd = {
@@ -190,23 +244,29 @@ export function buildStructuredData(
 		slogan: site.brand.tagline,
 		image: imageUrl,
 		...(logoUrl ? { logo: logoUrl } : null),
+		knowsAbout: [
+			"Jobsite equipment rental matching",
+			...site.equipmentSection.items.map((item) => item.name),
+		],
 		areaServed,
 		contactPoint: {
 			"@type": "ContactPoint",
 			contactType: "sales",
 			email: site.brand.contactEmail,
 			availableLanguage: ["English"],
+			...(site.serviceArea?.states.length ? { areaServed: site.serviceArea.states } : null),
 		},
 	};
 
 	const service: ServiceJsonLd = {
 		"@context": "https://schema.org",
 		"@type": "Service",
-		"@id": `${baseUrl}/#rental-service`,
+		"@id": serviceId,
 		name: `${site.brand.name} — ${site.brand.tagline}`,
 		serviceType: "Jobsite equipment rental matching",
 		description: site.seo.description,
 		url: `${baseUrl}/`,
+		image: imageUrl,
 		provider: {
 			"@id": orgId,
 			"@type": "Organization",
@@ -214,6 +274,10 @@ export function buildStructuredData(
 			url: `${baseUrl}/`,
 		},
 		areaServed,
+		availableChannel: {
+			"@type": "ServiceChannel",
+			serviceUrl: `${baseUrl}/#top-signup`,
+		},
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
 			name: `${site.brand.name} Jobsite Equipment Requests`,
@@ -250,7 +314,41 @@ export function buildStructuredData(
 		})),
 	};
 
-	return [organization, service, faqPage];
+	const website: WebSiteJsonLd = {
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"@id": websiteId,
+		url: `${baseUrl}/`,
+		name: site.brand.name,
+		description: site.seo.description,
+		inLanguage: "en-US",
+		publisher: {
+			"@id": orgId,
+		},
+	};
+
+	const webPage: WebPageJsonLd = {
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		"@id": `${baseUrl}/#webpage`,
+		url: `${baseUrl}/`,
+		name: site.seo.title,
+		description: site.seo.description,
+		inLanguage: "en-US",
+		isPartOf: {
+			"@id": websiteId,
+		},
+		about: {
+			"@id": serviceId,
+		},
+		...(site.lastModified ? { dateModified: site.lastModified } : null),
+		speakable: {
+			"@type": "SpeakableSpecification",
+			cssSelector: [".hero-copy h1", ".hero-sub", ".faq-item"],
+		},
+	};
+
+	return [organization, service, faqPage, website, webPage];
 }
 
 export function buildServicePageStructuredData(
@@ -260,7 +358,10 @@ export function buildServicePageStructuredData(
 ): Array<JsonLdDocument> {
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const pageUrl = `${baseUrl}/${page.slug}`;
+	const imageUrl = resolveAbsoluteAssetUrl(site.seo.ogImagePath, baseUrl);
 	const orgId = `${baseUrl}/#organization`;
+	const websiteId = `${baseUrl}/#website`;
+	const serviceId = `${pageUrl}#service`;
 	const areaServed = buildAreaServedList(site);
 
 	const breadcrumb: BreadcrumbListJsonLd = {
@@ -286,7 +387,7 @@ export function buildServicePageStructuredData(
 	const service: ServiceJsonLd = {
 		"@context": "https://schema.org",
 		"@type": "Service",
-		"@id": `${pageUrl}#service`,
+		"@id": serviceId,
 		name: page.hero.headline,
 		serviceType:
 			page.kind === "service-area"
@@ -294,6 +395,7 @@ export function buildServicePageStructuredData(
 				: page.navLabel,
 		description: page.seo.description,
 		url: pageUrl,
+		image: imageUrl,
 		provider: {
 			"@id": orgId,
 			"@type": "Organization",
@@ -301,6 +403,10 @@ export function buildServicePageStructuredData(
 			url: `${baseUrl}/`,
 		},
 		areaServed,
+		availableChannel: {
+			"@type": "ServiceChannel",
+			serviceUrl: `${pageUrl}#top-signup`,
+		},
 		additionalProperty: page.specsSection.rows.map((row) => ({
 			"@type": "PropertyValue",
 			name: row.label,
@@ -322,7 +428,28 @@ export function buildServicePageStructuredData(
 		})),
 	};
 
-	return [breadcrumb, service, faqPage];
+	const webPage: WebPageJsonLd = {
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		"@id": `${pageUrl}#webpage`,
+		url: pageUrl,
+		name: page.seo.title,
+		description: page.seo.description,
+		inLanguage: "en-US",
+		isPartOf: {
+			"@id": websiteId,
+		},
+		about: {
+			"@id": serviceId,
+		},
+		...(site.lastModified ? { dateModified: site.lastModified } : null),
+		speakable: {
+			"@type": "SpeakableSpecification",
+			cssSelector: [".hero-copy h1", ".hero-sub", ".faq-item"],
+		},
+	};
+
+	return [breadcrumb, service, faqPage, webPage];
 }
 
 export function serializeJsonLdForScript(doc: JsonLdDocument): string {

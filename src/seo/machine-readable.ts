@@ -1,15 +1,21 @@
 import type { SiteConfig } from "../../sites/schema.ts";
-import { resolveCanonicalBaseUrl } from "./structured-data.ts";
+import { resolveAbsoluteAssetUrl, resolveCanonicalBaseUrl } from "./structured-data.ts";
 
 const EXPLICIT_CRAWLERS = [
 	"Googlebot",
+	"Google-Extended",
 	"Bingbot",
 	"OAI-SearchBot",
 	"ChatGPT-User",
+	"GPTBot",
 	"PerplexityBot",
+	"Perplexity-User",
 	"Claude-SearchBot",
 	"ClaudeBot",
 	"Applebot",
+	"Amazonbot",
+	"Meta-ExternalAgent",
+	"DuckDuckBot",
 ] as const;
 
 function escapeXml(value: string): string {
@@ -36,9 +42,10 @@ export function buildRobotsTxt(site: SiteConfig, fallbackOrigin?: string): strin
 export function buildSitemapXml(site: SiteConfig, fallbackOrigin?: string): string {
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lastmod = site.lastModified ?? "2026-12-28";
+	const ogImageUrl = resolveAbsoluteAssetUrl(site.seo.ogImagePath, baseUrl);
 
-	const urlEntries: Array<{ loc: string; priority: string }> = [
-		{ loc: `${baseUrl}/`, priority: "1.0" },
+	const urlEntries: Array<{ loc: string; priority: string; imageLoc?: string }> = [
+		{ loc: `${baseUrl}/`, priority: "1.0", imageLoc: ogImageUrl },
 		...(site.servicePages ?? []).map((page) => ({
 			loc: `${baseUrl}/${page.slug}`,
 			priority: "0.9",
@@ -51,12 +58,20 @@ export function buildSitemapXml(site: SiteConfig, fallbackOrigin?: string): stri
 		`    <lastmod>${escapeXml(lastmod)}</lastmod>`,
 		"    <changefreq>weekly</changefreq>",
 		`    <priority>${entry.priority}</priority>`,
+		...(entry.imageLoc
+			? [
+					"    <image:image>",
+					`      <image:loc>${escapeXml(entry.imageLoc)}</image:loc>`,
+					`      <image:title>${escapeXml(site.brand.name)}</image:title>`,
+					"    </image:image>",
+				]
+			: []),
 		"  </url>",
 	]);
 
 	return [
 		'<?xml version="1.0" encoding="UTF-8"?>',
-		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
 		...xmlBlocks,
 		"</urlset>",
 		"",
@@ -141,10 +156,67 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 		...(site.servicePages ?? []).map(
 			(page) => `- [${page.navLabel}](${baseUrl}/${page.slug}): ${page.seo.title}`,
 		),
+		`- [Full LLM Knowledge Base](${baseUrl}/llms-full.txt): Complete specs, city details, use cases, and all page FAQs`,
 		`- [Sitemap](${baseUrl}/sitemap.xml): XML sitemap`,
 		`- [Robots](${baseUrl}/robots.txt): Search and AI crawler policy`,
 		"",
 	);
+
+	return lines.join("\n");
+}
+
+export function buildLlmsFullTxt(site: SiteConfig, fallbackOrigin?: string): string {
+	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
+	const lines: Array<string> = [
+		buildLlmsTxt(site, fallbackOrigin).trimEnd(),
+		"",
+		"---",
+		"",
+		"## Regional City & Corridor Details",
+		"",
+	];
+
+	if (site.serviceArea) {
+		for (const city of site.serviceArea.coreCities) {
+			lines.push(`### ${city.name}, ${city.state} — ${city.role}`, "", city.highlights, "");
+		}
+	}
+
+	if (site.servicePages && site.servicePages.length > 0) {
+		lines.push("## Detailed Service & Equipment Pages", "");
+
+		for (const page of site.servicePages) {
+			lines.push(
+				`### ${page.navLabel} (${baseUrl}/${page.slug})`,
+				"",
+				`**${page.hero.headline}**`,
+				"",
+				page.hero.answerSummary,
+				"",
+				`#### ${page.specsSection.heading}`,
+				"",
+				...page.specsSection.rows.map(
+					(row) => `- **${row.label}:** ${row.value}${row.note ? ` — ${row.note}` : ""}`,
+				),
+				"",
+				`#### ${page.useCasesSection.heading}`,
+				"",
+				...page.useCasesSection.items.map(
+					(item) => `- **${item.title}:** ${item.description} Typical order: ${item.typicalOrder}.`,
+				),
+				"",
+				`#### ${page.localDispatchSection.heading}`,
+				"",
+				page.localDispatchSection.body,
+				"",
+				...page.localDispatchSection.bullets.map((b) => `- ${b}`),
+				"",
+				`#### ${page.navLabel} FAQs`,
+				"",
+				...page.faqs.flatMap((faq) => [`**Q: ${faq.question}**`, "", faq.answer, ""]),
+			);
+		}
+	}
 
 	return lines.join("\n");
 }
