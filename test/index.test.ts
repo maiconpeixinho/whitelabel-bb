@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vite-plus/test";
-import { LandingPage } from "../shared/ui/LandingPage.tsx";
+import { SiteApp } from "../shared/ui/SiteApp.tsx";
 import { getSiteConfig } from "../sites/registry.ts";
 import { renderHeadMeta } from "../src/seo/head.ts";
 
@@ -37,15 +37,22 @@ const SCHEMA_STATEMENTS = [
 	)`,
 ];
 
+const EXPECTED_SERVICE_SLUGS = [
+	"temporary-fencing-rental",
+	"ground-protection-mats-rental",
+	"light-tower-rental",
+	"quad-cities-service-area",
+] as const;
+
 describe("smoke-test Worker SEO, GEO & redirects", () => {
 	it("301 redirects www.<domain> to canonical apex preserving path and query", async () => {
 		const response = await exports.default.fetch(
-			"https://www.qcjobsiterentals.com/quote?utm_source=google&utm_campaign=fence",
+			"https://www.qcjobsiterentals.com/temporary-fencing-rental?utm_source=google&utm_campaign=fence",
 			{ redirect: "manual" },
 		);
 		expect(response.status).toBe(301);
 		expect(response.headers.get("location")).toBe(
-			"https://qcjobsiterentals.com/quote?utm_source=google&utm_campaign=fence",
+			"https://qcjobsiterentals.com/temporary-fencing-rental?utm_source=google&utm_campaign=fence",
 		);
 	});
 
@@ -71,7 +78,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("Sitemap: https://qcjobsiterentals.com/sitemap.xml");
 	});
 
-	it("serves valid /sitemap.xml with canonical URL and lastmod", async () => {
+	it("serves valid /sitemap.xml listing homepage and all dedicated service pages", async () => {
 		const response = await exports.default.fetch("https://qcjobsiterentals.com/sitemap.xml");
 		expect(response.status).toBe(200);
 		expect(response.headers.get("content-type")).toBe("application/xml; charset=utf-8");
@@ -79,10 +86,13 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
 		expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
 		expect(xml).toContain("<loc>https://qcjobsiterentals.com/</loc>");
+		for (const slug of EXPECTED_SERVICE_SLUGS) {
+			expect(xml).toContain(`<loc>https://qcjobsiterentals.com/${slug}</loc>`);
+		}
 		expect(xml).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 	});
 
-	it("serves structured /llms.txt with brand, specs, process, FAQs, and contact", async () => {
+	it("serves structured /llms.txt with Quad Cities service area, dedicated pages, specs, and FAQs", async () => {
 		const response = await exports.default.fetch("https://qcjobsiterentals.com/llms.txt");
 		expect(response.status).toBe(200);
 		expect(response.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
@@ -90,6 +100,19 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("# QC Jobsite Rentals");
 		expect(text).toContain("https://qcjobsiterentals.com/");
 		expect(text).toContain("hello@qcjobsiterentals.com");
+		expect(text).toContain("Quad Cities (IA/IL)");
+		for (const city of [
+			"Davenport, IA",
+			"Bettendorf, IA",
+			"Moline, IL",
+			"Rock Island, IL",
+			"East Moline, IL",
+		]) {
+			expect(text).toContain(city);
+		}
+		for (const slug of EXPECTED_SERVICE_SLUGS) {
+			expect(text).toContain(`https://qcjobsiterentals.com/${slug}`);
+		}
 		expect(text).toContain("Temporary Chain-Link Fencing");
 		expect(text).toContain("HDPE Ground Protection Mats");
 		expect(text).toContain("Towable LED & Hybrid Light Towers");
@@ -97,21 +120,23 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("## Frequently Asked Questions");
 	});
 
-	it("pre-renders full React SSG HTML with official logo, icons, and valid JSON-LD structured data", () => {
+	it("pre-renders homepage SSG HTML with logo, Quad Cities coverage, links, and JSON-LD", () => {
 		const site = getSiteConfig("qcjobsiterentals");
-		const html = renderToString(createElement(LandingPage, { site }));
+		const html = renderToString(createElement(SiteApp, { site, pathname: "/" }));
 
 		expect(html).toContain(site.hero.headline.replaceAll("&", "&amp;"));
 		expect(html).toContain('srcSet="/brands/qcjobsiterentals/logo.webp"');
 		expect(html).toContain('src="/brands/qcjobsiterentals/logo.png"');
 		expect(html).toContain('src="/brands/qcjobsiterentals/logo-light.png"');
 		expect(html).toContain('alt="QC Jobsite Rentals"');
-		expect(html).toContain("Temporary Chain-Link Fencing");
-		expect(html).toContain("HDPE Ground Protection Mats");
-		expect(html).toContain("Towable LED &amp; Hybrid Light Towers");
-		expect(html).toContain("Send Scope &amp; Location");
-		expect(html).toContain("General &amp; Commercial Contractors");
-		expect(html).toContain("How fast can you deliver to an active jobsite?");
+		expect(html).toContain("Davenport");
+		expect(html).toContain("Bettendorf");
+		expect(html).toContain("Moline");
+		expect(html).toContain("Rock Island");
+		expect(html).toContain("East Moline");
+		for (const slug of EXPECTED_SERVICE_SLUGS) {
+			expect(html).toContain(`href="/${slug}"`);
+		}
 
 		const head = renderHeadMeta(site);
 		expect(head).toContain(
@@ -139,6 +164,14 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 			"@type": ["LocalBusiness", "Organization"],
 			email: "hello@qcjobsiterentals.com",
 			logo: "https://qcjobsiterentals.com/brands/qcjobsiterentals/logo.png",
+			areaServed: expect.arrayContaining([
+				{ "@type": "AdministrativeArea", name: "Quad Cities" },
+				{ "@type": "City", name: "Davenport, IA" },
+				{ "@type": "City", name: "Bettendorf, IA" },
+				{ "@type": "City", name: "Moline, IL" },
+				{ "@type": "City", name: "Rock Island, IL" },
+				{ "@type": "City", name: "East Moline, IL" },
+			]),
 		});
 
 		expect(docs[1]).toMatchObject({
@@ -147,9 +180,18 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 			hasOfferCatalog: {
 				"@type": "OfferCatalog",
 				itemListElement: expect.arrayContaining([
-					expect.objectContaining({ position: 1 }),
-					expect.objectContaining({ position: 2 }),
-					expect.objectContaining({ position: 3 }),
+					expect.objectContaining({
+						position: 1,
+						url: "https://qcjobsiterentals.com/temporary-fencing-rental",
+					}),
+					expect.objectContaining({
+						position: 2,
+						url: "https://qcjobsiterentals.com/ground-protection-mats-rental",
+					}),
+					expect.objectContaining({
+						position: 3,
+						url: "https://qcjobsiterentals.com/light-tower-rental",
+					}),
 				]),
 			},
 		});
@@ -164,6 +206,70 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 				}),
 			]),
 		});
+	});
+
+	it("pre-renders all 4 dedicated equipment and Quad Cities service-area pages with unique canonicals and JSON-LD", () => {
+		const site = getSiteConfig("qcjobsiterentals");
+		const pages = site.servicePages ?? [];
+		expect(pages.map((p) => p.slug)).toEqual([...EXPECTED_SERVICE_SLUGS]);
+
+		for (const page of pages) {
+			const html = renderToString(createElement(SiteApp, { site, pathname: `/${page.slug}` }));
+			expect(html).toContain(page.hero.headline.replaceAll("&", "&amp;"));
+			expect(html).toContain('aria-label="Breadcrumb"');
+			expect(html).toContain('data-signup-widget="hero"');
+
+			const head = renderHeadMeta(site, page);
+			expect(head).toContain(
+				`<link rel="canonical" href="https://qcjobsiterentals.com/${page.slug}" />`,
+			);
+			expect(head).toContain(
+				`<meta property="og:url" content="https://qcjobsiterentals.com/${page.slug}" />`,
+			);
+
+			const matches = Array.from(
+				head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+			);
+			expect(matches.length).toBe(3);
+
+			const docs: Array<unknown> = matches.map((match) => {
+				const parsed: unknown = JSON.parse(match[1]);
+				return parsed;
+			});
+
+			expect(docs[0]).toMatchObject({
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				itemListElement: [
+					{ position: 1, item: "https://qcjobsiterentals.com/" },
+					{ position: 2, name: page.navLabel, item: `https://qcjobsiterentals.com/${page.slug}` },
+				],
+			});
+
+			expect(docs[1]).toMatchObject({
+				"@context": "https://schema.org",
+				"@type": "Service",
+				url: `https://qcjobsiterentals.com/${page.slug}`,
+				areaServed: expect.arrayContaining([
+					{ "@type": "City", name: "Davenport, IA" },
+					{ "@type": "City", name: "Bettendorf, IA" },
+					{ "@type": "City", name: "Moline, IL" },
+					{ "@type": "City", name: "Rock Island, IL" },
+					{ "@type": "City", name: "East Moline, IL" },
+				]),
+			});
+
+			expect(docs[2]).toMatchObject({
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				mainEntity: expect.arrayContaining([
+					expect.objectContaining({
+						"@type": "Question",
+						name: page.faqs[0].question,
+					}),
+				]),
+			});
+		}
 	});
 });
 
@@ -212,15 +318,16 @@ describe("smoke-test Worker API", () => {
 		expect(row).toBeNull();
 	});
 
-	it("creates a lead and updates optional equipment chips + note via PATCH", async () => {
+	it("creates a lead with optional pre-tagged equipment_interest and updates via PATCH", async () => {
 		const createRes = await exports.default.fetch("https://qcjobsiterentals.com/api/signup", {
 			method: "POST",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({
 				email: "PM@ContractorCo.com",
+				equipment_interest: ["Temporary Fencing"],
 				utm_source: "google",
 				utm_medium: "cpc",
-				utm_campaign: "temp-fence-q1",
+				utm_campaign: "temp-fence-qc",
 				referrer: "https://www.google.com/",
 			}),
 		});
@@ -233,6 +340,11 @@ describe("smoke-test Worker API", () => {
 		expect(created.ok).toBe(true);
 		expect(created.leadId).toMatch(/^[0-9a-f-]{36}$/i);
 
+		const initialRow = await env.DB.prepare("SELECT equipment_interest FROM leads WHERE id = ?")
+			.bind(created.leadId)
+			.first<{ equipment_interest: string }>();
+		expect(initialRow?.equipment_interest).toBe("Temporary Fencing");
+
 		const patchRes = await exports.default.fetch(
 			`https://qcjobsiterentals.com/api/signup/${created.leadId}`,
 			{
@@ -240,7 +352,7 @@ describe("smoke-test Worker API", () => {
 				headers: { "content-type": "application/json" },
 				body: JSON.stringify({
 					equipment_interest: ["Temporary Fencing", "Light Towers"],
-					intent_note: "600 lf next month",
+					intent_note: "600 lf next month in Davenport",
 				}),
 			},
 		);
@@ -264,9 +376,9 @@ describe("smoke-test Worker API", () => {
 			site_slug: "qcjobsiterentals",
 			email: "pm@contractorco.com",
 			equipment_interest: "Temporary Fencing, Light Towers",
-			intent_note: "600 lf next month",
+			intent_note: "600 lf next month in Davenport",
 			utm_source: "google",
-			utm_campaign: "temp-fence-q1",
+			utm_campaign: "temp-fence-qc",
 		});
 	});
 

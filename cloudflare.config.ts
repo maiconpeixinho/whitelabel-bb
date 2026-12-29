@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
 			entrypoint,
 			assets: {
 				runWorkerFirst: true,
+				htmlHandling: "drop-trailing-slash",
 			},
 			domains: site.customDomains?.length ? site.customDomains : undefined,
 			observability: {

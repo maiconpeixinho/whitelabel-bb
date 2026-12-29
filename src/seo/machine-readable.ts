@@ -37,15 +37,27 @@ export function buildSitemapXml(site: SiteConfig, fallbackOrigin?: string): stri
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lastmod = site.lastModified ?? "2026-12-28";
 
+	const urlEntries: Array<{ loc: string; priority: string }> = [
+		{ loc: `${baseUrl}/`, priority: "1.0" },
+		...(site.servicePages ?? []).map((page) => ({
+			loc: `${baseUrl}/${page.slug}`,
+			priority: "0.9",
+		})),
+	];
+
+	const xmlBlocks = urlEntries.flatMap((entry) => [
+		"  <url>",
+		`    <loc>${escapeXml(entry.loc)}</loc>`,
+		`    <lastmod>${escapeXml(lastmod)}</lastmod>`,
+		"    <changefreq>weekly</changefreq>",
+		`    <priority>${entry.priority}</priority>`,
+		"  </url>",
+	]);
+
 	return [
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-		"  <url>",
-		`    <loc>${escapeXml(`${baseUrl}/`)}</loc>`,
-		`    <lastmod>${escapeXml(lastmod)}</lastmod>`,
-		"    <changefreq>weekly</changefreq>",
-		"    <priority>1.0</priority>",
-		"  </url>",
+		...xmlBlocks,
 		"</urlset>",
 		"",
 	].join("\n");
@@ -60,18 +72,43 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 		"",
 		`- Canonical URL: ${baseUrl}/`,
 		`- Dispatch & Quotes Email: ${site.brand.contactEmail}`,
-		`- Service Focus: ${site.brand.regionLabel}`,
+		`- Service Area: ${site.serviceArea ? `${site.serviceArea.shortLabel} — ${site.serviceArea.coreCities.map((c) => `${c.name}, ${c.state}`).join(", ")}` : site.brand.regionLabel}`,
 		`- Turnaround: ${site.brand.responseSla}`,
 		"",
-		"## Rental Equipment & Specifications",
-		"",
 	];
+
+	if (site.serviceArea) {
+		lines.push(
+			`## Service Area: ${site.serviceArea.shortLabel}`,
+			"",
+			site.serviceArea.dispatchSummary,
+			"",
+			`- **Core Cities:** ${site.serviceArea.coreCities.map((c) => `${c.name}, ${c.state}`).join(" · ")}`,
+			`- **Counties Covered:** ${site.serviceArea.counties.join(" · ")}`,
+			`- **Key Industrial Corridors:** ${site.serviceArea.corridors.join(" · ")}`,
+			"",
+		);
+	}
+
+	if (site.servicePages && site.servicePages.length > 0) {
+		lines.push(
+			"## Dedicated Equipment & Local Dispatch Pages",
+			"",
+			...site.servicePages.map(
+				(page) => `- [${page.navLabel}](${baseUrl}/${page.slug}): ${page.llmsSummary}`,
+			),
+			"",
+		);
+	}
+
+	lines.push("## Rental Equipment & Specifications", "");
 
 	for (const item of site.equipmentSection.items) {
 		lines.push(
 			`### ${item.name} (${item.category})`,
 			"",
 			item.summary,
+			...(item.pageSlug ? ["", `- **Dedicated Page:** ${baseUrl}/${item.pageSlug}`] : []),
 			"",
 			...item.specs.map((spec) => `- **${spec.label}:** ${spec.value}`),
 			`- **Scale / Availability:** ${item.availabilityTag}`,
@@ -100,6 +137,9 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 		"## Machine-Readable Resources",
 		"",
 		`- [Homepage](${baseUrl}/): Full equipment catalog, specs, and rate request form`,
+		...(site.servicePages ?? []).map(
+			(page) => `- [${page.navLabel}](${baseUrl}/${page.slug}): ${page.seo.title}`,
+		),
 		`- [Sitemap](${baseUrl}/sitemap.xml): XML sitemap`,
 		`- [Robots](${baseUrl}/robots.txt): Search and AI crawler policy`,
 		"",

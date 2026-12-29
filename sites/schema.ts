@@ -9,6 +9,8 @@ export interface EquipmentCard {
 	specs: Array<{ label: string; value: string }>;
 	idealFor: Array<string>;
 	availabilityTag: string;
+	/** Optional dedicated page slug (without leading slash), e.g. "temporary-fencing-rental" */
+	pageSlug?: string;
 }
 
 export interface WorkflowStep {
@@ -33,6 +35,86 @@ export interface LegalDocument {
 	title: string;
 	effectiveDate: string;
 	sections: Array<{ heading: string; body: string }>;
+}
+
+export interface ServiceAreaCity {
+	name: string;
+	state: string;
+	role: string;
+	highlights: string;
+}
+
+export interface ServiceAreaConfig {
+	regionName: string;
+	shortLabel: string;
+	states: Array<string>;
+	counties: Array<string>;
+	coreCities: Array<ServiceAreaCity>;
+	corridors: Array<string>;
+	dispatchSummary: string;
+	/** Optional dedicated service-area page slug (without leading slash) */
+	pageSlug?: string;
+}
+
+export type ServicePageKind = "equipment" | "service-area";
+
+export interface ServicePageSpecRow {
+	label: string;
+	value: string;
+	note?: string;
+}
+
+export interface ServicePageUseCase {
+	title: string;
+	description: string;
+	typicalOrder: string;
+}
+
+export interface ServicePageConfig {
+	/** URL slug without leading/trailing slash, e.g. "temporary-fencing-rental" */
+	slug: string;
+	kind: ServicePageKind;
+	/** Short label for breadcrumbs, nav links, and cross-links */
+	navLabel: string;
+	/** Optional equipment diagram shown in the hero card */
+	icon?: EquipmentIconId;
+	/** Optional default equipment_interest tag automatically sent on email form submit */
+	defaultEquipmentInterest?: string;
+	seo: {
+		title: string;
+		description: string;
+		ogTitle: string;
+		ogDescription: string;
+	};
+	hero: {
+		eyebrow: string;
+		headline: string;
+		/** Concise answer-first summary for busy PMs and AI search citations */
+		answerSummary: string;
+		ctaLabel: string;
+		highlights: Array<{ value: string; label: string }>;
+	};
+	specsSection: {
+		eyebrow: string;
+		heading: string;
+		subheading: string;
+		rows: Array<ServicePageSpecRow>;
+	};
+	useCasesSection: {
+		eyebrow: string;
+		heading: string;
+		subheading: string;
+		items: Array<ServicePageUseCase>;
+	};
+	localDispatchSection: {
+		eyebrow: string;
+		heading: string;
+		body: string;
+		bullets: Array<string>;
+	};
+	faqs: Array<FaqItem>;
+	/** Concise factual summary surfaced in /llms.txt */
+	llmsSummary: string;
 }
 
 export interface SiteConfig {
@@ -86,6 +168,12 @@ export interface SiteConfig {
 		canonicalUrl?: string;
 		twitterHandle?: string;
 	};
+
+	/** Optional regional service-area metadata used in homepage copy, JSON-LD `areaServed`, and `/llms.txt`. */
+	serviceArea?: ServiceAreaConfig;
+
+	/** Optional dedicated offering & local landing pages pre-rendered at build time as static HTML. */
+	servicePages?: Array<ServicePageConfig>;
 
 	analytics?: {
 		/** Optional PostHog project API key (phc_...) */

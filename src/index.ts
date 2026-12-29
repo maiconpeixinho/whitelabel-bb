@@ -167,6 +167,7 @@ async function handleSignupCreate(request: Request): Promise<Response> {
 	const siteSlug = env.SITE_SLUG;
 	const geo = extractCfGeo(request);
 
+	const equipmentInterest = cleanEquipmentInterest(body.equipment_interest);
 	const utmSource = cleanString(body.utm_source, 120);
 	const utmMedium = cleanString(body.utm_medium, 120);
 	const utmCampaign = cleanString(body.utm_campaign, 160);
@@ -177,15 +178,16 @@ async function handleSignupCreate(request: Request): Promise<Response> {
 
 	await env.DB.prepare(
 		`INSERT INTO leads (
-			id, site_slug, email,
+			id, site_slug, email, equipment_interest,
 			utm_source, utm_medium, utm_campaign, utm_term, utm_content,
 			referrer, country, region, city
-		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 	)
 		.bind(
 			leadId,
 			siteSlug,
 			email,
+			equipmentInterest,
 			utmSource,
 			utmMedium,
 			utmCampaign,
