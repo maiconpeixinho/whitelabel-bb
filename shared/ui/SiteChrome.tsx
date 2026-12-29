@@ -151,7 +151,13 @@ export function SignupWidget({
 	attributionRef,
 	defaultEquipmentInterest,
 }: SignupWidgetProps) {
+	const [name, setName] = useState("");
+	const [phone, setPhone] = useState("");
 	const [email, setEmail] = useState("");
+	const [jobsiteLocation, setJobsiteLocation] = useState("");
+	const [equipmentInterest, setEquipmentInterest] = useState(defaultEquipmentInterest ?? "");
+	const [jobTiming, setJobTiming] = useState("");
+	const [intentNote, setIntentNote] = useState("");
 	const [website, setWebsite] = useState("");
 	const [submitting, setSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -160,11 +166,11 @@ export function SignupWidget({
 	const [selectedChips, setSelectedChips] = useState<Array<string>>(
 		defaultEquipmentInterest ? [defaultEquipmentInterest] : [],
 	);
-	const [intentNote, setIntentNote] = useState("");
+	const [followUpNote, setFollowUpNote] = useState("");
 	const [savingFollowUp, setSavingFollowUp] = useState(false);
 	const [followUpStatus, setFollowUpStatus] = useState<string | null>(null);
 
-	const emailInputRef = useRef<HTMLInputElement>(null);
+	const nameInputRef = useRef<HTMLInputElement>(null);
 
 	async function persistFollowUp(chips: Array<string>, note: string): Promise<void> {
 		if (!leadId || leadId === "ignored") {
@@ -189,7 +195,7 @@ export function SignupWidget({
 				setFollowUpStatus(site.signupFollowUp.savedMessage);
 			}
 		} catch {
-			setFollowUpStatus("Could not save optional note right now—your email is already saved.");
+			setFollowUpStatus("Could not save optional note right now—your request is already saved.");
 		} finally {
 			setSavingFollowUp(false);
 		}
@@ -199,10 +205,47 @@ export function SignupWidget({
 		event.preventDefault();
 		setError(null);
 
-		const trimmed = email.trim();
-		if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
-			setError("Please enter a valid work or personal email address.");
-			emailInputRef.current?.focus();
+		const trimmedName = name.trim();
+		const trimmedPhone = phone.trim();
+		const trimmedEmail = email.trim();
+		const trimmedLocation = jobsiteLocation.trim();
+		const phoneDigits = trimmedPhone.replace(/\D/g, "");
+		const normalizedPhone =
+			phoneDigits.length === 11 && phoneDigits.startsWith("1") ? phoneDigits.slice(1) : phoneDigits;
+
+		if (!trimmedName || trimmedName.length < 2) {
+			setError("Please enter your name.");
+			nameInputRef.current?.focus();
+			return;
+		}
+
+		if (!trimmedPhone && !trimmedEmail) {
+			setError("Please enter a phone number or email address.");
+			return;
+		}
+
+		if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+			setError("Please enter a valid email address.");
+			return;
+		}
+
+		if (trimmedPhone && normalizedPhone.length !== 10) {
+			setError("Please enter a valid 10-digit phone number.");
+			return;
+		}
+
+		if (!trimmedLocation) {
+			setError("Please enter a jobsite ZIP code or city.");
+			return;
+		}
+
+		if (!equipmentInterest) {
+			setError("Please choose the equipment you need.");
+			return;
+		}
+
+		if (!jobTiming) {
+			setError("Please choose when the job starts.");
 			return;
 		}
 
@@ -212,9 +255,15 @@ export function SignupWidget({
 				method: "POST",
 				headers: { "content-type": "application/json" },
 				body: JSON.stringify({
-					email: trimmed,
+					name: trimmedName || undefined,
+					phone: trimmedPhone || undefined,
+					email: trimmedEmail || undefined,
+					jobsite_location: trimmedLocation,
+					job_timing: jobTiming,
+					equipment_interest: [equipmentInterest],
+					intent_note: intentNote.trim() || undefined,
+					consent: true,
 					website,
-					...(defaultEquipmentInterest ? { equipment_interest: [defaultEquipmentInterest] } : null),
 					...attributionRef.current,
 				}),
 			});
@@ -226,7 +275,7 @@ export function SignupWidget({
 			};
 
 			if (!response.ok || !data.ok) {
-				setError(data.error ?? "Unable to save your email. Please try again.");
+				setError(data.error ?? "Unable to save your request. Please try again.");
 				return;
 			}
 
@@ -245,12 +294,12 @@ export function SignupWidget({
 			? selectedChips.filter((item) => item !== chip)
 			: [...selectedChips, chip];
 		setSelectedChips(next);
-		void persistFollowUp(next, intentNote);
+		void persistFollowUp(next, followUpNote);
 	}
 
 	async function handleFollowUpSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		await persistFollowUp(selectedChips, intentNote);
+		await persistFollowUp(selectedChips, followUpNote);
 	}
 
 	return (
@@ -276,32 +325,119 @@ export function SignupWidget({
 							onChange={(event) => setWebsite(event.target.value)}
 						/>
 					</div>
-					<div className="signup-row">
-						<label className="sr-only" htmlFor={`email-${instanceId}`}>
-							Work email address
-						</label>
-						<input
-							ref={emailInputRef}
-							id={`email-${instanceId}`}
-							name="email"
-							type="email"
-							required
-							autoComplete="email"
-							inputMode="email"
-							placeholder={site.hero.emailPlaceholder}
-							className="signup-input"
-							value={email}
-							onChange={(event) => setEmail(event.target.value)}
-						/>
-						<button
-							type="submit"
-							className="btn-primary signup-submit"
-							data-submit-btn
-							disabled={submitting}
-						>
-							{submitting ? "Saving…" : ctaLabel}
-						</button>
+					<div className="signup-grid">
+						<div className="signup-field signup-field-span">
+							<label htmlFor={`name-${instanceId}`}>Name</label>
+							<input
+								ref={nameInputRef}
+								id={`name-${instanceId}`}
+								name="name"
+								type="text"
+								autoComplete="name"
+								placeholder={site.leadForm.namePlaceholder}
+								className="signup-input"
+								value={name}
+								onChange={(event) => setName(event.target.value)}
+							/>
+						</div>
+						<div className="signup-field">
+							<label htmlFor={`phone-${instanceId}`}>Phone</label>
+							<input
+								id={`phone-${instanceId}`}
+								name="phone"
+								type="tel"
+								autoComplete="tel"
+								inputMode="tel"
+								placeholder={site.leadForm.phonePlaceholder}
+								className="signup-input"
+								value={phone}
+								onChange={(event) => setPhone(event.target.value)}
+							/>
+						</div>
+						<div className="signup-field">
+							<label htmlFor={`email-${instanceId}`}>Email</label>
+							<input
+								id={`email-${instanceId}`}
+								name="email"
+								type="email"
+								autoComplete="email"
+								inputMode="email"
+								placeholder={site.leadForm.emailPlaceholder}
+								className="signup-input"
+								value={email}
+								onChange={(event) => setEmail(event.target.value)}
+							/>
+						</div>
+						<div className="signup-field">
+							<label htmlFor={`location-${instanceId}`}>Jobsite ZIP or city</label>
+							<input
+								id={`location-${instanceId}`}
+								name="jobsite_location"
+								type="text"
+								autoComplete="postal-code"
+								placeholder={site.leadForm.locationPlaceholder}
+								className="signup-input"
+								value={jobsiteLocation}
+								onChange={(event) => setJobsiteLocation(event.target.value)}
+							/>
+						</div>
+						<div className="signup-field">
+							<label htmlFor={`equipment-${instanceId}`}>Equipment needed</label>
+							<select
+								id={`equipment-${instanceId}`}
+								name="equipment_interest"
+								className="signup-input signup-select"
+								value={equipmentInterest}
+								onChange={(event) => setEquipmentInterest(event.target.value)}
+							>
+								<option value="">Select equipment</option>
+								{site.leadForm.equipmentOptions.map((option) => (
+									<option key={option} value={option}>
+										{option}
+									</option>
+								))}
+							</select>
+						</div>
+						<div className="signup-field signup-field-span">
+							<label htmlFor={`timing-${instanceId}`}>When the job starts</label>
+							<select
+								id={`timing-${instanceId}`}
+								name="job_timing"
+								className="signup-input signup-select"
+								value={jobTiming}
+								onChange={(event) => setJobTiming(event.target.value)}
+							>
+								<option value="">Select timing</option>
+								{site.leadForm.timingOptions.map((option) => (
+									<option key={option} value={option}>
+										{option}
+									</option>
+								))}
+							</select>
+						</div>
+						<div className="signup-field signup-field-span">
+							<label htmlFor={`note-${instanceId}`}>Optional note</label>
+							<textarea
+								id={`note-${instanceId}`}
+								name="intent_note"
+								rows={2}
+								maxLength={400}
+								placeholder={site.leadForm.notePlaceholder}
+								className="signup-input signup-textarea"
+								value={intentNote}
+								onChange={(event) => setIntentNote(event.target.value)}
+							/>
+						</div>
 					</div>
+					<button
+						type="submit"
+						className="btn-primary signup-submit"
+						data-submit-btn
+						disabled={submitting}
+					>
+						{submitting ? "Saving…" : ctaLabel}
+					</button>
+					<p className="signup-consent">{site.leadForm.consentText}</p>
 					{error ? (
 						<p className="signup-error" data-signup-error role="alert">
 							{error}
@@ -351,14 +487,14 @@ export function SignupWidget({
 								Optional city or project note
 							</label>
 							<input
-								id={`note-${instanceId}`}
+								id={`followup-note-${instanceId}`}
 								name="intent_note"
 								type="text"
 								maxLength={400}
 								placeholder={site.signupFollowUp.notePlaceholder}
 								className="followup-input"
-								value={intentNote}
-								onChange={(event) => setIntentNote(event.target.value)}
+								value={followUpNote}
+								onChange={(event) => setFollowUpNote(event.target.value)}
 							/>
 							<button
 								type="submit"
@@ -527,7 +663,7 @@ export function SiteHeader({ site, currentSlug, onCtaClick }: SiteHeaderProps) {
 					data-track-cta="header-cta"
 					onClick={onCtaClick}
 				>
-					Get Rates
+					Request Quote
 				</a>
 			</div>
 		</header>
@@ -584,6 +720,8 @@ export function SiteFooter({ site, onOpenModal }: SiteFooterProps) {
 						))}
 					</nav>
 				) : null}
+
+				<p className="footer-disclaimer">{site.disclaimer}</p>
 
 				<div className="footer-links">
 					<a href={`mailto:${site.brand.contactEmail}`}>{site.brand.contactEmail}</a>

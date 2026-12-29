@@ -96,6 +96,18 @@ function smokeTestSiteSsgPlugin() {
 				writeFileSync(join(outDir, "index.html"), pageHtml, "utf8");
 			}
 
+			const notFoundHead = renderHeadMeta(site, undefined, { notFound: true });
+			const notFoundApp = renderToString(
+				createElement(SiteApp, { site, pathname: "/page-not-found" }),
+			);
+			const notFoundHtml = replaceBetweenMarkers(
+				replaceBetweenMarkers(templateHtml, HEAD_START, HEAD_END, notFoundHead),
+				APP_START,
+				APP_END,
+				notFoundApp,
+			);
+			writeFileSync(join(options.dir, "404.html"), stripSsgMarkers(notFoundHtml), "utf8");
+
 			writeFileSync(indexPath, stripSsgMarkers(templateHtml), "utf8");
 		},
 	};

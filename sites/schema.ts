@@ -200,6 +200,26 @@ export interface SiteConfig {
 		};
 	};
 
+	leadForm: {
+		namePlaceholder: string;
+		phonePlaceholder: string;
+		emailPlaceholder: string;
+		locationPlaceholder: string;
+		notePlaceholder: string;
+		equipmentOptions: Array<string>;
+		timingOptions: Array<string>;
+		consentText: string;
+	};
+
+	notFound: {
+		title: string;
+		description: string;
+		heading: string;
+		body: string;
+	};
+
+	disclaimer: string;
+
 	signupFollowUp: {
 		confirmedTitle: string;
 		confirmedSubtitle: string;

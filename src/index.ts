@@ -1,9 +1,12 @@
 import { env } from "cloudflare:workers";
 import { getSiteConfig } from "../sites/registry.ts";
+import { queueLeadAlert } from "./lead-alert.ts";
+import { cleanEquipmentInterest, cleanString, validateLeadInput } from "./leads.ts";
+import type { LeadRecord } from "./leads.ts";
+import { renderNotFoundHtml } from "./not-found-html.ts";
 import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml } from "./seo/machine-readable.ts";
 import { resolvePrimaryDomain } from "./seo/structured-data.ts";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ALLOWED_EVENT_TYPES = new Set(["page_view", "cta_click", "signup_completed"]);
 const MAX_BODY_BYTES = 8 * 1024;
@@ -16,6 +19,11 @@ type ApiResponse =
 
 interface RawPayload {
 	email?: unknown;
+	name?: unknown;
+	phone?: unknown;
+	jobsite_location?: unknown;
+	job_timing?: unknown;
+	consent?: unknown;
 	website?: unknown;
 	company_url?: unknown;
 	equipment_interest?: unknown;
@@ -57,30 +65,14 @@ function textResponse(
 	});
 }
 
-function cleanString(value: unknown, maxLen: number): string | null {
-	if (typeof value !== "string") {
-		return null;
-	}
-	const trimmed = value.trim();
-	if (!trimmed) {
-		return null;
-	}
-	return trimmed.slice(0, maxLen);
-}
-
-function cleanEquipmentInterest(value: unknown): string | null {
-	if (Array.isArray(value)) {
-		const items = value
-			.filter((entry): entry is string => typeof entry === "string")
-			.map((entry) => entry.trim())
-			.filter(Boolean)
-			.slice(0, 10);
-		if (items.length === 0) {
-			return null;
-		}
-		return items.join(", ").slice(0, 500);
-	}
-	return cleanString(value, 500);
+function redirectResponse(location: string): Response {
+	return new Response(null, {
+		status: 301,
+		headers: {
+			location,
+			"cache-control": "public, max-age=86400",
+		},
+	});
 }
 
 async function readJsonObject(
@@ -145,7 +137,126 @@ function extractCfGeo(request: Request): {
 	};
 }
 
-async function handleSignupCreate(request: Request): Promise<Response> {
+function canonicalPathname(pathname: string): string | null {
+	if (pathname === "/index.html") {
+		return "/";
+	}
+	if (pathname.endsWith("/index.html")) {
+		const withoutIndex = pathname.slice(0, -"/index.html".length);
+		return withoutIndex || "/";
+	}
+	if (pathname.length > 1 && pathname.endsWith("/")) {
+		return pathname.replace(/\/+$/, "") || "/";
+	}
+	return null;
+}
+
+function isHtmlNavigation(request: Request, pathname: string): boolean {
+	if (request.method !== "GET" && request.method !== "HEAD") {
+		return false;
+	}
+	if (pathname.startsWith("/api/")) {
+		return false;
+	}
+	const lastSegment = pathname.split("/").pop() ?? "";
+	if (lastSegment.includes(".") && !lastSegment.endsWith(".html")) {
+		return false;
+	}
+	return true;
+}
+
+async function serveNotFoundPage(
+	request: Request,
+	url: URL,
+	site: ReturnType<typeof getSiteConfig>,
+): Promise<Response> {
+	if (env.ASSETS) {
+		const assetResponse = await env.ASSETS.fetch(
+			new Request(new URL("/404.html", url.origin), {
+				method: request.method,
+				headers: request.headers,
+			}),
+		);
+		if (assetResponse.ok) {
+			const headers = new Headers(assetResponse.headers);
+			headers.set("cache-control", "no-store");
+			return new Response(request.method === "HEAD" ? null : assetResponse.body, {
+				status: 404,
+				headers,
+			});
+		}
+	}
+
+	return new Response(request.method === "HEAD" ? null : renderNotFoundHtml(site), {
+		status: 404,
+		headers: {
+			"content-type": "text/html; charset=utf-8",
+			"cache-control": "no-store",
+		},
+	});
+}
+
+async function loadLead(leadId: string): Promise<LeadRecord | null> {
+	const row = await env.DB.prepare(
+		`SELECT id, site_slug, name, phone, email, jobsite_location, job_timing,
+		        equipment_interest, intent_note, consent_given, consent_at,
+		        utm_source, utm_medium, utm_campaign, utm_term, utm_content,
+		        referrer, country, region, city
+		 FROM leads WHERE id = ? AND site_slug = ?`,
+	)
+		.bind(leadId, env.SITE_SLUG)
+		.first<{
+			id: string;
+			site_slug: string;
+			name: string | null;
+			phone: string | null;
+			email: string | null;
+			jobsite_location: string | null;
+			job_timing: string | null;
+			equipment_interest: string | null;
+			intent_note: string | null;
+			consent_given: number | null;
+			consent_at: string | null;
+			utm_source: string | null;
+			utm_medium: string | null;
+			utm_campaign: string | null;
+			utm_term: string | null;
+			utm_content: string | null;
+			referrer: string | null;
+			country: string | null;
+			region: string | null;
+			city: string | null;
+		}>();
+
+	if (!row) {
+		return null;
+	}
+
+	return {
+		id: row.id,
+		siteSlug: row.site_slug,
+		name: row.name,
+		phone: row.phone,
+		email: row.email,
+		jobsiteLocation: row.jobsite_location,
+		jobTiming: row.job_timing,
+		equipmentInterest: row.equipment_interest,
+		intentNote: row.intent_note,
+		consentGiven: Boolean(row.consent_given),
+		consentAt: row.consent_at,
+		utmSource: row.utm_source,
+		utmMedium: row.utm_medium,
+		utmCampaign: row.utm_campaign,
+		utmTerm: row.utm_term,
+		utmContent: row.utm_content,
+		referrer: row.referrer,
+		country: row.country,
+		region: row.region,
+		city: row.city,
+	};
+}
+
+async function handleSignupCreate(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const parsed = await readJsonObject(request);
 	if (!parsed.ok) {
 		return parsed.response;
@@ -157,17 +268,17 @@ async function handleSignupCreate(request: Request): Promise<Response> {
 		return jsonResponse({ ok: true, leadId: "ignored" }, 200);
 	}
 
-	const rawEmail = cleanString(body.email, 254);
-	const email = rawEmail?.toLowerCase() ?? null;
-	if (!email || !EMAIL_PATTERN.test(email)) {
-		return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400);
+	const validated = validateLeadInput(body);
+	if (!validated.ok) {
+		return jsonResponse({ ok: false, error: validated.error }, 400);
 	}
 
+	const lead = validated.data;
 	const leadId = crypto.randomUUID();
 	const siteSlug = env.SITE_SLUG;
 	const geo = extractCfGeo(request);
+	const consentAt = lead.consentGiven ? new Date().toISOString() : null;
 
-	const equipmentInterest = cleanEquipmentInterest(body.equipment_interest);
 	const utmSource = cleanString(body.utm_source, 120);
 	const utmMedium = cleanString(body.utm_medium, 120);
 	const utmCampaign = cleanString(body.utm_campaign, 160);
@@ -178,16 +289,24 @@ async function handleSignupCreate(request: Request): Promise<Response> {
 
 	await env.DB.prepare(
 		`INSERT INTO leads (
-			id, site_slug, email, equipment_interest,
+			id, site_slug, email, name, phone, jobsite_location, job_timing,
+			equipment_interest, intent_note, consent_given, consent_at,
 			utm_source, utm_medium, utm_campaign, utm_term, utm_content,
 			referrer, country, region, city
-		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 	)
 		.bind(
 			leadId,
 			siteSlug,
-			email,
-			equipmentInterest,
+			lead.email,
+			lead.name,
+			lead.phone,
+			lead.jobsiteLocation,
+			lead.jobTiming,
+			lead.equipmentInterest,
+			lead.intentNote,
+			lead.consentGiven ? 1 : 0,
+			consentAt,
 			utmSource,
 			utmMedium,
 			utmCampaign,
@@ -200,10 +319,34 @@ async function handleSignupCreate(request: Request): Promise<Response> {
 		)
 		.run();
 
+	queueLeadAlert(
+		{
+			id: leadId,
+			siteSlug,
+			...lead,
+			consentAt,
+			utmSource,
+			utmMedium,
+			utmCampaign,
+			utmTerm,
+			utmContent,
+			referrer,
+			country: geo.country,
+			region: geo.region,
+			city: geo.city,
+		},
+		"new",
+		ctx,
+	);
+
 	return jsonResponse({ ok: true, leadId }, 201);
 }
 
-async function handleSignupUpdate(request: Request, leadId: string): Promise<Response> {
+async function handleSignupUpdate(
+	request: Request,
+	leadId: string,
+	ctx: ExecutionContext,
+): Promise<Response> {
 	if (!UUID_PATTERN.test(leadId)) {
 		return jsonResponse({ ok: false, error: "Invalid lead ID." }, 400);
 	}
@@ -215,12 +358,20 @@ async function handleSignupUpdate(request: Request, leadId: string): Promise<Res
 
 	const equipmentInterest = cleanEquipmentInterest(parsed.data.equipment_interest);
 	const intentNote = cleanString(parsed.data.intent_note, 600);
+	const jobsiteLocation = cleanString(parsed.data.jobsite_location, 80);
+	const jobTiming = cleanString(parsed.data.job_timing, 80);
 
-	if (equipmentInterest === null && intentNote === null) {
+	if (
+		equipmentInterest === null &&
+		intentNote === null &&
+		jobsiteLocation === null &&
+		jobTiming === null
+	) {
 		return jsonResponse(
 			{
 				ok: false,
-				error: "Provide equipment_interest or intent_note to update.",
+				error:
+					"Provide equipment_interest, intent_note, jobsite_location, or job_timing to update.",
 			},
 			400,
 		);
@@ -230,14 +381,21 @@ async function handleSignupUpdate(request: Request, leadId: string): Promise<Res
 		`UPDATE leads
 		 SET equipment_interest = COALESCE(?, equipment_interest),
 		     intent_note = COALESCE(?, intent_note),
+		     jobsite_location = COALESCE(?, jobsite_location),
+		     job_timing = COALESCE(?, job_timing),
 		     updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
 		 WHERE id = ? AND site_slug = ?`,
 	)
-		.bind(equipmentInterest, intentNote, leadId, env.SITE_SLUG)
+		.bind(equipmentInterest, intentNote, jobsiteLocation, jobTiming, leadId, env.SITE_SLUG)
 		.run();
 
 	if (!result.meta.changes) {
 		return jsonResponse({ ok: false, error: "Lead not found." }, 404);
+	}
+
+	const updated = await loadLead(leadId);
+	if (updated) {
+		queueLeadAlert(updated, "update", ctx);
 	}
 
 	return jsonResponse({ ok: true, leadId }, 200);
@@ -279,22 +437,28 @@ async function handleEventCreate(request: Request): Promise<Response> {
 }
 
 export default {
-	async fetch(request: Request): Promise<Response> {
+	async fetch(request: Request, _workerEnv: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
 		const { pathname } = url;
 		const site = getSiteConfig(env.SITE_SLUG);
 		const primaryDomain = resolvePrimaryDomain(site);
+		const hostname = url.hostname.toLowerCase();
 
-		// Enforce canonical apex host: redirect https://www.<domain><path><query> -> https://<domain><path><query>
-		if (primaryDomain && url.hostname.toLowerCase() === `www.${primaryDomain}`) {
-			const target = `https://${primaryDomain}${url.pathname}${url.search}`;
-			return new Response(null, {
-				status: 301,
-				headers: {
-					location: target,
-					"cache-control": "public, max-age=86400",
-				},
-			});
+		const canonicalPath =
+			request.method === "GET" || request.method === "HEAD" ? canonicalPathname(pathname) : null;
+
+		if (primaryDomain) {
+			const isApex = hostname === primaryDomain;
+			const isWww = hostname === `www.${primaryDomain}`;
+			if ((isApex || isWww) && (url.protocol === "http:" || isWww)) {
+				return redirectResponse(
+					`https://${primaryDomain}${canonicalPath ?? url.pathname}${url.search}`,
+				);
+			}
+		}
+
+		if (canonicalPath) {
+			return redirectResponse(`${canonicalPath}${url.search}`);
 		}
 
 		try {
@@ -315,12 +479,12 @@ export default {
 			}
 
 			if (pathname === "/api/signup" && request.method === "POST") {
-				return await handleSignupCreate(request);
+				return await handleSignupCreate(request, ctx);
 			}
 
 			if (pathname.startsWith("/api/signup/") && request.method === "PATCH") {
 				const leadId = decodeURIComponent(pathname.slice("/api/signup/".length));
-				return await handleSignupUpdate(request, leadId);
+				return await handleSignupUpdate(request, leadId, ctx);
 			}
 
 			if (pathname === "/api/event" && request.method === "POST") {
@@ -332,7 +496,18 @@ export default {
 			}
 
 			if (env.ASSETS) {
-				return await env.ASSETS.fetch(request);
+				const assetResponse = await env.ASSETS.fetch(request);
+				if (assetResponse.status !== 404) {
+					return assetResponse;
+				}
+				if (isHtmlNavigation(request, pathname)) {
+					return await serveNotFoundPage(request, url, site);
+				}
+				return assetResponse;
+			}
+
+			if (isHtmlNavigation(request, pathname)) {
+				return await serveNotFoundPage(request, url, site);
 			}
 
 			return new Response("Not found", { status: 404 });
@@ -345,4 +520,4 @@ export default {
 			return jsonResponse({ ok: false, error: "Internal server error." }, 500);
 		}
 	},
-} satisfies ExportedHandler;
+} satisfies ExportedHandler<Env>;

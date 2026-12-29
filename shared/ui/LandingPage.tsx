@@ -20,9 +20,9 @@ export function LandingPage({ site }: LandingPageProps) {
 
 	function handleCtaClick() {
 		trackFirstPartyEvent("cta_click", attributionRef.current);
-		const heroEmail = document.getElementById("email-hero");
-		if (heroEmail instanceof HTMLInputElement) {
-			window.setTimeout(() => heroEmail.focus({ preventScroll: true }), 250);
+		const heroName = document.getElementById("name-hero");
+		if (heroName instanceof HTMLInputElement) {
+			window.setTimeout(() => heroName.focus({ preventScroll: true }), 250);
 		}
 	}
 
@@ -60,7 +60,7 @@ export function LandingPage({ site }: LandingPageProps) {
 							</div>
 						</div>
 
-						<aside className="readiness-card" aria-label="Fleet dispatch readiness">
+						<aside className="readiness-card" aria-label="Typical rental specs">
 							<div className="readiness-head">
 								<span className="live-dot" aria-hidden="true" />
 								<div>
@@ -134,7 +134,7 @@ export function LandingPage({ site }: LandingPageProps) {
 											<span className="equip-scale">{item.availabilityTag}</span>
 											{item.pageSlug ? (
 												<a href={`/${item.pageSlug}`} className="equip-cta">
-													Specs &amp; rates →
+													View specs →
 												</a>
 											) : (
 												<a
@@ -159,7 +159,7 @@ export function LandingPage({ site }: LandingPageProps) {
 						<div className="container">
 							<div className="section-header">
 								<p className="section-eyebrow">
-									LOCAL DISPATCH COVERAGE · {site.serviceArea.states.join(" / ")}
+									LOCAL REQUEST COVERAGE · {site.serviceArea.states.join(" / ")}
 								</p>
 								<h2>Serving the Entire {site.serviceArea.shortLabel}.</h2>
 								<p className="section-sub">{site.serviceArea.dispatchSummary}</p>
@@ -187,7 +187,7 @@ export function LandingPage({ site }: LandingPageProps) {
 								</div>
 								{site.serviceArea.pageSlug ? (
 									<a href={`/${site.serviceArea.pageSlug}`} className="equip-cta">
-										Full {site.serviceArea.regionName} dispatch details →
+										Full {site.serviceArea.regionName} coverage details →
 									</a>
 								) : null}
 							</div>

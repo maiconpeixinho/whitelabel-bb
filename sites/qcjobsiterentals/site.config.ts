@@ -1,7 +1,7 @@
 import type { SiteConfig } from "../schema.ts";
 
 /**
- * QC Jobsite Rentals — Quad Cities (IA/IL) smoke-test site configuration.
+ * QC Jobsite Rentals — Quad Cities (IA/IL) lead-matching site configuration.
  *
  * Swap brand name, service region, contact email, domain, service pages,
  * or analytics IDs in this single file and redeploy with `npm run deploy`.
@@ -11,15 +11,15 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	workerName: "qcjobsiterentals",
 	primaryDomain: "qcjobsiterentals.com",
 	customDomains: ["qcjobsiterentals.com", "www.qcjobsiterentals.com"],
-	lastModified: "2026-12-28",
+	lastModified: "2026-12-29",
 
 	brand: {
 		name: "QC Jobsite Rentals",
 		shortMark: "QC",
 		tagline: "Quad Cities Temporary Fencing, Ground Protection Mats & Light Towers",
-		regionLabel: "Quad Cities (IA/IL) Fleet Dispatch",
+		regionLabel: "Quad Cities (IA/IL) Rental Matching",
 		contactEmail: "hello@qcjobsiterentals.com",
-		responseSla: "Same-day quote turnaround",
+		responseSla: "Local partners follow up",
 		logo: {
 			src: "/brands/qcjobsiterentals/logo.png",
 			webpSrc: "/brands/qcjobsiterentals/logo.webp",
@@ -44,13 +44,12 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	},
 
 	seo: {
-		title: "QC Jobsite Rentals | Quad Cities Temporary Fencing, Ground Mats & Light Towers (IA/IL)",
+		title: "Quad Cities Jobsite Rentals | Fence, Mats & Lights",
 		description:
-			"Quad Cities commercial jobsite rentals serving Davenport, Bettendorf, Moline, Rock Island, and East Moline (IA/IL). Galvanized temporary fencing, 4×8 HDPE ground protection mats, and towable 30ft LED light towers with turnkey delivery and pickup.",
-		ogTitle:
-			"QC Jobsite Rentals — Quad Cities Temporary Fencing, Ground Protection Mats & Light Towers",
+			"Request Quad Cities temporary fencing, ground mats, and light towers. Local rental partners in Davenport, Bettendorf, Moline, and Rock Island follow up.",
+		ogTitle: "Quad Cities Jobsite Rentals — Fence, Mats & Light Towers",
 		ogDescription:
-			"Fast IA/IL dispatch across Davenport, Bettendorf, Moline, Rock Island, and East Moline for galvanized fence panels, HDPE traction mats, and 30ft LED light towers.",
+			"Match with local rental providers for temporary fencing, HDPE mats, and light towers across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
 		ogImagePath: "https://qcjobsiterentals.com/og-image.png",
 		canonicalUrl: "https://qcjobsiterentals.com",
 	},
@@ -62,7 +61,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 		counties: ["Scott County, IA", "Rock Island County, IL"],
 		pageSlug: "quad-cities-service-area",
 		dispatchSummary:
-			"Single-drop commercial fleet dispatch across both sides of the Mississippi River—serving Iowa and Illinois jobsites in Scott County and Rock Island County within 24–48 hours.",
+			"Request coverage on both sides of the Mississippi River—Iowa and Illinois jobsites in Scott County and Rock Island County. Local rental partners confirm availability and timing.",
 		coreCities: [
 			{
 				name: "Davenport",
@@ -116,67 +115,94 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	},
 
 	hero: {
-		eyebrow: "QUAD CITIES (IA/IL) JOBSITE RENTALS · 24–48 HR DISPATCH",
-		headline: "Temporary Fencing, Ground Protection Mats & Light Towers — Delivered Ready to Work.",
+		eyebrow: "QUAD CITIES (IA/IL) JOBSITE RENTALS",
+		headline: "Temporary Fencing, Ground Protection Mats & Light Towers for Quad Cities Jobsites.",
 		subheadline:
-			"Serving Davenport, Bettendorf, Moline, Rock Island, and East Moline. One coordinated dispatch covers perimeter security, heavy equipment ground access, and dusk-to-dawn lighting.",
-		emailPlaceholder: "Enter your work email (e.g. pm@company.com)",
-		ctaLabel: "Get Rates & Availability",
+			"Tell us what you need in Davenport, Bettendorf, Moline, Rock Island, or East Moline. We match your request with local rental providers who contact you with availability and pricing.",
+		emailPlaceholder: "Work email",
+		ctaLabel: "Request Local Quotes",
 		microcopy:
-			"Zero spam. Receive current Quad Cities weekly & monthly fleet availability and direct dispatch scheduling.",
+			"No spam. A local rental partner may contact you about this request with availability and pricing.",
 		metrics: [
-			{ value: "24–48 hr", label: "Quad Cities IA/IL Dispatch" },
-			{ value: "Turnkey", label: "Delivery, Setup & Teardown" },
-			{ value: "Weekly / Mo", label: "Flexible Rental Extensions" },
-			{ value: "1 Invoice", label: "Fence + Mats + Lighting" },
+			{ value: "5 Cities", label: "Davenport to East Moline" },
+			{ value: "IA / IL", label: "Both Sides of the River" },
+			{ value: "3 Needs", label: "Fence, Mats & Lighting" },
+			{ value: "Local", label: "Rental Partners Follow Up" },
 		],
 		readinessCard: {
-			title: "Quad Cities Fleet Dispatch Snapshot",
-			subtitle: "Commercial inventory staged for single-drop IA/IL mobilization",
+			title: "Typical Quad Cities Rental Specs",
+			subtitle: "Common equipment local providers quote — availability varies by yard",
 			rows: [
 				{
 					label: "Temp Chain-Link Panels",
 					value: "6'×12' & 8'×10' Galvanized",
-					status: "In Stock",
+					status: "Ask",
 				},
 				{
 					label: "HDPE Ground Mats",
 					value: "4'×8' × 0.5\" · 80–120 Ton*",
-					status: "In Stock",
+					status: "Ask",
 				},
 				{
 					label: "Towable Light Towers",
 					value: "30' LED Mast · 150k+ lm",
-					status: "In Stock",
+					status: "Ask",
 				},
 				{
 					label: "Gates & Privacy Screen",
 					value: "12'–24' Swing/Roll · 90% HDPE",
-					status: "Ready",
+					status: "Ask",
 				},
 			],
 			footerNote:
-				"*Static load rating depends on subgrade soil conditions. COI & W-9 supplied on request.",
+				"*Static load rating depends on subgrade soil conditions. Local providers confirm specs, availability, and pricing.",
 		},
 	},
 
+	leadForm: {
+		namePlaceholder: "Your name",
+		phonePlaceholder: "Phone",
+		emailPlaceholder: "Email",
+		locationPlaceholder: "Jobsite ZIP or city",
+		notePlaceholder: "Optional note (quantity, access, or other details)",
+		equipmentOptions: [
+			"Temporary Fencing",
+			"Ground Protection Mats",
+			"Light Towers",
+			"Full Site Package",
+		],
+		timingOptions: ["ASAP / this week", "Within 2 weeks", "This month", "Later / still planning"],
+		consentText:
+			"By submitting, you agree a local rental partner may contact you by phone, text, or email about this request.",
+	},
+
+	notFound: {
+		title: "Page Not Found | QC Jobsite Rentals",
+		description:
+			"That page is not on QC Jobsite Rentals. Browse Quad Cities fencing, ground mats, light towers, or the service area.",
+		heading: "This page is not available.",
+		body: "Use the links below to request temporary fencing, ground protection mats, or light towers for a Quad Cities jobsite.",
+	},
+
+	disclaimer:
+		"QC Jobsite Rentals matches Quad Cities jobsites with local rental providers. We do not own or dispatch equipment.",
+
 	signupFollowUp: {
-		confirmedTitle: "You're on the priority dispatch list.",
+		confirmedTitle: "Request received.",
 		confirmedSubtitle:
-			"We saved your email and will send current Quad Cities fleet rates & availability shortly.",
-		chipsPrompt: "Optional — what do you rent most? (1-click to prioritize your quote)",
+			"A local rental partner may contact you with availability and pricing for this Quad Cities jobsite.",
+		chipsPrompt: "Optional — add any other equipment for this request",
 		chips: ["Temporary Fencing", "Ground Protection Mats", "Light Towers", "Full Site Package"],
-		notePlaceholder:
-			"Optional: Quad Cities location/ZIP, rough quantity, or target drop date (e.g. 600 lf fence in Davenport)",
+		notePlaceholder: "Optional: extra details such as quantity or access notes",
 		saveLabel: "Save details",
-		savedMessage: "Details saved — we'll tailor rates to your project.",
+		savedMessage: "Details saved — partners can use them when they follow up.",
 	},
 
 	equipmentSection: {
-		eyebrow: "CORE RENTAL FLEET",
-		heading: "Three Jobsite Essentials. One Coordinated Drop.",
+		eyebrow: "COMMON JOBSITE RENTALS",
+		heading: "Three Jobsite Essentials Local Providers Quote.",
 		subheading:
-			"Skip juggling three separate rental yards and three delivery fees across Iowa and Illinois. Rent individual items or bundle perimeter, ground access, and lighting on one mobilization.",
+			"Request temporary fencing, ground protection mats, light towers, or a combined package. Local rental companies follow up with availability and pricing.",
 		items: [
 			{
 				id: "temporary-fencing",
@@ -185,7 +211,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				name: "Temporary Chain-Link Fencing",
 				icon: "fencing",
 				summary:
-					"Hot-dip galvanized steel panels engineered for rapid perimeter deployment across active commercial builds, utility work, and public venues.",
+					"Hot-dip galvanized steel panels commonly used for perimeter control on commercial builds, utility work, and public venues.",
 				specs: [
 					{
 						label: "Panel Sizes",
@@ -219,7 +245,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				name: "HDPE Ground Protection Mats",
 				icon: "mats",
 				summary:
-					"Interlocking high-density polyethylene traction mats that create instant temporary roadways and staging pads over mud, soft soil, or finished turf.",
+					"Interlocking high-density polyethylene traction mats used as temporary roadways and staging pads over mud, soft soil, or finished turf.",
 				specs: [
 					{
 						label: "Mat Dimensions",
@@ -253,7 +279,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				name: "Towable LED & Hybrid Light Towers",
 				icon: "light-tower",
 				summary:
-					"Vertical-mast towable light towers built for night paving, emergency restoration, security compounds, and extended winter shifts.",
+					"Vertical-mast towable light towers used for night paving, emergency restoration, security compounds, and extended winter shifts.",
 				specs: [
 					{
 						label: "Mast & Reach",
@@ -284,45 +310,45 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	},
 
 	workflowSection: {
-		eyebrow: "HOW DISPATCH WORKS",
-		heading: "From Scope to Secured Jobsite in 3 Steps.",
+		eyebrow: "HOW MATCHING WORKS",
+		heading: "From Jobsite Request to Local Follow-Up.",
 		subheading:
-			"Built around real Quad Cities superintendent and PM schedules—no bloated portal hoops or surprise demobilization charges.",
+			"Share the equipment, location, and timing. Local rental providers contact you with availability and pricing.",
 		steps: [
 			{
 				number: "01",
 				title: "Send Scope & Location",
 				description:
-					"Tell us your Quad Cities jobsite address or ZIP, rough linear feet of fencing, mat count, or light towers needed, and your target drop window.",
-				detail: "Clear itemized weekly & monthly quote—no hidden yard fees.",
+					"Tell us your Quad Cities jobsite ZIP or city, the fencing, mats, or light towers you need, and when the job starts.",
+				detail: "A local partner follows up with availability and pricing.",
 			},
 			{
 				number: "02",
-				title: "Scheduled Delivery & Turnkey Setup",
+				title: "Local Providers Reach Out",
 				description:
-					"Our crew delivers directly to your gate across IA and IL, sets fence runs and gates, links ground mat roads, and positions light towers to plan.",
-				detail: "Coordinated single-window mobilization keeps crews moving.",
+					"Rental companies that serve the Quad Cities review the request and contact you by phone, text, or email.",
+				detail: "You compare options and confirm details directly with the provider.",
 			},
 			{
 				number: "03",
-				title: "Flexible Extensions & Clean Pickup",
+				title: "Confirm Rental Terms",
 				description:
-					"Schedules slip—extend week-to-week with zero drama. When the job wraps, one message triggers fast teardown and haul-away.",
-				detail: "Site left clear and documented for closeout.",
+					"Delivery, setup, extensions, and pickup are arranged with the rental company you choose.",
+				detail: "Final pricing and schedule come from the provider, not this website.",
 			},
 		],
 	},
 
 	industriesSection: {
-		eyebrow: "WHO WE SUPPORT",
-		heading: "Built for Active Sites That Can't Wait on Equipment.",
+		eyebrow: "WHO THIS HELPS",
+		heading: "Built for Active Quad Cities Jobsites.",
 		subheading:
-			"Whether you are mobilizing a 6-month commercial project in Davenport or responding to a 2 AM utility outage in Moline, our fleet is staged for fast turnarounds.",
+			"Contractors, utilities, municipalities, and event producers use this site to request fencing, mats, and lighting from local rental providers.",
 		items: [
 			{
 				title: "General & Commercial Contractors",
 				description:
-					"Full-perimeter chain-link fencing with privacy screen, vehicular gates, and laydown yard lighting from groundbreaking to punch list.",
+					"Perimeter chain-link fencing with privacy screen, vehicular gates, and laydown yard lighting from groundbreaking to punch list.",
 				typicalPackage: "400–2,000 lf fence + 2 drive gates + 2 LED towers",
 			},
 			{
@@ -334,26 +360,26 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			{
 				title: "Utilities, Telecom & Energy",
 				description:
-					"Rapid right-of-way ground protection across residential lawns and wet easements alongside secure work-zone perimeter panels.",
+					"Right-of-way ground protection across residential lawns and wet easements alongside secure work-zone perimeter panels.",
 				typicalPackage: "30–120 HDPE mats + trench perimeter panels",
 			},
 			{
 				title: "Outdoor Events, Venues & Festivals",
 				description:
-					"Clean panel runs with windscreens, turf-safe vehicle access lanes for load-in trucks, and quiet hybrid lighting for parking and egress.",
+					"Panel runs with windscreens, turf-safe vehicle access lanes for load-in trucks, and quiet hybrid lighting for parking and egress.",
 				typicalPackage: "600+ lf fence + turf access mats + hybrid towers",
 			},
 			{
 				title: "Emergency & Storm Restoration",
 				description:
-					"Priority mobilization of light towers, hazard perimeter fencing, and mud-access mats for staging areas and debris operations.",
-				typicalPackage: "Rapid-drop tower & mat bundle",
+					"Light towers, hazard perimeter fencing, and mud-access mats for staging areas and debris operations.",
+				typicalPackage: "Tower & mat bundle for restoration work",
 			},
 			{
 				title: "Municipal & Public Works",
 				description:
-					"Park renovations, water/sewer upgrades, and campus projects requiring turf preservation, OSHA-ready barriers, and documented billing.",
-				typicalPackage: "Turf mats + screened panels + COI included",
+					"Park renovations, water/sewer upgrades, and campus projects that need turf preservation, barriers, and documented billing.",
+				typicalPackage: "Turf mats + screened panels",
 			},
 		],
 	},
@@ -363,34 +389,34 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 		heading: "Frequently Asked Questions",
 		items: [
 			{
-				question: "How fast can you deliver to an active Quad Cities jobsite?",
+				question: "How quickly can equipment reach a Quad Cities jobsite?",
 				answer:
-					"Standard dispatches across Davenport, Bettendorf, Moline, Rock Island, and East Moline are scheduled within 24–48 hours of confirmation. For urgent utility or storm mobilization, note your required drop window after submitting your email and we will confirm earliest truck availability.",
+					"Timing depends on the local rental provider, equipment type, and jobsite access. After you submit a request, a partner may contact you with current availability for Davenport, Bettendorf, Moline, Rock Island, or East Moline.",
 			},
 			{
-				question: "What are your minimum rental terms and billing cycles?",
+				question: "What rental terms should I expect?",
 				answer:
-					"Light towers and ground protection mats are available on weekly and 28-day monthly cycles. Temporary fencing is typically quoted on a 28-day initial minimum (including setup/teardown) with prorated extensions thereafter.",
+					"Light towers and ground protection mats are often offered on weekly and 28-day cycles. Temporary fencing is commonly quoted with an initial multi-week minimum. The provider confirms the actual term and price.",
 			},
 			{
-				question: "Do you handle installation, sandbagging, and teardown?",
+				question: "Can a rental company handle installation and teardown?",
 				answer:
-					"Yes. Turnkey delivery, panel installation, weighted bases/sandbags (or driven posts), gate hanging, mat placement/linking, and final haul-away can all be included on one itemized line.",
+					"Many local providers offer delivery, panel setup, sandbags or driven posts, mat placement, and pickup. Ask the company that contacts you what is included.",
 			},
 			{
 				question: "Will HDPE ground protection mats protect finished lawns and pavers?",
 				answer:
-					"HDPE mats distribute wheel and track loads across a 32 sq. ft. footprint to prevent rutting on turf, landscaping, and soft soil. Actual load capacity depends on underlying soil moisture and subgrade firmness.",
+					"HDPE mats distribute wheel and track loads across a 32 sq. ft. footprint to help prevent rutting on turf, landscaping, and soft soil. Actual load capacity depends on underlying soil moisture and subgrade firmness.",
 			},
 			{
-				question: "What power options are available for light towers?",
+				question: "What power options are common for light towers?",
 				answer:
-					"We quote Tier 4 Final diesel LED towers (long 150–200+ hour runtimes with dusk-to-dawn photocells) as well as low-noise hybrid-battery LED towers for residential areas, campuses, and evening events.",
+					"Local yards often quote Tier 4 Final diesel LED towers and quieter hybrid-battery LED towers for residential areas, campuses, and evening events. Confirm the model with the provider.",
 			},
 			{
-				question: "Do you provide COIs, W-9s, and commercial Net-30 terms?",
+				question: "Who owns the equipment listed on this site?",
 				answer:
-					"Yes. Certificates of Insurance (COI), W-9 documentation, and commercial account onboarding are available for qualifying contractors, municipalities, and event producers across Iowa and Illinois.",
+					"QC Jobsite Rentals is a request and matching service. Local rental companies own the equipment and confirm inventory, delivery, insurance documents, and pricing.",
 			},
 		],
 	},
@@ -403,32 +429,31 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			icon: "fencing",
 			defaultEquipmentInterest: "Temporary Fencing",
 			seo: {
-				title: "Temporary Fencing Rental in the Quad Cities (IA/IL) | QC Jobsite Rentals",
+				title: "Temp Fence Rental Quad Cities | QC Jobsite",
 				description:
-					"Rent 6'×12' and 8'×10' galvanized temporary chain-link fence panels, vehicular gates, and 90% privacy screen across Davenport, Bettendorf, Moline, Rock Island, and East Moline. Turnkey 24–48 hr setup & teardown.",
-				ogTitle:
-					"Temporary Fencing Rental — Quad Cities (Davenport, Bettendorf, Moline, Rock Island)",
+					"Request 6'×12' and 8'×10' temporary chain-link fence for Davenport, Bettendorf, Moline, Rock Island, and East Moline jobsites.",
+				ogTitle: "Temporary Fencing Rental — Quad Cities (IA/IL)",
 				ogDescription:
-					"Turnkey 6'×12' & 8'×10' galvanized temp fence panels, drive gates, weighted sandbag stands, and privacy screens delivered across IA/IL.",
+					"Match with local providers for galvanized temp fence panels, drive gates, and privacy screen across the Quad Cities.",
 			},
 			hero: {
 				eyebrow: "QUAD CITIES TEMPORARY FENCING RENTAL · IA / IL",
 				headline: "Temporary Chain-Link Fencing Rental in the Quad Cities.",
 				answerSummary:
-					"QC Jobsite Rentals delivers, installs, and removes hot-dip galvanized 6'×12' and 8'×10' temporary chain-link fence panels across Davenport, Bettendorf, Moline, Rock Island, and East Moline within 24–48 hours—complete with weighted bases, sandbags, drive gates, and 85–90% HDPE privacy screen.",
-				ctaLabel: "Get Temp Fence Rates",
+					"Request hot-dip galvanized 6'×12' and 8'×10' temporary chain-link fence panels for Davenport, Bettendorf, Moline, Rock Island, and East Moline. Local rental providers follow up with availability, setup options, and pricing.",
+				ctaLabel: "Request Fence Quotes",
 				highlights: [
 					{ value: "6'×12' / 8'×10'", label: "Galvanized Steel Panels" },
-					{ value: "100–10,000+ lf", label: "Commercial Run Capacity" },
-					{ value: "24–48 hr", label: "Quad Cities Setup" },
-					{ value: "Turnkey", label: "Delivery, Sandbags & Pickup" },
+					{ value: "100–10,000+ lf", label: "Typical Commercial Runs" },
+					{ value: "IA / IL", label: "Quad Cities Jobsites" },
+					{ value: "Local", label: "Providers Confirm Setup" },
 				],
 			},
 			specsSection: {
 				eyebrow: "PANEL & GATE SPECIFICATIONS",
 				heading: "Commercial-Grade Galvanized Perimeter Hardware.",
 				subheading:
-					"Built to hold up through Midwest wind gusts, multi-month commercial builds, and repeated contractor gate traffic.",
+					"These are common specs local providers quote. Confirm the exact panel, gate, and screen package with the company that follows up.",
 				rows: [
 					{
 						label: "Standard Panel Size",
@@ -438,90 +463,90 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 					{
 						label: "High-Security Panel Size",
 						value: "8' high × 10' wide welded galvanized tube frame",
-						note: "Recommended for laydown yards, demolition sites, and high-value material compounds.",
+						note: "Often used for laydown yards, demolition sites, and high-value material compounds.",
 					},
 					{
 						label: "Frame Tubing",
 						value: '1-3/8" OD hot-dip galvanized steel tube with welded corners',
-						note: "Clamped top-to-bottom with heavy galvanized saddle clamps for continuous rigidity.",
+						note: "Clamped top-to-bottom with galvanized saddle clamps for continuous rigidity.",
 					},
 					{
 						label: "Base & Stabilization Options",
 						value: "Flat steel panel stands + 35–40 lb sandbags, or driven posts",
-						note: "Non-penetrating stands protect asphalt and concrete; driven posts available after 811 locates.",
+						note: "Non-penetrating stands protect asphalt and concrete; driven posts need 811 locates.",
 					},
 					{
 						label: "Vehicular & Pedestrian Gates",
 						value: "12'–24' double-swing or rolling drive gates · 4' man gates",
-						note: "Lockable slide latches sized for semi-trucks, concrete mixers, and crew entry.",
+						note: "Lockable slide latches sized for trucks, mixers, and crew entry.",
 					},
 					{
 						label: "Privacy & Wind Screening",
 						value: "85%–90% knitted HDPE privacy windscreen (zip-tied to frame)",
-						note: "Blocks sightlines and contains dust; paired with wind-bracing stands on exposed runs.",
+						note: "Blocks sightlines and contains dust; wind bracing depends on the site.",
 					},
 				],
 			},
 			useCasesSection: {
 				eyebrow: "SIZING & TYPICAL DEPLOYMENTS",
-				heading: "Right-Sized Fence Packages for Quad Cities Sites.",
+				heading: "Fence Packages Common on Quad Cities Sites.",
 				subheading:
-					"Order a compact utility enclosure or secure a multi-acre commercial build with one itemized quote.",
+					"Share linear footage, gates, and privacy needs so a local provider can quote the right package.",
 				items: [
 					{
 						title: "Commercial Ground-Up & Tenant Builds",
 						description:
-							"Full site perimeter with double-swing semi access gate, dedicated crew man gate, and 90% privacy screen along public roads.",
+							"Full site perimeter with a double-swing access gate, crew man gate, and privacy screen along public roads.",
 						typicalOrder: "400–1,800 lf + 20' drive gate + privacy screen",
 					},
 					{
 						title: "Utility, Trenching & Municipal Work",
 						description:
-							"Fast non-penetrating weighted panel runs around active excavations, water main repairs, and streetscape zones.",
+							"Weighted panel runs around excavations, water main repairs, and streetscape zones.",
 						typicalOrder: "120–500 lf on weighted stands + sandbags",
 					},
 					{
 						title: "Riverfront Festivals, Venues & Crowd Control",
 						description:
-							"Clean, straight galvanized perimeter lines with controlled ingress/egress gates for Davenport, Moline, and Bettendorf events.",
+							"Galvanized perimeter lines with controlled ingress and egress for Davenport, Moline, and Bettendorf events.",
 						typicalOrder: "600–3,000+ lf + man gates + weekend teardown",
 					},
 				],
 			},
 			localDispatchSection: {
-				eyebrow: "QUAD CITIES DELIVERY & TEARDOWN",
-				heading: "Turnkey Installation Across Iowa & Illinois.",
-				body: "Our dispatch crews mobilize across both Scott County (IA) and Rock Island County (IL) without splitting your order across multiple yards. One crew drops panels, connects saddle clamps, sets sandbags, hangs gates, and returns on schedule for clean haul-away.",
+				eyebrow: "QUAD CITIES FENCE REQUESTS",
+				heading: "Local Providers Cover Iowa & Illinois Jobsites.",
+				body: "Submit the jobsite ZIP or city and the fence scope. A local rental partner serving Scott County (IA) or Rock Island County (IL) can follow up with availability, setup options, and pricing.",
 				bullets: [
-					"Direct dispatch to Davenport, Bettendorf, Moline, Rock Island, East Moline, Eldridge, Silvis, and Milan.",
-					"28-day initial rental billing with simple prorated weekly or monthly extensions when schedules shift.",
-					"Bundle temporary fencing with HDPE ground mats or 30ft LED light towers on a single truck drop.",
+					"Requests commonly cover Davenport, Bettendorf, Moline, Rock Island, East Moline, Eldridge, Silvis, and Milan.",
+					"Rental terms, extensions, and install details are confirmed by the provider.",
+					"You can also request HDPE ground mats or LED light towers in the same form.",
 				],
 			},
 			faqs: [
 				{
 					question: "How is temporary fencing priced in the Quad Cities?",
 					answer:
-						"Temporary fencing is quoted per linear foot on an initial 28-day rental minimum that includes delivery, installation, weighted bases/sandbags, and final teardown. Extensions beyond the first 28 days are billed at a lower recurring rate.",
+						"Providers often quote temporary fencing per linear foot, sometimes with an initial multi-week minimum that may include delivery and setup. The company that contacts you confirms the actual price.",
 				},
 				{
 					question: "Do I need 811 utility locates for temporary chain-link fence panels?",
 					answer:
-						"No locates are needed for standard above-ground panel stands with sandbags, which makes them ideal over paved lots and active utility corridors. If your site requires in-ground driven posts, Iowa One Call / JULIE (811) locates must be marked prior to install.",
+						"Above-ground panel stands with sandbags typically do not need locates. If the site requires in-ground driven posts, Iowa One Call / JULIE (811) locates must be marked before install.",
 				},
 				{
-					question: "Can you install privacy screen on windy Quad Cities jobsites?",
+					question: "Can privacy screen be installed on windy Quad Cities jobsites?",
 					answer:
-						"Yes. We supply 85–90% knitted HDPE windscreen that allows controlled airflow and pair screened runs with extra sandbag weighting and angled wind braces where needed.",
+						"Many providers supply 85–90% knitted HDPE windscreen and extra weighting or wind braces for exposed runs. Confirm the wind plan with the rental company.",
 				},
 				{
-					question: "How quickly can you relocate or pick up panels when a phase finishes?",
+					question: "How quickly can panels be relocated or picked up?",
 					answer:
-						"Send us a quick email with your target date and we schedule mid-project fence shifts or full teardown and haul-away within 24–48 hours.",
+						"Relocation and pickup timing depends on the provider's schedule. Include your target date in the request so they can confirm.",
 				},
 			],
 			llmsSummary:
-				"6'×12' and 8'×10' galvanized temporary chain-link fence panels, 12'–24' drive gates, weighted stands/sandbags, and 90% privacy screen with 24–48 hr turnkey setup and teardown across the Quad Cities (IA/IL).",
+				"Request 6'×12' and 8'×10' galvanized temporary chain-link fence panels, drive gates, weighted stands, and privacy screen for Quad Cities (IA/IL) jobsites. Local rental providers follow up with availability and pricing.",
 		},
 		{
 			slug: "ground-protection-mats-rental",
@@ -530,31 +555,31 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			icon: "mats",
 			defaultEquipmentInterest: "Ground Protection Mats",
 			seo: {
-				title: "HDPE Ground Protection Mat Rental in the Quad Cities (IA/IL) | QC Jobsite Rentals",
+				title: "Ground Mat Rental Quad Cities | QC Jobsite",
 				description:
-					"Rent interlocking 4'×8'×0.5\" heavy-duty HDPE ground protection mats (up to 80–120 ton static rating*) across Davenport, Bettendorf, Moline, Rock Island, and East Moline. Prevent rutting on turf, mud, and easements.",
+					"Request 4'×8' HDPE ground protection mats for Davenport, Bettendorf, Moline, Rock Island, and East Moline turf, mud, and easement access.",
 				ogTitle: "HDPE Ground Protection Mat Rental — Quad Cities (IA/IL)",
 				ogDescription:
-					"4'×8' interlocking HDPE traction roadways and equipment staging pads delivered across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
+					"Match with local providers for 4'×8' interlocking HDPE mats across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
 			},
 			hero: {
 				eyebrow: "QUAD CITIES GROUND PROTECTION MAT RENTAL · IA / IL",
 				headline: "Heavy-Duty HDPE Ground Protection Mats for Quad Cities Jobsites.",
 				answerSummary:
-					"QC Jobsite Rentals supplies 4'×8'×0.5\" interlocking HDPE ground protection mats (~86 lbs each, up to 80–120 ton static load depending on subgrade) across Davenport, Bettendorf, Moline, Rock Island, and East Moline—giving cranes, skid steers, boom lifts, and utility trucks instant temporary roadways over mud or finished turf.",
-				ctaLabel: "Get Ground Mat Rates",
+					"Request 4'×8'×0.5\" interlocking HDPE ground protection mats for Davenport, Bettendorf, Moline, Rock Island, and East Moline. Local rental providers follow up with availability and pricing for temporary roadways over mud or finished turf.",
+				ctaLabel: "Request Mat Quotes",
 				highlights: [
 					{ value: "4' × 8' × 0.5\"", label: "32 sq. ft. Per Mat" },
 					{ value: "80–120 Ton*", label: "Static Load Rating" },
 					{ value: "~86 lbs", label: "2-Person Deployable" },
-					{ value: "Pallet–Truck", label: "Flexible Order Scale" },
+					{ value: "Pallet–Truck", label: "Typical Order Scale" },
 				],
 			},
 			specsSection: {
 				eyebrow: "HDPE MAT TECHNICAL SPECIFICATIONS",
-				heading: "Engineered Traction Over Mud, Clay & Finished Turf.",
+				heading: "Traction Over Mud, Clay & Finished Turf.",
 				subheading:
-					"Virgin/recycled high-density polyethylene mats flex with uneven ground without splintering, rotting, or soaking up water like plywood.",
+					"These are common HDPE mat specs. Local providers confirm the exact product, connectors, and delivery method.",
 				rows: [
 					{
 						label: "Dimensions & Footprint",
@@ -564,17 +589,17 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 					{
 						label: "Unit Weight & Handling",
 						value: "~86 lbs per mat with molded hand-holds",
-						note: "Two crew members can deploy or reposition mats by hand—no crane required to set roadways.",
+						note: "Two crew members can often deploy or reposition mats by hand.",
 					},
 					{
 						label: "Static Load Capacity",
 						value: "Up to 80–120 tons static (*subgrade & soil-moisture dependent)",
-						note: "Distributes wheel, outrigger, and track pressure to stop deep rutting on soft Midwest clay.",
+						note: "Distributes wheel, outrigger, and track pressure on soft Midwest clay.",
 					},
 					{
 						label: "Dual-Sided Tread Pattern",
 						value: "Aggressive cleat traction side + low-profile pedestrian diamond side",
-						note: "Flip for heavy rubber-tire/tracked machinery or ADA-friendly event walkways.",
+						note: "Flip for heavy machinery or pedestrian event walkways.",
 					},
 					{
 						label: "Interlocking Connectors",
@@ -583,45 +608,45 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 					},
 					{
 						label: "Weather & Chemical Resistance",
-						value: "100% waterproof, UV-stabilized, non-conductive HDPE",
-						note: "Ideal for spring thaw mud, utility easements, and repeated freeze-thaw Midwest seasons.",
+						value: "Waterproof, UV-stabilized, non-conductive HDPE",
+						note: "Used for spring thaw mud, utility easements, and freeze-thaw seasons.",
 					},
 				],
 			},
 			useCasesSection: {
 				eyebrow: "COMMON QUAD CITIES APPLICATIONS",
-				heading: "Save Thousands in Turf Restoration & Stuck-Truck Delays.",
+				heading: "Temporary Roadways for Turf, Mud & Staging.",
 				subheading:
-					"One clean temporary roadway pays for itself on the first avoided lawn re-sod or tow bill.",
+					"Share mat count, access limits, and timing so a local provider can quote delivery.",
 				items: [
 					{
 						title: "Utility Easements & Residential Access",
 						description:
-							"Protect manicured lawns, driveways, and park trails in Bettendorf, Davenport, and Moline while running bucket trucks and mini-excavators.",
+							"Protect lawns, driveways, and park trails in Bettendorf, Davenport, and Moline while running bucket trucks and mini-excavators.",
 						typicalOrder: "20–60 mats (80'–240' single-lane trackway) + 2-way links",
 					},
 					{
 						title: "Muddy Staging Pads & Boom Lift Access",
 						description:
-							"Build a stable work pad for scissor lifts, telehandlers, and material laydown during wet spring and fall construction windows.",
+							"Build a work pad for scissor lifts, telehandlers, and material laydown during wet construction windows.",
 						typicalOrder: "30–100 mats + 4-way turn-a-link connectors",
 					},
 					{
 						title: "Parks, Campuses & Event Load-In Lanes",
 						description:
-							"Keep production box trucks and forklifts off finished athletic fields and riverfront green space during setup and strike.",
+							"Keep production trucks and forklifts off finished athletic fields and riverfront green space during setup and strike.",
 						typicalOrder: "40–150 mats delivered palletized or crew-laid",
 					},
 				],
 			},
 			localDispatchSection: {
-				eyebrow: "QUAD CITIES PALLET & TURNKEY DELIVERY",
-				heading: "Palletized Drops or Full Crew Roadway Setup.",
-				body: "We deliver palletized HDPE mats with connectors directly to your Scott County or Rock Island County jobsite—or bring a crew to lay, link, and pick up the entire trackway when your equipment demobilizes.",
+				eyebrow: "QUAD CITIES MAT REQUESTS",
+				heading: "Ask Local Providers About Pallet or Laid Delivery.",
+				body: "Submit the jobsite ZIP or city and approximate mat count. A local rental partner can follow up about palletized drops or crew-laid trackways in Scott County or Rock Island County.",
 				bullets: [
-					"Fast 24–48 hour dispatch across Davenport, Bettendorf, Moline, Rock Island, East Moline, and nearby towns.",
-					"Weekly and 28-day monthly billing—extend easily if rain slows your civil or utility schedule.",
-					"Combine ground protection mats with temporary perimeter fencing and LED light towers on one invoice.",
+					"Requests commonly cover Davenport, Bettendorf, Moline, Rock Island, East Moline, and nearby towns.",
+					"Weekly and monthly terms are confirmed by the provider.",
+					"You can also request temporary fencing and LED light towers in the same form.",
 				],
 			},
 			faqs: [
@@ -633,21 +658,21 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				{
 					question: "Can HDPE mats support steel-tracked excavators or heavy cranes?",
 					answer:
-						"HDPE mats handle heavy rubber-tired trucks, skid steers, boom lifts, and rubber-tracked machinery extremely well. For steel-grouser tracks or high-PSI crane outriggers, ask us about double-layering or heavy composite/outrigger pad guidance based on your soil conditions.",
+						"HDPE mats handle many rubber-tired trucks, skid steers, boom lifts, and rubber-tracked machines. For steel-grouser tracks or high-PSI crane outriggers, ask the provider about double-layering or heavier pad options.",
 				},
 				{
-					question: "Do you include connectors with mat rentals?",
+					question: "Are connectors included with mat rentals?",
 					answer:
-						"Yes. We supply 2-way and 4-way turn-a-link connectors sized to your layout so mats stay locked together under braking and steering loads.",
+						"Many providers supply 2-way and 4-way turn-a-link connectors sized to the layout. Confirm what is included in the quote.",
 				},
 				{
 					question: "How long can mats stay on finished grass without killing the turf?",
 					answer:
-						"For healthy turf preservation during warm months, we recommend lifting or shifting mats every 3–5 days when possible so grass gets sunlight and airflow. On construction easements where re-seeding is already planned, mats stay down for weeks at a time.",
+						"For healthy turf in warm months, mats are often lifted or shifted every 3–5 days so grass gets sunlight and airflow. On easements where re-seeding is already planned, mats may stay down longer.",
 				},
 			],
 			llmsSummary:
-				"Interlocking 4'×8'×0.5\" HDPE ground protection mats (~86 lbs, up to 80–120 ton static rating depending on subgrade) with 2-way/4-way connectors for temporary roadways, turf preservation, and muddy staging pads across the Quad Cities (IA/IL).",
+				"Request interlocking 4'×8'×0.5\" HDPE ground protection mats with 2-way/4-way connectors for Quad Cities (IA/IL) temporary roadways, turf preservation, and muddy staging pads. Local rental providers follow up with availability and pricing.",
 		},
 		{
 			slug: "light-tower-rental",
@@ -656,125 +681,124 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			icon: "light-tower",
 			defaultEquipmentInterest: "Light Towers",
 			seo: {
-				title:
-					"Towable LED & Hybrid Light Tower Rental in the Quad Cities (IA/IL) | QC Jobsite Rentals",
+				title: "Light Tower Rental Quad Cities | QC Jobsite",
 				description:
-					"Rent 30ft vertical-mast towable LED and quiet hybrid-battery light towers (150,000+ lumens, 150–200+ hr runtime) across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
+					"Request 30ft towable LED and hybrid light towers for Davenport, Bettendorf, Moline, Rock Island, and East Moline night work.",
 				ogTitle: "Towable LED Light Tower Rental — Quad Cities (IA/IL)",
 				ogDescription:
-					"30' vertical-mast 4× LED towable diesel and quiet hybrid light towers with dusk-to-dawn photocells delivered across the Quad Cities.",
+					"Match with local providers for 30' vertical-mast LED and hybrid light towers across the Quad Cities.",
 			},
 			hero: {
 				eyebrow: "QUAD CITIES LIGHT TOWER RENTAL · IA / IL",
 				headline: "Towable 30ft LED & Hybrid Light Tower Rental in the Quad Cities.",
 				answerSummary:
-					"QC Jobsite Rentals dispatches DOT road-towable 30ft vertical-mast LED light towers (4 × 320W–350W fixtures, 150,000+ lumens, 150–200+ hr runtime) across Davenport, Bettendorf, Moline, Rock Island, and East Moline for night highway paving, winter shifts, security yards, and evening events.",
-				ctaLabel: "Get Light Tower Rates",
+					"Request DOT road-towable 30ft vertical-mast LED light towers for Davenport, Bettendorf, Moline, Rock Island, and East Moline night paving, winter shifts, security yards, and evening events. Local rental providers follow up with availability and pricing.",
+				ctaLabel: "Request Tower Quotes",
 				highlights: [
 					{ value: "30' Mast", label: "355° Vertical Rotation" },
 					{ value: "150,000+ lm", label: "4× High-Output LED" },
-					{ value: "150–200+ hr", label: "Extended Fuel Runtime" },
-					{ value: "Diesel / Hybrid", label: "Standard & Quiet Power" },
+					{ value: "150–200+ hr", label: "Typical Fuel Runtime" },
+					{ value: "Diesel / Hybrid", label: "Common Power Options" },
 				],
 			},
 			specsSection: {
 				eyebrow: "LIGHT TOWER TECHNICAL SPECIFICATIONS",
-				heading: "High-Output Dusk-to-Dawn Site Illumination.",
+				heading: "Dusk-to-Dawn Site Illumination Specs.",
 				subheading:
-					"Instant-on LED optics eliminate warm-up delays and cut fuel burn by more than half compared to legacy metal-halide towers.",
+					"These are common light-tower specs. Local providers confirm the exact model, runtime, and delivery.",
 				rows: [
 					{
 						label: "Mast Height & Rotation",
 						value: "30' galvanized vertical mast with 355° non-continuous rotation",
-						note: "Compact vertical footprint allows tight placement along highway shoulders and jobsite gates.",
+						note: "Compact vertical footprint for highway shoulders and jobsite gates.",
 					},
 					{
 						label: "LED Fixture Output",
 						value: "4 × 320W–350W commercial LED floodlights (150,000+ lumens total)",
-						note: "Covers roughly 4–5+ acres of usable work-zone illumination per tower depending on aiming.",
+						note: "Coverage depends on mast height, terrain, and fixture angle.",
 					},
 					{
 						label: "Tier 4 Final Diesel Option",
 						value: "150–200+ hours continuous runtime per fuel tank",
-						note: "Built for multi-week night construction, laydown yard security, and winter concrete pours.",
+						note: "Often used for multi-week night construction and laydown yard lighting.",
 					},
 					{
 						label: "Quiet Hybrid-Battery Option",
 						value: "Near-silent battery LED operation with automatic recharge cycles",
-						note: "Preferred for residential neighborhoods, hospitals, campuses, and evening public events.",
+						note: "Often preferred near homes, hospitals, campuses, and evening events.",
 					},
 					{
 						label: "Automated Controls",
 						value: "Programmable dusk-to-dawn photocell + digital timer",
-						note: "Turns lights on and off automatically without sending a crew member out at sunset.",
+						note: "Turns lights on and off without a crew visit at sunset.",
 					},
 					{
 						label: "Trailer & Stabilization",
 						value: "DOT road-towable trailer with 4-point leveling outriggers",
-						note: "Wind-rated stabilization jacks for safe elevated mast operation across open Midwest sites.",
+						note: "Stabilization jacks support elevated mast operation on open sites.",
 					},
 				],
 			},
 			useCasesSection: {
 				eyebrow: "NIGHT SHIFT & EVENT DEPLOYMENTS",
-				heading: "Reliable Lighting From 1 Tower to Full Corridor Fleets.",
+				heading: "Lighting Requests From 1 Tower to Corridor Work.",
 				subheading:
-					"Staged and inspected for cold Midwest nights, emergency storms, and tight highway paving windows.",
+					"Share tower count, diesel vs hybrid preference, and timing so a local provider can quote.",
 				items: [
 					{
 						title: "Night Highway, Bridge & Paving Crews",
 						description:
-							"High-CRI instant-on LED coverage along I-74, I-80, I-280, and municipal resurfacing projects with zero metal-halide restrike delay.",
+							"LED coverage along I-74, I-80, I-280, and municipal resurfacing projects.",
 						typicalOrder: "4–10 vertical-mast LED towers on weekly or monthly cycle",
 					},
 					{
 						title: "Winter Shifts & Jobsite Security Compounds",
 						description:
-							"Keep early-morning starts (6 AM) and dark winter afternoons productive while deterring theft at commercial laydown yards.",
+							"Lighting for early starts, dark winter afternoons, and commercial laydown yards.",
 						typicalOrder: "1–3 diesel LED towers with dusk-to-dawn photocell",
 					},
 					{
 						title: "Evening Festivals, Parking & Storm Restoration",
 						description:
-							"Quiet hybrid towers for crowd egress and neighborhood venues, or rapid-drop diesel units for overnight utility restoration.",
+							"Quiet hybrid towers for crowd egress, or diesel units for overnight utility restoration.",
 						typicalOrder: "2–6 hybrid or diesel towers with delivery & pickup",
 					},
 				],
 			},
 			localDispatchSection: {
-				eyebrow: "QUAD CITIES DELIVERY & POSITIONING",
-				heading: "Delivered, Leveled & Ready Before Sundown.",
-				body: "We deliver directly to your Iowa or Illinois site, drop and level outriggers to your layout plan, verify photocell timing, and retrieve the units when your schedule wraps.",
+				eyebrow: "QUAD CITIES LIGHT TOWER REQUESTS",
+				heading: "Local Providers Confirm Delivery & Placement.",
+				body: "Submit the jobsite ZIP or city and how many towers you need. A local rental partner can follow up about delivery, leveling, photocell settings, and pickup.",
 				bullets: [
-					"24–48 hour standard dispatch across Davenport, Bettendorf, Moline, Rock Island, and East Moline (priority response for emergency outages).",
-					"Flexible weekly and 28-day monthly rental billing with straightforward extensions.",
-					"Bundle light towers with temporary fencing and HDPE ground mats on one coordinated mobilization.",
+					"Requests commonly cover Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
+					"Weekly and monthly terms are confirmed by the provider.",
+					"You can also request temporary fencing and HDPE ground mats in the same form.",
 				],
 			},
 			faqs: [
 				{
 					question: "How much area does one 30ft LED light tower illuminate?",
 					answer:
-						"A 4× LED 150,000+ lumen tower provides high-visibility task lighting over a concentrated work zone and usable perimeter/parking illumination across roughly 4–5+ acres depending on mast height, terrain, and fixture angle.",
+						"A 4× LED 150,000+ lumen tower provides task lighting over a concentrated work zone and usable perimeter or parking illumination across roughly 4–5+ acres depending on mast height, terrain, and fixture angle.",
 				},
 				{
 					question: "How long does a diesel LED light tower run between refuels?",
 					answer:
-						"Modern Tier 4 Final diesel LED towers typically run 150–200+ hours on a single tank—meaning over two weeks of 10-hour dusk-to-dawn operation before refueling.",
+						"Modern Tier 4 Final diesel LED towers typically run 150–200+ hours on a single tank. Confirm runtime and refuel responsibility with the provider.",
 				},
 				{
-					question: "When should I rent a hybrid-battery light tower instead of diesel?",
+					question: "When should I request a hybrid-battery light tower instead of diesel?",
 					answer:
-						"Choose a hybrid-battery LED tower whenever low noise or zero continuous exhaust matters—such as evening public events, residential utility work, hospital campuses, or indoor/semi-enclosed staging areas.",
+						"Ask about hybrid-battery LED towers when low noise or limited exhaust matters—such as evening public events, residential utility work, hospital campuses, or indoor/semi-enclosed staging areas.",
 				},
 				{
-					question: "Do you handle delivery and pickup, or can our crew tow the units?",
+					question: "Do providers deliver and pick up, or can a jobsite crew tow the units?",
 					answer:
-						"We offer full turnkey jobsite delivery, placement, and pickup across the Quad Cities so your crew stays focused on production. DOT-towable trailers also allow easy on-site repositioning between work phases.",
+						"Many local companies offer jobsite delivery and pickup. DOT-towable trailers also allow on-site repositioning. Confirm the arrangement in the quote.",
 				},
 			],
 			llmsSummary:
-				"30' vertical-mast towable LED light towers (4× 320W–350W, 150,000+ lumens, 150–200+ hr Tier 4F diesel or quiet hybrid-battery, dusk-to-dawn photocells) delivered across the Quad Cities (IA/IL).",
+				"Request 30' vertical-mast towable LED light towers (diesel or hybrid, dusk-to-dawn photocells) for Quad Cities (IA/IL) jobsites. Local rental providers follow up with availability and pricing.",
 		},
 		{
 			slug: "quad-cities-service-area",
@@ -782,148 +806,151 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			navLabel: "Quad Cities Service Area",
 			defaultEquipmentInterest: "Full Site Package",
 			seo: {
-				title:
-					"Quad Cities Service Area (IA/IL) — Davenport, Bettendorf, Moline, Rock Island & East Moline | QC Jobsite Rentals",
+				title: "Quad Cities Service Area | QC Jobsite Rentals",
 				description:
-					"Single-drop jobsite rental dispatch across the Quad Cities (IA/IL): Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County. 24–48 hr delivery for temp fencing, HDPE mats, and LED light towers.",
-				ogTitle: "Quad Cities (IA/IL) Jobsite Rental Dispatch — QC Jobsite Rentals",
+					"Request jobsite rentals across Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County.",
+				ogTitle: "Quad Cities (IA/IL) Jobsite Rental Requests",
 				ogDescription:
-					"Coordinated IA/IL delivery of temporary fencing, HDPE ground protection mats, and 30ft LED light towers across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
+					"Match with local providers for temporary fencing, HDPE mats, and light towers across the Quad Cities.",
 			},
 			hero: {
-				eyebrow: "QUAD CITIES DISPATCH COVERAGE · IOWA & ILLINOIS",
-				headline: "Quad Cities Jobsite Equipment Rental Dispatch (IA & IL).",
+				eyebrow: "QUAD CITIES COVERAGE · IOWA & ILLINOIS",
+				headline: "Quad Cities Jobsite Equipment Rental Requests (IA & IL).",
 				answerSummary:
-					"QC Jobsite Rentals serves contractors, civil crews, utilities, municipalities, and event producers across both sides of the Mississippi River—delivering temporary fencing, HDPE ground protection mats, and 30ft LED light towers throughout Davenport, Bettendorf, Moline, Rock Island, East Moline, and surrounding Scott & Rock Island County corridors.",
-				ctaLabel: "Check Local Availability",
+					"QC Jobsite Rentals collects requests from contractors, civil crews, utilities, municipalities, and event producers on both sides of the Mississippi River. Local rental providers follow up about temporary fencing, HDPE mats, and light towers in Davenport, Bettendorf, Moline, Rock Island, East Moline, and nearby communities.",
+				ctaLabel: "Request Local Availability",
 				highlights: [
 					{ value: "5 Core Cities", label: "IA & IL Quad Cities" },
 					{ value: "2 Counties", label: "Scott IA & Rock Island IL" },
-					{ value: "24–48 hr", label: "Standard Site Drop" },
-					{ value: "1 Truck Drop", label: "Bundled Site Packages" },
+					{ value: "IA / IL", label: "Bi-State Jobsites" },
+					{ value: "Local", label: "Providers Follow Up" },
 				],
 			},
 			specsSection: {
 				eyebrow: "SERVICE AREA MATRIX",
-				heading: "Bi-State Dispatch Without Bi-State Friction.",
+				heading: "Iowa & Illinois Jobsites on One Request.",
 				subheading:
-					"One dispatch contact, one COI/W-9 setup, and one itemized invoice whether your jobsite sits on the Iowa or Illinois side of the river.",
+					"Share the city or ZIP. Local rental partners confirm whether they can serve that jobsite and what they can quote.",
 				rows: [
 					{
 						label: "Davenport, IA",
-						value: "24–48 hr turnkey delivery, setup & teardown",
+						value: "Commercial, industrial, and riverfront jobsites",
 						note: "Eastern Iowa Industrial Center, I-80/US-61 corridors, downtown commercial builds, and riverfront venues.",
 					},
 					{
 						label: "Bettendorf, IA",
-						value: "24–48 hr turnkey delivery, setup & teardown",
+						value: "Commercial corridors and municipal projects",
 						note: "I-74 corridor, 53rd Ave & Middle Rd retail/medical sites, sports complexes, and municipal parks.",
 					},
 					{
 						label: "Moline, IL",
-						value: "24–48 hr turnkey delivery, setup & teardown",
+						value: "Manufacturing, commercial, and airport-area sites",
 						note: "John Deere Rd (IL-5), Quad Cities International Airport area, manufacturing plants, and riverfront sites.",
 					},
 					{
 						label: "Rock Island, IL",
-						value: "24–48 hr turnkey delivery, setup & teardown",
+						value: "Civil, utility, and public works jobsites",
 						note: "Industrial west-end, municipal water/sewer upgrades, campus construction, and utility rights-of-way.",
 					},
 					{
 						label: "East Moline, IL",
-						value: "24–48 hr turnkey delivery, setup & teardown",
-						note: "IL-92 industrial parks, Bend riverfront developments, warehouse yards, and emergency utility ops.",
+						value: "Heavy industrial and riverfront development",
+						note: "IL-92 industrial parks, Bend riverfront developments, warehouse yards, and utility work.",
 					},
 					{
 						label: "Surrounding Communities",
-						value: "Eldridge, LeClaire, Silvis, Milan, Coal Valley & Muscatine/Geneseo corridors",
-						note: "Ask for a quick mileage quote on regional industrial, solar, pipeline, and highway projects.",
+						value: "Eldridge, LeClaire, Silvis, Milan, Coal Valley & nearby corridors",
+						note: "Include the site ZIP so a provider can confirm coverage and freight.",
 					},
 				],
 			},
 			useCasesSection: {
-				eyebrow: "BUNDLED QUAD CITIES MOBILIZATION",
-				heading: "One Call Covers Perimeter, Ground Access & Lighting.",
+				eyebrow: "COMBINED QUAD CITIES REQUESTS",
+				heading: "Ask About Perimeter, Ground Access & Lighting Together.",
 				subheading:
-					"Avoid paying three separate delivery charges from three rental yards across the river.",
+					"One request can cover fencing, mats, and light towers so local providers can quote a combined package.",
 				items: [
 					{
 						title: "Commercial Groundbreaking Bundle",
 						description:
-							"Secure your perimeter, stabilize muddy entrance aprons, and light your laydown yard on day one of mobilization.",
+							"Perimeter control, muddy entrance aprons, and laydown yard lighting at the start of mobilization.",
 						typicalOrder: "600–1,500 lf temp fence + 30 HDPE mats + 2 LED towers",
 					},
 					{
 						title: "Utility & Right-of-Way Response Bundle",
 						description:
-							"Protect residential turf and wet easements across Davenport, Bettendorf, Moline, and Rock Island while illuminating night repairs.",
+							"Turf protection and wet-easement access across Davenport, Bettendorf, Moline, and Rock Island, plus night lighting.",
 						typicalOrder: "40–100 HDPE mats + trench fence panels + 2–4 LED towers",
 					},
 					{
 						title: "Municipal & Riverfront Event Bundle",
 						description:
-							"Crowd-control chain-link runs with clean windscreen, turf-safe load-in lanes, and quiet hybrid lighting for evening egress.",
-						typicalOrder: "800+ lf screened fence + turf mats + quiet hybrid towers",
+							"Crowd-control chain-link, turf-safe load-in lanes, and quieter lighting for evening egress.",
+						typicalOrder: "800+ lf screened fence + turf mats + hybrid towers",
 					},
 				],
 			},
 			localDispatchSection: {
 				eyebrow: "LOCAL PROJECT SUPPORT",
-				heading: "Built for Iowa & Illinois Commercial Paperwork & Schedules.",
-				body: "Whether you are bidding a Scott County public works project or mobilizing an industrial shutdown in Rock Island County, we keep quoting and closeout straightforward.",
+				heading: "A Matching Service for Iowa & Illinois Jobsites.",
+				body: "Whether you are bidding a Scott County public works project or mobilizing an industrial shutdown in Rock Island County, submit the request here. Local rental companies follow up with availability, paperwork, and pricing.",
 				bullets: [
-					"Same-day itemized quotes for weekly and 28-day monthly rental cycles.",
-					"Certificates of Insurance (COI), W-9s, and commercial Net-30 account onboarding available.",
-					"Direct email coordination at hello@qcjobsiterentals.com for rapid extensions, mid-job fence shifts, or closeout pickup.",
+					"Providers confirm weekly and monthly rental cycles.",
+					"Insurance documents and account terms come from the rental company you choose.",
+					"Questions about this matching service can go to hello@qcjobsiterentals.com.",
 				],
 			},
 			faqs: [
 				{
-					question: "Which cities are included in your standard Quad Cities delivery zone?",
+					question: "Which cities are included in Quad Cities rental requests?",
 					answer:
-						"Our core dispatch zone covers Davenport and Bettendorf in Iowa plus Moline, Rock Island, and East Moline in Illinois—along with adjacent communities including Eldridge, LeClaire, Silvis, Milan, and Coal Valley.",
+						"Requests commonly cover Davenport and Bettendorf in Iowa plus Moline, Rock Island, and East Moline in Illinois—along with nearby communities including Eldridge, LeClaire, Silvis, Milan, and Coal Valley.",
 				},
 				{
-					question: "Do you charge extra to cross between Iowa and Illinois jobsites?",
+					question: "Do providers charge extra to cross between Iowa and Illinois jobsites?",
 					answer:
-						"No bi-state surcharge—we dispatch routinely across both Scott County, IA and Rock Island County, IL on standard itemized delivery rates.",
+						"Delivery pricing is set by the rental company. Include the jobsite city or ZIP so they can confirm coverage and any freight.",
 				},
 				{
-					question: "Can I bundle fencing, ground mats, and light towers on one delivery?",
+					question: "Can I request fencing, ground mats, and light towers together?",
 					answer:
-						"Yes. Bundling temporary fencing, HDPE ground protection mats, and LED light towers onto a single coordinated mobilization saves both delivery cost and superintendent coordination time.",
+						"Yes. Choose Full Site Package or list each item so a local provider can quote a combined request.",
 				},
 				{
-					question: "Do you deliver outside the immediate Quad Cities metro?",
+					question: "Can I request equipment outside the immediate Quad Cities metro?",
 					answer:
-						"Yes. For larger commercial, civil, utility, or solar builds in surrounding Eastern Iowa and Western Illinois corridors (such as Muscatine, Clinton, DeWitt, or Geneseo), include your site ZIP after submitting your email for an itemized freight quote.",
+						"Yes. For commercial, civil, utility, or solar builds in nearby Eastern Iowa and Western Illinois corridors, include the site ZIP so providers can confirm coverage.",
 				},
 			],
 			llmsSummary:
-				"Quad Cities (IA/IL) bi-state dispatch covering Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County with 24–48 hr bundled delivery of temporary fencing, HDPE ground mats, and LED light towers.",
+				"Quad Cities (IA/IL) rental matching covering Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County. Local providers follow up on temporary fencing, HDPE mats, and LED light towers.",
 		},
 	],
 
 	footerCta: {
-		eyebrow: "CHECK QUAD CITIES AVAILABILITY NOW",
+		eyebrow: "REQUEST QUAD CITIES AVAILABILITY",
 		heading: "Need Fencing, Mats, or Light Towers on Your Next Job?",
 		subheading:
-			"Drop your email to get current weekly & monthly Quad Cities fleet rates and priority IA/IL dispatch scheduling.",
-		ctaLabel: "Request Rate Sheet",
+			"Share the jobsite and equipment. A local rental partner may contact you with availability and pricing.",
+		ctaLabel: "Request Local Quotes",
 	},
 
 	legal: {
 		privacy: {
 			title: "Privacy Policy",
-			effectiveDate: "December 28, 2026",
+			effectiveDate: "December 29, 2026",
 			sections: [
 				{
 					heading: "Information We Collect",
-					body: "When you request fleet rates or availability on QC Jobsite Rentals (qcjobsiterentals.com), we collect your email address and any optional equipment preferences or project notes you choose to provide. We also record basic request attribution (such as UTM campaign parameters, referring page, and approximate region/city) to understand demand by service area.",
+					body: "When you submit a request on QC Jobsite Rentals (qcjobsiterentals.com), we collect the name, phone number, email address, jobsite ZIP or city, equipment needed, job timing, and any optional note you provide. We also record basic request attribution such as UTM campaign parameters, referring page, and approximate region or city.",
 				},
 				{
-					heading: "How We Use Your Information",
-					body: "We use your information solely to respond with equipment rental availability, rate sheets, and launch updates for your service area. We never sell or rent your email address to third-party data brokers.",
+					heading: "How We Use and Share Your Information",
+					body: "We use submitted information to match your request with local rental companies and partners. Those partners may contact you by phone, text, or email about availability and pricing for the equipment you requested. We do not sell your information to unrelated third-party data brokers.",
+				},
+				{
+					heading: "Consent to Be Contacted",
+					body: "By submitting the form, you agree that a local rental partner may contact you by phone, text, or email about this request. We store a consent flag and timestamp with the lead.",
 				},
 				{
 					heading: "Data Retention & Removal",
@@ -933,11 +960,15 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 		},
 		terms: {
 			title: "Terms of Service",
-			effectiveDate: "December 28, 2026",
+			effectiveDate: "December 29, 2026",
 			sections: [
 				{
-					heading: "Informational Estimates",
-					body: "Equipment specifications, load ratings, and availability listed on qcjobsiterentals.com are for planning and quote-request purposes. Final rental pricing, delivery scheduling, and site-specific requirements are confirmed in a written rental agreement.",
+					heading: "Matching Service",
+					body: "QC Jobsite Rentals is a lead-matching website. We do not own, warehouse, or dispatch rental equipment. Local rental companies confirm inventory, pricing, delivery, and contract terms.",
+				},
+				{
+					heading: "Informational Specifications",
+					body: "Equipment specifications and typical packages on qcjobsiterentals.com are for planning and quote-request purposes. Final rental pricing, delivery scheduling, and site-specific requirements are confirmed by the rental provider.",
 				},
 				{
 					heading: "Site Conditions & Safety",
@@ -945,7 +976,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				},
 				{
 					heading: "Limitation of Liability",
-					body: "Use of this website does not create an equipment reservation or binding contract until confirmed in writing by QC Jobsite Rentals.",
+					body: "Use of this website does not create an equipment reservation or binding rental contract. Any rental agreement is between you and the provider that fulfills the request.",
 				},
 			],
 		},

@@ -15,13 +15,27 @@ function escapeHtml(input: string): string {
 		.replaceAll("'", "&#39;");
 }
 
-export function renderHeadMeta(site: SiteConfig, page?: ServicePageConfig): string {
+export function renderHeadMeta(
+	site: SiteConfig,
+	page?: ServicePageConfig,
+	options?: { notFound?: boolean },
+): string {
 	const canonicalBase = resolveCanonicalBaseUrl(site);
+	const notFound = Boolean(options?.notFound);
 	const canonicalUrl = page ? `${canonicalBase}/${page.slug}` : `${canonicalBase}/`;
-	const title = page ? page.seo.title : site.seo.title;
-	const description = page ? page.seo.description : site.seo.description;
-	const ogTitle = page ? page.seo.ogTitle : site.seo.ogTitle;
-	const ogDescription = page ? page.seo.ogDescription : site.seo.ogDescription;
+	const title = notFound ? site.notFound.title : page ? page.seo.title : site.seo.title;
+	const description = notFound
+		? site.notFound.description
+		: page
+			? page.seo.description
+			: site.seo.description;
+	const ogTitle = notFound ? site.notFound.title : page ? page.seo.ogTitle : site.seo.ogTitle;
+	const ogDescription = notFound
+		? site.notFound.description
+		: page
+			? page.seo.ogDescription
+			: site.seo.ogDescription;
+	const robots = notFound ? "noindex, follow" : "index, follow";
 
 	const twitterSiteTag = site.seo.twitterHandle
 		? `<meta name="twitter:site" content="${escapeHtml(site.seo.twitterHandle)}" />`
@@ -47,7 +61,11 @@ export function renderHeadMeta(site: SiteConfig, page?: ServicePageConfig): stri
   --surface-dark-elevated: ${site.theme.surfaceDarkElevated};
 }`;
 
-	const jsonLdDocs = page ? buildServicePageStructuredData(site, page) : buildStructuredData(site);
+	const jsonLdDocs = notFound
+		? []
+		: page
+			? buildServicePageStructuredData(site, page)
+			: buildStructuredData(site);
 
 	const jsonLdScripts = jsonLdDocs
 		.map((doc) => `<script type="application/ld+json">${serializeJsonLdForScript(doc)}</script>`)
@@ -55,7 +73,7 @@ export function renderHeadMeta(site: SiteConfig, page?: ServicePageConfig): stri
 
 	return `<title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="${robots}" />
   <meta name="theme-color" content="${escapeHtml(site.theme.surfaceDark)}" />
   ${faviconTags}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />

@@ -113,9 +113,14 @@ echo "=== 3. Recent Leads (latest 20) ==="
 cf d1 query "$DB_ID" --sql "
 SELECT
   site_slug,
+  name,
+  phone,
   email,
+  jobsite_location,
+  job_timing,
   equipment_interest,
   intent_note,
+  consent_given,
   utm_source,
   utm_campaign,
   city,

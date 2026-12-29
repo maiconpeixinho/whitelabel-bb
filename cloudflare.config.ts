@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
 			assets: {
 				runWorkerFirst: true,
 				htmlHandling: "drop-trailing-slash",
+				notFoundHandling: "404-page",
 			},
 			domains: site.customDomains?.length ? site.customDomains : undefined,
 			observability: {
@@ -32,6 +33,9 @@ export default defineConfig(({ mode }) => {
 					name: SHARED_D1_DATABASE_NAME,
 				}),
 				SITE_SLUG: bindings.text(site.slug),
+				EMAIL: bindings.sendEmail(),
+				LEAD_ALERT_TO: bindings.secret(),
+				LEAD_ALERT_FROM: bindings.text("hello@qcjobsiterentals.com"),
 			},
 		},
 	};

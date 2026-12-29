@@ -75,7 +75,7 @@ export function buildAreaServedList(site: SiteConfig): Array<AreaServedPlace> {
 
 export interface OrganizationJsonLd {
 	"@context": "https://schema.org";
-	"@type": Array<"LocalBusiness" | "Organization">;
+	"@type": "Organization";
 	"@id": string;
 	name: string;
 	url: string;
@@ -119,7 +119,6 @@ export interface ServiceJsonLd {
 		itemListElement: Array<{
 			"@type": "Offer";
 			position: number;
-			availability: string;
 			url: string;
 			itemOffered: {
 				"@type": "Service";
@@ -182,7 +181,7 @@ export function buildStructuredData(
 
 	const organization: OrganizationJsonLd = {
 		"@context": "https://schema.org",
-		"@type": ["LocalBusiness", "Organization"],
+		"@type": "Organization",
 		"@id": orgId,
 		name: site.brand.name,
 		url: `${baseUrl}/`,
@@ -205,7 +204,7 @@ export function buildStructuredData(
 		"@type": "Service",
 		"@id": `${baseUrl}/#rental-service`,
 		name: `${site.brand.name} — ${site.brand.tagline}`,
-		serviceType: "Commercial Jobsite Equipment Rental",
+		serviceType: "Jobsite equipment rental matching",
 		description: site.seo.description,
 		url: `${baseUrl}/`,
 		provider: {
@@ -217,11 +216,10 @@ export function buildStructuredData(
 		areaServed,
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
-			name: `${site.brand.name} Core Rental Fleet`,
+			name: `${site.brand.name} Jobsite Equipment Requests`,
 			itemListElement: site.equipmentSection.items.map((item, index) => ({
 				"@type": "Offer",
 				position: index + 1,
-				availability: "https://schema.org/InStock",
 				url: item.pageSlug ? `${baseUrl}/${item.pageSlug}` : `${baseUrl}/#equip-${item.id}`,
 				itemOffered: {
 					"@type": "Service",
@@ -292,7 +290,7 @@ export function buildServicePageStructuredData(
 		name: page.hero.headline,
 		serviceType:
 			page.kind === "service-area"
-				? `${site.serviceArea?.regionName ?? site.brand.regionLabel} Jobsite Equipment Rental Dispatch`
+				? `${site.serviceArea?.regionName ?? site.brand.regionLabel} Jobsite Equipment Rental Matching`
 				: page.navLabel,
 		description: page.seo.description,
 		url: pageUrl,
