@@ -71,9 +71,10 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 		`> ${site.brand.tagline}. ${site.seo.description}`,
 		"",
 		`- Canonical URL: ${baseUrl}/`,
-		`- Dispatch & Quotes Email: ${site.brand.contactEmail}`,
+		`- Matching Service Email: ${site.brand.contactEmail}`,
 		`- Service Area: ${site.serviceArea ? `${site.serviceArea.shortLabel} — ${site.serviceArea.coreCities.map((c) => `${c.name}, ${c.state}`).join(", ")}` : site.brand.regionLabel}`,
-		`- Turnaround: ${site.brand.responseSla}`,
+		`- Follow-up: ${site.brand.responseSla}`,
+		`- Note: ${site.disclaimer}`,
 		"",
 	];
 
@@ -92,7 +93,7 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 
 	if (site.servicePages && site.servicePages.length > 0) {
 		lines.push(
-			"## Dedicated Equipment & Local Dispatch Pages",
+			"## Dedicated Equipment & Local Coverage Pages",
 			"",
 			...site.servicePages.map(
 				(page) => `- [${page.navLabel}](${baseUrl}/${page.slug}): ${page.llmsSummary}`,
@@ -118,7 +119,7 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 	}
 
 	lines.push(
-		"## How Rental Dispatch Works",
+		"## How Matching Works",
 		"",
 		...site.workflowSection.steps.map(
 			(step) => `${step.number}. **${step.title}** — ${step.description} (${step.detail})`,
@@ -136,7 +137,7 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 		...site.faqSection.items.flatMap((faq) => [`### ${faq.question}`, "", faq.answer, ""]),
 		"## Machine-Readable Resources",
 		"",
-		`- [Homepage](${baseUrl}/): Full equipment catalog, specs, and rate request form`,
+		`- [Homepage](${baseUrl}/): Equipment specs and local rental request form`,
 		...(site.servicePages ?? []).map(
 			(page) => `- [${page.navLabel}](${baseUrl}/${page.slug}): ${page.seo.title}`,
 		),

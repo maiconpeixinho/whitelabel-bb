@@ -1,0 +1,4 @@
+# Local-only secrets/vars for `cf dev`. Copy to `.dev.vars` (gitignored).
+# Destination inbox for instant lead alerts. Use a verified Email Routing destination.
+LEAD_ALERT_TO=owner@example.com
+LEAD_ALERT_FROM=hello@qcjobsiterentals.com

@@ -10,9 +10,15 @@ const SCHEMA_STATEMENTS = [
 	`CREATE TABLE IF NOT EXISTS leads (
 		id TEXT PRIMARY KEY,
 		site_slug TEXT NOT NULL,
-		email TEXT NOT NULL,
+		email TEXT,
+		name TEXT,
+		phone TEXT,
+		jobsite_location TEXT,
+		job_timing TEXT,
 		equipment_interest TEXT,
 		intent_note TEXT,
+		consent_given INTEGER NOT NULL DEFAULT 0,
+		consent_at TEXT,
 		utm_source TEXT,
 		utm_medium TEXT,
 		utm_campaign TEXT,
@@ -54,6 +60,42 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(response.headers.get("location")).toBe(
 			"https://qcjobsiterentals.com/temporary-fencing-rental?utm_source=google&utm_campaign=fence",
 		);
+	});
+
+	it("301 redirects plain http requests to canonical https apex", async () => {
+		const response = await exports.default.fetch(
+			"http://www.qcjobsiterentals.com/light-tower-rental/?utm_source=bing",
+			{ redirect: "manual" },
+		);
+		expect(response.status).toBe(301);
+		expect(response.headers.get("location")).toBe(
+			"https://qcjobsiterentals.com/light-tower-rental?utm_source=bing",
+		);
+	});
+
+	it("301 redirects trailing slashes and /index.html to the canonical path", async () => {
+		const slash = await exports.default.fetch(
+			"https://qcjobsiterentals.com/temporary-fencing-rental/",
+			{ redirect: "manual" },
+		);
+		expect(slash.status).toBe(301);
+		expect(slash.headers.get("location")).toBe("/temporary-fencing-rental");
+
+		const indexHtml = await exports.default.fetch("https://qcjobsiterentals.com/index.html", {
+			redirect: "manual",
+		});
+		expect(indexHtml.status).toBe(301);
+		expect(indexHtml.headers.get("location")).toBe("/");
+	});
+
+	it("returns a helpful 404 page with status 404", async () => {
+		const response = await exports.default.fetch("https://qcjobsiterentals.com/missing-page");
+		expect(response.status).toBe(404);
+		const html = await response.text();
+		expect(html).toContain("This page is not available.");
+		expect(html).toContain('href="/temporary-fencing-rental"');
+		expect(html).toContain('href="/ground-protection-mats-rental"');
+		expect(html).toContain('href="/light-tower-rental"');
 	});
 
 	it("serves /robots.txt allowing search & AI crawlers and disallowing /api/", async () => {
@@ -116,7 +158,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("Temporary Chain-Link Fencing");
 		expect(text).toContain("HDPE Ground Protection Mats");
 		expect(text).toContain("Towable LED & Hybrid Light Towers");
-		expect(text).toContain("## How Rental Dispatch Works");
+		expect(text).toContain("## How Matching Works");
 		expect(text).toContain("## Frequently Asked Questions");
 	});
 
@@ -148,6 +190,10 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(head).toContain(
 			'<meta property="og:image" content="https://qcjobsiterentals.com/og-image.png" />',
 		);
+		expect(site.seo.title.length).toBeLessThanOrEqual(60);
+		expect(site.seo.description.length).toBeLessThanOrEqual(155);
+		expect(html).not.toContain("In Stock");
+		expect(html).not.toContain("Specs &amp; rates");
 
 		const matches = Array.from(
 			head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
@@ -161,7 +207,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 
 		expect(docs[0]).toMatchObject({
 			"@context": "https://schema.org",
-			"@type": ["LocalBusiness", "Organization"],
+			"@type": "Organization",
 			email: "hello@qcjobsiterentals.com",
 			logo: "https://qcjobsiterentals.com/brands/qcjobsiterentals/logo.png",
 			areaServed: expect.arrayContaining([
@@ -220,6 +266,8 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 			expect(html).toContain('data-signup-widget="hero"');
 
 			const head = renderHeadMeta(site, page);
+			expect(page.seo.title.length).toBeLessThanOrEqual(60);
+			expect(page.seo.description.length).toBeLessThanOrEqual(155);
 			expect(head).toContain(
 				`<link rel="canonical" href="https://qcjobsiterentals.com/${page.slug}" />`,
 			);
@@ -300,6 +348,18 @@ describe("smoke-test Worker API", () => {
 		expect(body.ok).toBe(false);
 	});
 
+	it("requires a phone number or email address on POST /api/signup", async () => {
+		const response = await exports.default.fetch("https://qcjobsiterentals.com/api/signup", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ name: "Pat Lee", jobsite_location: "52801" }),
+		});
+		expect(response.status).toBe(400);
+		const body = await response.json<{ ok: boolean; error: string }>();
+		expect(body.ok).toBe(false);
+		expect(body.error).toMatch(/phone number or email/i);
+	});
+
 	it("silently ignores honeypot bot submissions without writing to D1", async () => {
 		const response = await exports.default.fetch("https://qcjobsiterentals.com/api/signup", {
 			method: "POST",
@@ -318,13 +378,19 @@ describe("smoke-test Worker API", () => {
 		expect(row).toBeNull();
 	});
 
-	it("creates a lead with optional pre-tagged equipment_interest and updates via PATCH", async () => {
+	it("creates a lead with contact fields, consent, and updates via PATCH", async () => {
 		const createRes = await exports.default.fetch("https://qcjobsiterentals.com/api/signup", {
 			method: "POST",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({
+				name: "Pat Lee",
+				phone: "(563) 555-0142",
 				email: "PM@ContractorCo.com",
+				jobsite_location: "52801",
+				job_timing: "Within 2 weeks",
 				equipment_interest: ["Temporary Fencing"],
+				intent_note: "Need privacy screen",
+				consent: true,
 				utm_source: "google",
 				utm_medium: "cpc",
 				utm_campaign: "temp-fence-qc",
@@ -340,10 +406,14 @@ describe("smoke-test Worker API", () => {
 		expect(created.ok).toBe(true);
 		expect(created.leadId).toMatch(/^[0-9a-f-]{36}$/i);
 
-		const initialRow = await env.DB.prepare("SELECT equipment_interest FROM leads WHERE id = ?")
+		const initialRow = await env.DB.prepare(
+			"SELECT equipment_interest, phone, consent_given FROM leads WHERE id = ?",
+		)
 			.bind(created.leadId)
-			.first<{ equipment_interest: string }>();
+			.first<{ equipment_interest: string; phone: string; consent_given: number }>();
 		expect(initialRow?.equipment_interest).toBe("Temporary Fencing");
+		expect(initialRow?.phone).toBe("5635550142");
+		expect(initialRow?.consent_given).toBe(1);
 
 		const patchRes = await exports.default.fetch(
 			`https://qcjobsiterentals.com/api/signup/${created.leadId}`,
@@ -360,12 +430,15 @@ describe("smoke-test Worker API", () => {
 		expect(patchRes.status).toBe(200);
 
 		const row = await env.DB.prepare(
-			"SELECT site_slug, email, equipment_interest, intent_note, utm_source, utm_campaign FROM leads WHERE id = ?",
+			"SELECT site_slug, email, name, jobsite_location, job_timing, equipment_interest, intent_note, utm_source, utm_campaign FROM leads WHERE id = ?",
 		)
 			.bind(created.leadId)
 			.first<{
 				site_slug: string;
 				email: string;
+				name: string;
+				jobsite_location: string;
+				job_timing: string;
 				equipment_interest: string;
 				intent_note: string;
 				utm_source: string;
@@ -375,10 +448,40 @@ describe("smoke-test Worker API", () => {
 		expect(row).toEqual({
 			site_slug: "qcjobsiterentals",
 			email: "pm@contractorco.com",
+			name: "Pat Lee",
+			jobsite_location: "52801",
+			job_timing: "Within 2 weeks",
 			equipment_interest: "Temporary Fencing, Light Towers",
 			intent_note: "600 lf next month in Davenport",
 			utm_source: "google",
 			utm_campaign: "temp-fence-qc",
+		});
+	});
+
+	it("accepts a phone-only lead and still saves when alert email is unconfigured", async () => {
+		const createRes = await exports.default.fetch("https://qcjobsiterentals.com/api/signup", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({
+				name: "Jordan Hale",
+				phone: "3095550199",
+				jobsite_location: "Moline",
+				job_timing: "This month",
+				equipment_interest: ["Light Towers"],
+				consent: true,
+			}),
+		});
+		expect(createRes.status).toBe(201);
+		const created = await createRes.json<{ ok: boolean; leadId: string }>();
+		const row = await env.DB.prepare(
+			"SELECT email, phone, jobsite_location FROM leads WHERE id = ?",
+		)
+			.bind(created.leadId)
+			.first<{ email: string | null; phone: string; jobsite_location: string }>();
+		expect(row).toEqual({
+			email: null,
+			phone: "3095550199",
+			jobsite_location: "Moline",
 		});
 	});
 

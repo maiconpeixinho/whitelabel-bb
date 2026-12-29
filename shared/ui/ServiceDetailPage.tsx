@@ -22,9 +22,9 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 
 	function handleCtaClick() {
 		trackFirstPartyEvent("cta_click", attributionRef.current);
-		const heroEmail = document.getElementById("email-hero");
-		if (heroEmail instanceof HTMLInputElement) {
-			window.setTimeout(() => heroEmail.focus({ preventScroll: true }), 250);
+		const heroName = document.getElementById("name-hero");
+		if (heroName instanceof HTMLInputElement) {
+			window.setTimeout(() => heroName.focus({ preventScroll: true }), 250);
 		}
 	}
 
@@ -82,8 +82,8 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 									<div>
 										<h2>
 											{page.kind === "service-area"
-												? `${site.serviceArea?.shortLabel ?? "Local"} Dispatch Zones`
-												: `${page.navLabel} — Ready to Dispatch`}
+												? `${site.serviceArea?.shortLabel ?? "Local"} Coverage`
+												: `${page.navLabel} — Common Specs`}
 										</h2>
 										<p>
 											{site.serviceArea
@@ -103,7 +103,7 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 														</div>
 														<div className="spec-row-value">{city.role}</div>
 													</div>
-													<span className="status-pill">24–48 hr</span>
+													<span className="status-pill">Ask</span>
 												</div>
 											))
 										: page.specsSection.rows.slice(0, 4).map((row) => (
@@ -112,7 +112,7 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 														<div className="spec-row-label">{row.label}</div>
 														<div className="spec-row-value">{row.value}</div>
 													</div>
-													<span className="status-pill">In Stock</span>
+													<span className="status-pill">Ask</span>
 												</div>
 											))}
 								</div>
@@ -142,7 +142,7 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 											{page.kind === "service-area" ? "Service Zone" : "Specification"}
 										</th>
 										<th scope="col">
-											{page.kind === "service-area" ? "Dispatch SLA" : "Standard Fleet Detail"}
+											{page.kind === "service-area" ? "Typical Coverage" : "Common Spec Detail"}
 										</th>
 										<th scope="col">Jobsite Notes</th>
 									</tr>
@@ -230,7 +230,7 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 										</span>
 										<h3>{other.navLabel}</h3>
 										<p>{other.llmsSummary}</p>
-										<span className="equip-cta">View specs &amp; dispatch →</span>
+										<span className="equip-cta">View specs →</span>
 									</a>
 								))}
 							</div>
@@ -240,8 +240,8 @@ export function ServiceDetailPage({ site, page }: ServiceDetailPageProps) {
 
 				<section className="footer-cta-section" id="bottom-signup">
 					<div className="container footer-cta-inner">
-						<p className="eyebrow">PRIORITY DISPATCH QUOTE</p>
-						<h2>Ready to Schedule {page.navLabel}?</h2>
+						<p className="eyebrow">REQUEST LOCAL AVAILABILITY</p>
+						<h2>Need {page.navLabel} on a Quad Cities jobsite?</h2>
 						<p className="footer-cta-sub">{site.footerCta.subheading}</p>
 						<div className="footer-signup-wrap">
 							<SignupWidget

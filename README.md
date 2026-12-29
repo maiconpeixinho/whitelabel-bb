@@ -13,28 +13,40 @@ A $0, config-driven multi-site template for launching and comparing smoke-test p
 - **Database name:** `smoke-test-leads`
 - **Database ID:** `da65533d-76c8-4042-8410-8460fc12527e`
 - **Migration:** `migrations/0001_init.sql`
-  - `leads` (`id`, `site_slug`, `email`, `equipment_interest`, `intent_note`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referrer`, `country`, `region`, `city`, `created_at`, `updated_at`)
+  - `leads` (`id`, `site_slug`, `email`, `name`, `phone`, `jobsite_location`, `job_timing`, `equipment_interest`, `intent_note`, `consent_given`, `consent_at`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referrer`, `country`, `region`, `city`, `created_at`, `updated_at`)
   - `events` (`id`, `site_slug`, `event_type`, `utm_source`, `utm_campaign`, `referrer`, `country`, `created_at`)
 
 Apply migrations to the shared D1 database:
 
 ```bash
+# Local development database only
+npx cf d1 migrations apply da65533d-76c8-4042-8410-8460fc12527e --local --dir ./migrations
+
+# Remote production database (run at deploy time; do not run from this PR)
 npx cf d1 migrations apply da65533d-76c8-4042-8410-8460fc12527e --dir ./migrations
 ```
+
+Lead-alert email bindings/secrets (set at deploy time, not in git):
+
+- `EMAIL`: `send_email` binding
+- `LEAD_ALERT_TO`: secret with the verified destination inbox
+- `LEAD_ALERT_FROM`: `hello@qcjobsiterentals.com`
+
+Alert failures never block saving a lead. Copy `.dev.vars.example` to `.dev.vars` for local `cf dev`.
 
 ## Automatic SEO & AI-Answer (GEO) Outputs
 
 Every site defined in `sites/<slug>/site.config.ts` automatically gets:
 
 - **Build-time React SSG + client hydration:** `LandingPage` is pre-rendered with `renderToString` into `index.html` and hydrated via `hydrateRoot`, so non-JS crawlers read 100% of the page copy, specs, and FAQs.
-- **Canonical `www` → apex 301 redirect:** When `primaryDomain` is set in `site.config.ts`, requests to `https://www.<primaryDomain>` permanently redirect (`301`) to `https://<primaryDomain>` preserving path and query string.
+- **Canonical HTTPS apex 301 redirects:** When `primaryDomain` is set, `http://` and `www` requests permanently redirect (`301`) to `https://<primaryDomain>`, preserving path and query string. Trailing-slash and `/index.html` URLs also 301 to the canonical path.
 - **Auto-generated machine-readable endpoints:** `/robots.txt` (allowing major search & AI crawlers and disallowing `/api/`), `/sitemap.xml`, and `/llms.txt` generated directly from `site.config.ts`.
-- **JSON-LD structured data in `<head>`:** `LocalBusiness`/`Organization`, `Service` + `OfferCatalog` (with concrete equipment specs), and `FAQPage`.
+- **JSON-LD structured data in `<head>`:** `Organization`, `Service` + `OfferCatalog` (equipment request matching, not owned inventory), and `FAQPage`.
 
 ## API Endpoints
 
 - `GET /api/health` — Returns `{ ok: true, siteSlug }`
-- `POST /api/signup` — Validates email, silently ignores honeypot bots, captures `request.cf` city/region/country + UTMs + referrer, inserts into `leads`, returns `{ ok: true, leadId }`
+- `POST /api/signup` — Validates name plus phone or email, optional ZIP/city, equipment, timing, note, and consent; silently ignores honeypot bots; captures `request.cf` city/region/country + UTMs + referrer; inserts into `leads`; queues a lead-alert email; returns `{ ok: true, leadId }`
 - `PATCH /api/signup/:id` — Updates optional post-signup `equipment_interest` chips and `intent_note`
 - `POST /api/event` — Records lightweight first-party analytics (`page_view`, `cta_click`, `signup_completed`)
 
