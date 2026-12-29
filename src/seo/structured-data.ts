@@ -32,13 +32,11 @@ export function resolvePrimaryDomain(site: SiteConfig): string | null {
 	return null;
 }
 
-function resolveAbsoluteImageUrl(site: SiteConfig, baseUrl: string): string {
-	if (site.seo.ogImagePath.startsWith("https://") || site.seo.ogImagePath.startsWith("http://")) {
-		return site.seo.ogImagePath;
+function resolveAbsoluteAssetUrl(assetPath: string, baseUrl: string): string {
+	if (assetPath.startsWith("https://") || assetPath.startsWith("http://")) {
+		return assetPath;
 	}
-	const path = site.seo.ogImagePath.startsWith("/")
-		? site.seo.ogImagePath
-		: `/${site.seo.ogImagePath}`;
+	const path = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
 	return `${baseUrl}${path}`;
 }
 
@@ -52,6 +50,7 @@ export interface OrganizationJsonLd {
 	description: string;
 	slogan: string;
 	image: string;
+	logo?: string;
 	areaServed: {
 		"@type": "AdministrativeArea";
 		name: string;
@@ -121,7 +120,10 @@ export function buildStructuredData(
 	fallbackOrigin?: string,
 ): Array<JsonLdDocument> {
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
-	const imageUrl = resolveAbsoluteImageUrl(site, baseUrl);
+	const imageUrl = resolveAbsoluteAssetUrl(site.seo.ogImagePath, baseUrl);
+	const logoUrl = site.brand.logo
+		? resolveAbsoluteAssetUrl(site.brand.logo.src, baseUrl)
+		: undefined;
 	const orgId = `${baseUrl}/#organization`;
 
 	const organization: OrganizationJsonLd = {
@@ -134,6 +136,7 @@ export function buildStructuredData(
 		description: site.seo.description,
 		slogan: site.brand.tagline,
 		image: imageUrl,
+		...(logoUrl ? { logo: logoUrl } : null),
 		areaServed: {
 			"@type": "AdministrativeArea",
 			name: site.brand.regionLabel,

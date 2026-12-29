@@ -457,14 +457,33 @@ export function LandingPage({ site }: LandingPageProps) {
 
 			<header className="site-header">
 				<div className="container header-inner">
-					<a href="#" className="brand-link">
-						<span className="brand-mark" aria-hidden="true">
-							{site.brand.shortMark}
-						</span>
-						<span className="brand-text">
-							<span className="brand-name">{site.brand.name}</span>
-							<span className="brand-sub">{site.brand.regionLabel}</span>
-						</span>
+					<a href="#" className="brand-link" aria-label={`${site.brand.name} — Home`}>
+						{site.brand.logo ? (
+							<picture className="brand-logo-picture">
+								{site.brand.logo.webpSrc ? (
+									<source srcSet={site.brand.logo.webpSrc} type="image/webp" />
+								) : null}
+								<img
+									src={site.brand.logo.src}
+									alt={site.brand.logo.alt}
+									width={site.brand.logo.width}
+									height={site.brand.logo.height}
+									className="brand-logo-img"
+									decoding="async"
+									fetchPriority="high"
+								/>
+							</picture>
+						) : (
+							<>
+								<span className="brand-mark" aria-hidden="true">
+									{site.brand.shortMark}
+								</span>
+								<span className="brand-text">
+									<span className="brand-name">{site.brand.name}</span>
+									<span className="brand-sub">{site.brand.regionLabel}</span>
+								</span>
+							</>
+						)}
 					</a>
 
 					<nav className="site-nav" aria-label="Primary navigation">
@@ -669,13 +688,30 @@ export function LandingPage({ site }: LandingPageProps) {
 			<footer className="site-footer">
 				<div className="container footer-inner">
 					<div className="footer-brand">
-						<span className="brand-mark brand-mark-sm" aria-hidden="true">
-							{site.brand.shortMark}
-						</span>
-						<div>
-							<strong>{site.brand.name}</strong>
-							<p>{site.brand.tagline}</p>
-						</div>
+						{site.brand.logo?.lightSrc ? (
+							<>
+								<img
+									src={site.brand.logo.lightSrc}
+									alt={site.brand.logo.alt}
+									width={site.brand.logo.width}
+									height={site.brand.logo.height}
+									className="footer-logo-img"
+									loading="lazy"
+									decoding="async"
+								/>
+								<p className="footer-tagline">{site.brand.tagline}</p>
+							</>
+						) : (
+							<>
+								<span className="brand-mark brand-mark-sm" aria-hidden="true">
+									{site.brand.shortMark}
+								</span>
+								<div>
+									<strong>{site.brand.name}</strong>
+									<p>{site.brand.tagline}</p>
+								</div>
+							</>
+						)}
 					</div>
 					<div className="footer-links">
 						<a href={`mailto:${site.brand.contactEmail}`}>{site.brand.contactEmail}</a>

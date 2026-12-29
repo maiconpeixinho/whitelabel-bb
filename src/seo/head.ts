@@ -21,10 +21,22 @@ export function renderHeadMeta(site: SiteConfig): string {
 		? `<meta name="twitter:site" content="${escapeHtml(site.seo.twitterHandle)}" />`
 		: "";
 
+	const faviconTags = site.brand.favicon
+		? [
+				`<link rel="icon" type="image/png" sizes="64x64" href="${escapeHtml(site.brand.favicon.pngSrc)}" />`,
+				...(site.brand.favicon.appleTouchIconSrc
+					? [
+							`<link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(site.brand.favicon.appleTouchIconSrc)}" />`,
+						]
+					: []),
+			].join("\n  ")
+		: `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`;
+
 	const themeVars = `:root {
   --accent: ${site.theme.accent};
   --accent-hover: ${site.theme.accentHover};
   --accent-ink: ${site.theme.accentInk};
+  --accent-on-light: ${site.theme.accentOnLight ?? site.theme.accentHover};
   --surface-dark: ${site.theme.surfaceDark};
   --surface-dark-elevated: ${site.theme.surfaceDarkElevated};
 }`;
@@ -37,7 +49,7 @@ export function renderHeadMeta(site: SiteConfig): string {
   <meta name="description" content="${escapeHtml(site.seo.description)}" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="${escapeHtml(site.theme.surfaceDark)}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  ${faviconTags}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${escapeHtml(site.brand.name)}" />

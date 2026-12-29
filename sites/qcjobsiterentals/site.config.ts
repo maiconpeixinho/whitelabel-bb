@@ -20,14 +20,27 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 		regionLabel: "Commercial & Civil Fleet Dispatch",
 		contactEmail: "hello@qcjobsiterentals.com",
 		responseSla: "Same-day quote turnaround",
+		logo: {
+			src: "/brands/qcjobsiterentals/logo.png",
+			webpSrc: "/brands/qcjobsiterentals/logo.webp",
+			lightSrc: "/brands/qcjobsiterentals/logo-light.png",
+			alt: "QC Jobsite Rentals",
+			width: 680,
+			height: 236,
+		},
+		favicon: {
+			pngSrc: "/brands/qcjobsiterentals/favicon.png",
+			appleTouchIconSrc: "/brands/qcjobsiterentals/apple-touch-icon.png",
+		},
 	},
 
 	theme: {
-		accent: "#f59e0b",
-		accentHover: "#d97706",
-		accentInk: "#0b1120",
-		surfaceDark: "#0b1120",
-		surfaceDarkElevated: "#141d31",
+		accent: "#fb6405",
+		accentHover: "#e05500",
+		accentInk: "#ffffff",
+		accentOnLight: "#c2410c",
+		surfaceDark: "#021e49",
+		surfaceDarkElevated: "#08295c",
 	},
 
 	seo: {

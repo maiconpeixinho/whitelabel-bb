@@ -54,12 +54,25 @@ export interface SiteConfig {
 		regionLabel: string;
 		contactEmail: string;
 		responseSla: string;
+		logo?: {
+			src: string;
+			webpSrc?: string;
+			lightSrc?: string;
+			alt: string;
+			width: number;
+			height: number;
+		};
+		favicon?: {
+			pngSrc: string;
+			appleTouchIconSrc?: string;
+		};
 	};
 
 	theme: {
 		accent: string;
 		accentHover: string;
 		accentInk: string;
+		accentOnLight?: string;
 		surfaceDark: string;
 		surfaceDarkElevated: string;
 	};

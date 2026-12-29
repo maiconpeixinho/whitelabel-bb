@@ -97,11 +97,15 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("## Frequently Asked Questions");
 	});
 
-	it("pre-renders full React SSG HTML and valid JSON-LD structured data", () => {
+	it("pre-renders full React SSG HTML with official logo, icons, and valid JSON-LD structured data", () => {
 		const site = getSiteConfig("qcjobsiterentals");
 		const html = renderToString(createElement(LandingPage, { site }));
 
 		expect(html).toContain(site.hero.headline.replaceAll("&", "&amp;"));
+		expect(html).toContain('srcSet="/brands/qcjobsiterentals/logo.webp"');
+		expect(html).toContain('src="/brands/qcjobsiterentals/logo.png"');
+		expect(html).toContain('src="/brands/qcjobsiterentals/logo-light.png"');
+		expect(html).toContain('alt="QC Jobsite Rentals"');
 		expect(html).toContain("Temporary Chain-Link Fencing");
 		expect(html).toContain("HDPE Ground Protection Mats");
 		expect(html).toContain("Towable LED &amp; Hybrid Light Towers");
@@ -110,6 +114,16 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(html).toContain("How fast can you deliver to an active jobsite?");
 
 		const head = renderHeadMeta(site);
+		expect(head).toContain(
+			'<link rel="icon" type="image/png" sizes="64x64" href="/brands/qcjobsiterentals/favicon.png" />',
+		);
+		expect(head).toContain(
+			'<link rel="apple-touch-icon" sizes="180x180" href="/brands/qcjobsiterentals/apple-touch-icon.png" />',
+		);
+		expect(head).toContain(
+			'<meta property="og:image" content="https://qcjobsiterentals.com/og-image.png" />',
+		);
+
 		const matches = Array.from(
 			head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
 		);
@@ -124,6 +138,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 			"@context": "https://schema.org",
 			"@type": ["LocalBusiness", "Organization"],
 			email: "hello@qcjobsiterentals.com",
+			logo: "https://qcjobsiterentals.com/brands/qcjobsiterentals/logo.png",
 		});
 
 		expect(docs[1]).toMatchObject({
