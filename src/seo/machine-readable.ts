@@ -1,4 +1,6 @@
-import type { SiteConfig } from "../../sites/schema.ts";
+import { isHousingSite } from "../../sites/registry.ts";
+import type { AnySiteConfig } from "../../sites/registry.ts";
+import { buildHousingLlmsTxt, buildHousingSitemapXml } from "./housing.ts";
 import { resolveAbsoluteAssetUrl, resolveCanonicalBaseUrl } from "./structured-data.ts";
 
 const EXPLICIT_CRAWLERS = [
@@ -27,7 +29,7 @@ function escapeXml(value: string): string {
 		.replaceAll("'", "&apos;");
 }
 
-export function buildRobotsTxt(site: SiteConfig, fallbackOrigin?: string): string {
+export function buildRobotsTxt(site: AnySiteConfig, fallbackOrigin?: string): string {
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lines: Array<string> = ["User-agent: *", "Allow: /", "Disallow: /api/", ""];
 
@@ -39,7 +41,10 @@ export function buildRobotsTxt(site: SiteConfig, fallbackOrigin?: string): strin
 	return lines.join("\n");
 }
 
-export function buildSitemapXml(site: SiteConfig, fallbackOrigin?: string): string {
+export function buildSitemapXml(site: AnySiteConfig, fallbackOrigin?: string): string {
+	if (isHousingSite(site)) {
+		return buildHousingSitemapXml(site, fallbackOrigin);
+	}
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lastmod = site.lastModified ?? "2026-12-28";
 	const ogImageUrl = resolveAbsoluteAssetUrl(site.seo.ogImagePath, baseUrl);
@@ -78,7 +83,10 @@ export function buildSitemapXml(site: SiteConfig, fallbackOrigin?: string): stri
 	].join("\n");
 }
 
-export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string {
+export function buildLlmsTxt(site: AnySiteConfig, fallbackOrigin?: string): string {
+	if (isHousingSite(site)) {
+		return buildHousingLlmsTxt(site, fallbackOrigin);
+	}
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lines: Array<string> = [
 		`# ${site.brand.name}`,
@@ -165,7 +173,10 @@ export function buildLlmsTxt(site: SiteConfig, fallbackOrigin?: string): string 
 	return lines.join("\n");
 }
 
-export function buildLlmsFullTxt(site: SiteConfig, fallbackOrigin?: string): string {
+export function buildLlmsFullTxt(site: AnySiteConfig, fallbackOrigin?: string): string {
+	if (isHousingSite(site)) {
+		return buildHousingLlmsTxt(site, fallbackOrigin);
+	}
 	const baseUrl = resolveCanonicalBaseUrl(site, fallbackOrigin);
 	const lines: Array<string> = [
 		buildLlmsTxt(site, fallbackOrigin).trimEnd(),

@@ -6,7 +6,8 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { defineConfig } from "vite-plus";
 import { SiteApp } from "./shared/ui/SiteApp.tsx";
-import { getSiteConfig, resolveSiteSlug } from "./sites/registry.ts";
+import { housingPagePaths } from "./src/seo/housing.ts";
+import { getSiteConfig, isHousingSite, resolveSiteSlug } from "./sites/registry.ts";
 import { renderHeadMeta } from "./src/seo/head.ts";
 
 const VIRTUAL_SITE_CONFIG_ID = "virtual:site-config";
@@ -86,14 +87,29 @@ function smokeTestSiteSsgPlugin() {
 			const slug = resolveSiteSlug(activeMode);
 			const site = getSiteConfig(slug);
 
-			for (const page of site.servicePages ?? []) {
-				const pageHead = renderHeadMeta(site, page);
-				const pageApp = renderToString(createElement(SiteApp, { site, pathname: `/${page.slug}` }));
-				const withHead = replaceBetweenMarkers(templateHtml, HEAD_START, HEAD_END, pageHead);
-				const pageHtml = replaceBetweenMarkers(withHead, APP_START, APP_END, pageApp);
-				const outDir = join(options.dir, page.slug);
-				mkdirSync(outDir, { recursive: true });
-				writeFileSync(join(outDir, "index.html"), pageHtml, "utf8");
+			if (isHousingSite(site)) {
+				for (const path of housingPagePaths(site).filter((pagePath) => pagePath !== "/")) {
+					const pageSlug = path.slice(1);
+					const pageHead = renderHeadMeta(site, undefined, { pathname: path });
+					const pageApp = renderToString(createElement(SiteApp, { site, pathname: path }));
+					const withHead = replaceBetweenMarkers(templateHtml, HEAD_START, HEAD_END, pageHead);
+					const pageHtml = replaceBetweenMarkers(withHead, APP_START, APP_END, pageApp);
+					const outDir = join(options.dir, pageSlug);
+					mkdirSync(outDir, { recursive: true });
+					writeFileSync(join(outDir, "index.html"), pageHtml, "utf8");
+				}
+			} else {
+				for (const page of site.servicePages ?? []) {
+					const pageHead = renderHeadMeta(site, page);
+					const pageApp = renderToString(
+						createElement(SiteApp, { site, pathname: `/${page.slug}` }),
+					);
+					const withHead = replaceBetweenMarkers(templateHtml, HEAD_START, HEAD_END, pageHead);
+					const pageHtml = replaceBetweenMarkers(withHead, APP_START, APP_END, pageApp);
+					const outDir = join(options.dir, page.slug);
+					mkdirSync(outDir, { recursive: true });
+					writeFileSync(join(outDir, "index.html"), pageHtml, "utf8");
+				}
 			}
 
 			const notFoundHead = renderHeadMeta(site, undefined, { notFound: true });

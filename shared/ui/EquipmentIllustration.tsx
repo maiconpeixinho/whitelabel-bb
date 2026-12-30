@@ -1,7 +1,43 @@
+import type { ReactNode } from "react";
 import type { EquipmentIconId } from "../../sites/schema.ts";
 
 interface EquipmentIllustrationProps {
 	icon: EquipmentIconId;
+}
+
+function GenericEquipSvg({
+	label,
+	ariaLabel,
+	body,
+}: {
+	label: string;
+	ariaLabel: string;
+	body: ReactNode;
+}) {
+	return (
+		<svg
+			viewBox="0 0 360 160"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			role="img"
+			aria-label={ariaLabel}
+			className="equip-svg"
+		>
+			<rect width="360" height="160" rx="8" fill="#021E49" />
+			<path d="M0 138H360" stroke="#1E3F73" strokeWidth="2" />
+			{body}
+			<text
+				x="20"
+				y="22"
+				fill="#FB6405"
+				fontFamily="ui-monospace, monospace"
+				fontSize="11"
+				fontWeight="700"
+			>
+				{label}
+			</text>
+		</svg>
+	);
 }
 
 export function EquipmentIllustration({ icon }: EquipmentIllustrationProps) {
@@ -80,6 +116,158 @@ export function EquipmentIllustration({ icon }: EquipmentIllustrationProps) {
 					4&apos;×8&apos;×0.5&quot; HDPE TRACTION ROADWAY
 				</text>
 			</svg>
+		);
+	}
+
+	if (icon === "generator") {
+		return (
+			<GenericEquipSvg
+				label="TOWABLE JOBSITE GENERATOR"
+				ariaLabel="Towable jobsite generator diagram"
+				body={
+					<>
+						<rect
+							x="78"
+							y="48"
+							width="168"
+							height="62"
+							rx="6"
+							fill="#08295C"
+							stroke="#E2E8F0"
+							strokeWidth="2.5"
+						/>
+						<rect x="246" y="62" width="36" height="34" rx="4" fill="#FB6405" />
+						<circle cx="118" cy="122" r="12" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+						<circle cx="214" cy="122" r="12" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+					</>
+				}
+			/>
+		);
+	}
+
+	if (icon === "lift") {
+		return (
+			<GenericEquipSvg
+				label="SCISSOR & BOOM LIFTS"
+				ariaLabel="Scissor and boom lift diagram"
+				body={
+					<>
+						<rect
+							x="70"
+							y="96"
+							width="90"
+							height="22"
+							rx="3"
+							fill="#08295C"
+							stroke="#E2E8F0"
+							strokeWidth="2.5"
+						/>
+						<path d="M82 96L104 58H126L148 96" stroke="#FB6405" strokeWidth="3" />
+						<rect x="96" y="46" width="38" height="12" rx="2" fill="#E2E8F0" />
+						<path d="M210 118L248 52" stroke="#E2E8F0" strokeWidth="4" />
+						<rect x="236" y="40" width="34" height="14" rx="2" fill="#FB6405" />
+						<circle cx="214" cy="122" r="10" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+					</>
+				}
+			/>
+		);
+	}
+
+	if (icon === "telehandler") {
+		return (
+			<GenericEquipSvg
+				label="ROUGH-TERRAIN TELEHANDLER"
+				ariaLabel="Telehandler diagram"
+				body={
+					<>
+						<rect
+							x="78"
+							y="78"
+							width="92"
+							height="32"
+							rx="4"
+							fill="#08295C"
+							stroke="#E2E8F0"
+							strokeWidth="2.5"
+						/>
+						<path d="M150 78L248 42" stroke="#FB6405" strokeWidth="5" />
+						<path d="M248 42H286" stroke="#E2E8F0" strokeWidth="4" />
+						<circle cx="108" cy="122" r="12" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+						<circle cx="168" cy="122" r="12" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+					</>
+				}
+			/>
+		);
+	}
+
+	if (icon === "container") {
+		return (
+			<GenericEquipSvg
+				label="JOBSITE STORAGE CONTAINER"
+				ariaLabel="Storage container diagram"
+				body={
+					<>
+						<rect
+							x="70"
+							y="46"
+							width="220"
+							height="78"
+							rx="3"
+							fill="#08295C"
+							stroke="#E2E8F0"
+							strokeWidth="2.5"
+						/>
+						<path
+							d="M92 46V124M114 46V124M136 46V124M158 46V124M180 46V124M202 46V124M224 46V124M246 46V124M268 46V124"
+							stroke="#3B5B8C"
+							strokeWidth="2"
+						/>
+						<rect x="168" y="78" width="24" height="28" rx="2" fill="#FB6405" />
+					</>
+				}
+			/>
+		);
+	}
+
+	if (icon === "toilet") {
+		return (
+			<GenericEquipSvg
+				label="PORTABLE TOILET UNIT"
+				ariaLabel="Portable toilet diagram"
+				body={
+					<>
+						<rect
+							x="132"
+							y="34"
+							width="96"
+							height="96"
+							rx="6"
+							fill="#08295C"
+							stroke="#E2E8F0"
+							strokeWidth="2.5"
+						/>
+						<rect x="168" y="78" width="24" height="36" rx="2" fill="#FB6405" />
+						<rect x="148" y="46" width="64" height="10" rx="2" fill="#E2E8F0" />
+					</>
+				}
+			/>
+		);
+	}
+
+	if (icon === "dumpster") {
+		return (
+			<GenericEquipSvg
+				label="ROLL-OFF DUMPSTER"
+				ariaLabel="Roll-off dumpster diagram"
+				body={
+					<>
+						<path d="M78 58H282L262 118H98Z" fill="#08295C" stroke="#E2E8F0" strokeWidth="2.5" />
+						<path d="M98 78H262" stroke="#FB6405" strokeWidth="3" />
+						<circle cx="124" cy="126" r="8" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+						<circle cx="236" cy="126" r="8" fill="#021E49" stroke="#FB6405" strokeWidth="3" />
+					</>
+				}
+			/>
 		);
 	}
 

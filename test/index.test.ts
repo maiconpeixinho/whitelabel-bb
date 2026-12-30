@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { SiteApp } from "../shared/ui/SiteApp.tsx";
-import { getSiteConfig } from "../sites/registry.ts";
+import { getEquipmentSiteConfig as getSiteConfig } from "../sites/registry.ts";
 import { renderHeadMeta } from "../src/seo/head.ts";
 
 const SCHEMA_STATEMENTS = [
@@ -48,6 +48,10 @@ const EXPECTED_SERVICE_SLUGS = [
 	"ground-protection-mats-rental",
 	"light-tower-rental",
 	"quad-cities-service-area",
+	"cedar-rapids-jobsite-rentals",
+	"palo-jobsite-rentals",
+	"marion-hiawatha-jobsite-rentals",
+	"iowa-city-north-liberty-jobsite-rentals",
 ] as const;
 
 describe("smoke-test Worker SEO, GEO & redirects", () => {
@@ -153,13 +157,19 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("https://qcjobsiterentals.com/");
 		expect(text).toContain("https://qcjobsiterentals.com/llms-full.txt");
 		expect(text).toContain("hello@qcjobsiterentals.com");
-		expect(text).toContain("Quad Cities (IA/IL)");
+		expect(text).toContain("Quad Cities + Cedar Rapids Corridor");
 		for (const city of [
 			"Davenport, IA",
 			"Bettendorf, IA",
 			"Moline, IL",
 			"Rock Island, IL",
 			"East Moline, IL",
+			"Cedar Rapids, IA",
+			"Palo, IA",
+			"Marion, IA",
+			"Hiawatha, IA",
+			"North Liberty, IA",
+			"Iowa City, IA",
 		]) {
 			expect(text).toContain(city);
 		}
@@ -169,6 +179,12 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(text).toContain("Temporary Chain-Link Fencing");
 		expect(text).toContain("HDPE Ground Protection Mats");
 		expect(text).toContain("Towable LED & Hybrid Light Towers");
+		expect(text).toContain("Jobsite Generators");
+		expect(text).toContain("Scissor & Boom Lifts");
+		expect(text).toContain("Telehandlers");
+		expect(text).toContain("Storage Containers");
+		expect(text).toContain("Portable Toilets");
+		expect(text).toContain("Dumpsters");
 		expect(text).toContain("## How Matching Works");
 		expect(text).toContain("## Frequently Asked Questions");
 	});
@@ -201,6 +217,24 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		expect(html).toContain("Moline");
 		expect(html).toContain("Rock Island");
 		expect(html).toContain("East Moline");
+		expect(html).toContain("Cedar Rapids");
+		expect(html).toContain("Palo");
+		expect(html).toContain("Marion");
+		expect(html).toContain("Hiawatha");
+		expect(html).toContain("North Liberty");
+		expect(html).toContain("Iowa City");
+		expect(html).toContain("Generators");
+		expect(html).toContain("Dumpsters");
+		expect(site.leadForm.equipmentOptions).toEqual(
+			expect.arrayContaining([
+				"Generators",
+				"Scissor / Boom Lifts",
+				"Telehandlers",
+				"Storage Containers",
+				"Portable Toilets",
+				"Dumpsters",
+			]),
+		);
 		for (const slug of EXPECTED_SERVICE_SLUGS) {
 			expect(html).toContain(`href="/${slug}"`);
 		}
@@ -250,7 +284,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 				"Temporary Chain-Link Fencing",
 			]),
 			areaServed: expect.arrayContaining([
-				{ "@type": "AdministrativeArea", name: "Quad Cities" },
+				{ "@type": "AdministrativeArea", name: "Quad Cities & Cedar Rapids Corridor" },
 				{ "@type": "State", name: "Iowa" },
 				{ "@type": "State", name: "Illinois" },
 				{ "@type": "City", name: "Davenport, IA" },
@@ -258,6 +292,12 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 				{ "@type": "City", name: "Moline, IL" },
 				{ "@type": "City", name: "Rock Island, IL" },
 				{ "@type": "City", name: "East Moline, IL" },
+				{ "@type": "City", name: "Cedar Rapids, IA" },
+				{ "@type": "City", name: "Palo, IA" },
+				{ "@type": "City", name: "Marion, IA" },
+				{ "@type": "City", name: "Hiawatha, IA" },
+				{ "@type": "City", name: "North Liberty, IA" },
+				{ "@type": "City", name: "Iowa City, IA" },
 			]),
 		});
 
@@ -311,7 +351,7 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 		});
 	});
 
-	it("pre-renders all 4 dedicated equipment and Quad Cities service-area pages with unique canonicals and JSON-LD", () => {
+	it("pre-renders dedicated equipment and service-area pages with unique canonicals and JSON-LD", () => {
 		const site = getSiteConfig("qcjobsiterentals");
 		const pages = site.servicePages ?? [];
 		expect(pages.map((p) => p.slug)).toEqual([...EXPECTED_SERVICE_SLUGS]);
@@ -361,6 +401,8 @@ describe("smoke-test Worker SEO, GEO & redirects", () => {
 					{ "@type": "City", name: "Moline, IL" },
 					{ "@type": "City", name: "Rock Island, IL" },
 					{ "@type": "City", name: "East Moline, IL" },
+					{ "@type": "City", name: "Cedar Rapids, IA" },
+					{ "@type": "City", name: "Iowa City, IA" },
 				]),
 			});
 

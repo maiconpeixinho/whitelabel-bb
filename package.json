@@ -6,6 +6,8 @@
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
+		"build:crewliving": "SITE_SLUG=cedarrapidscrewliving npm run build",
+		"deploy:crewliving": "SITE_SLUG=cedarrapidscrewliving npm run deploy",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
 		"test": "vp test",

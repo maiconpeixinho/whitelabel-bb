@@ -191,6 +191,21 @@ export function LandingPage({ site }: LandingPageProps) {
 									</a>
 								) : null}
 							</div>
+							{(site.servicePages ?? []).filter((page) => page.kind === "service-area").length >
+							1 ? (
+								<div className="related-grid corridor-page-grid">
+									{(site.servicePages ?? [])
+										.filter((page) => page.kind === "service-area")
+										.map((page) => (
+											<a key={page.slug} href={`/${page.slug}`} className="related-card">
+												<span className="related-card-eyebrow">Service Area</span>
+												<h3>{page.navLabel}</h3>
+												<p>{page.seo.description}</p>
+												<span className="equip-cta">View coverage →</span>
+											</a>
+										))}
+								</div>
+							) : null}
 						</div>
 					</section>
 				) : null}

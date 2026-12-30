@@ -123,7 +123,9 @@ export function loadOptionalThirdPartyAnalytics(site: SiteConfig): void {
 	}
 }
 
-export function useSiteAttribution(site: SiteConfig): { current: UtmAttribution } {
+export function useSiteAttribution(site: { analytics?: SiteConfig["analytics"] }): {
+	current: UtmAttribution;
+} {
 	const attributionRef = useRef<UtmAttribution>(EMPTY_ATTRIBUTION);
 
 	useEffect(() => {

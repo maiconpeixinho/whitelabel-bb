@@ -1,6 +1,6 @@
 declare module "*.css";
 
 declare module "virtual:site-config" {
-	import type { SiteConfig } from "../sites/schema.ts";
-	export const siteConfig: SiteConfig;
+	import type { AnySiteConfig } from "../sites/registry.ts";
+	export const siteConfig: AnySiteConfig;
 }
