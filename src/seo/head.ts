@@ -23,6 +23,25 @@ function escapeHtml(input: string): string {
 		.replaceAll("'", "&#39;");
 }
 
+function renderThemeStyle(theme: {
+	accent: string;
+	accentHover: string;
+	accentInk: string;
+	accentOnLight?: string;
+	surfaceDark: string;
+	surfaceDarkElevated: string;
+}): string {
+	return `html:root {
+  --accent: ${theme.accent};
+  --accent-hover: ${theme.accentHover};
+  --accent-ink: ${theme.accentInk};
+  --accent-on-light: ${theme.accentOnLight ?? theme.accentHover};
+  --surface-dark: ${theme.surfaceDark};
+  --surface-dark-elevated: ${theme.surfaceDarkElevated};
+  --ink: ${theme.surfaceDark};
+}`;
+}
+
 export function renderHeadMeta(
 	site: AnySiteConfig,
 	page?: ServicePageConfig,
@@ -76,14 +95,7 @@ export function renderHeadMeta(
 			].join("\n  ")
 		: `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`;
 
-	const themeVars = `:root {
-  --accent: ${site.theme.accent};
-  --accent-hover: ${site.theme.accentHover};
-  --accent-ink: ${site.theme.accentInk};
-  --accent-on-light: ${site.theme.accentOnLight ?? site.theme.accentHover};
-  --surface-dark: ${site.theme.surfaceDark};
-  --surface-dark-elevated: ${site.theme.surfaceDarkElevated};
-}`;
+	const themeVars = renderThemeStyle(site.theme);
 
 	const jsonLdDocs = notFound
 		? []
@@ -149,14 +161,7 @@ function renderHousingHeadMeta(
 	const robots = notFound
 		? "noindex, follow"
 		: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
-	const themeVars = `:root {
-  --accent: ${site.theme.accent};
-  --accent-hover: ${site.theme.accentHover};
-  --accent-ink: ${site.theme.accentInk};
-  --accent-on-light: ${site.theme.accentOnLight ?? site.theme.accentHover};
-  --surface-dark: ${site.theme.surfaceDark};
-  --surface-dark-elevated: ${site.theme.surfaceDarkElevated};
-}`;
+	const themeVars = renderThemeStyle(site.theme);
 	const jsonLdDocs = notFound ? [] : buildHousingStructuredData(site, pathname);
 	const jsonLdScripts = jsonLdDocs
 		.map((doc) => `<script type="application/ld+json">${serializeHousingJsonLd(doc)}</script>`)

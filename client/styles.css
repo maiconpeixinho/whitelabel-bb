@@ -1585,11 +1585,42 @@ body {
 }
 
 /* Cedar Rapids Crew Living overrides — scoped so QC pages keep the original palette */
+.housing-site {
+	--border-dark: #2d5346;
+	--ink-on-dark-muted: #b7cbc3;
+	--bg-alt: #f5f7f5;
+	--border: #d2ded9;
+}
+
+.housing-site .hero-sub,
+.housing-site .signup-need-label,
+.housing-site .footer-cta-sub,
+.housing-site .footer-links a,
+.housing-site .footer-pages-nav a,
+.housing-site .link-btn {
+	color: #d8e5df;
+}
+
+.housing-site .site-nav a:hover,
+.housing-site .site-nav a[aria-current="page"] {
+	color: var(--accent-on-light);
+}
+
+.housing-site .spec-row {
+	background: rgba(18, 40, 32, 0.78);
+	border-color: #2d5346;
+}
+
 .housing-site .signup-input,
 .housing-site .followup-input,
 .housing-site .chip-btn {
 	background: #122820;
 	border-color: #3d6758;
+}
+
+.housing-site .signup-input::placeholder,
+.housing-site .followup-input::placeholder {
+	color: #9eb8ae;
 }
 
 .housing-site .signup-input:focus,
@@ -1601,6 +1632,10 @@ body {
 .housing-site .site-footer {
 	background: #122820;
 	border-top-color: #2d5346;
+}
+
+.housing-site .footer-tagline {
+	border-left-color: #2d5346;
 }
 
 .housing-site .btn-header,

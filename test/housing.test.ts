@@ -5,6 +5,7 @@ import { SiteApp } from "../shared/ui/SiteApp.tsx";
 import { cedarRapidsCrewLivingConfig } from "../sites/cedarrapidscrewliving/site.config.ts";
 import { getSiteConfig, isHousingSite } from "../sites/registry.ts";
 import { validateHousingLeadInput, validateProviderLeadInput } from "../src/housing-leads.ts";
+import { renderNotFoundHtml } from "../src/not-found-html.ts";
 import { renderHeadMeta } from "../src/seo/head.ts";
 import { buildHousingSitemapXml, housingPagePaths } from "../src/seo/housing.ts";
 
@@ -69,6 +70,31 @@ describe("cedarrapidscrewliving site", () => {
 		expect(head).toContain('"@type":"Organization"');
 		expect(head).toContain('"@type":"WebSite"');
 		expect(head).toContain('"@type":"FAQPage"');
+	});
+
+	it("emits higher-specificity html:root theme overrides so per-site palettes beat styles.css defaults", () => {
+		const housingHead = renderHeadMeta(cedarRapidsCrewLivingConfig);
+		expect(housingHead).toContain("<style>html:root {");
+		expect(housingHead).not.toContain("<style>:root {");
+		expect(housingHead).toContain("--surface-dark: #1b3a32;");
+		expect(housingHead).toContain("--surface-dark-elevated: #24483e;");
+		expect(housingHead).toContain("--accent: #c4a35a;");
+		expect(housingHead).toContain("--accent-hover: #a6853d;");
+		expect(housingHead).toContain("--accent-ink: #1b2a24;");
+		expect(housingHead).toContain("--accent-on-light: #7a5b1e;");
+		expect(housingHead).toContain("--ink: #1b3a32;");
+
+		const qcHead = renderHeadMeta(getSiteConfig("qcjobsiterentals"));
+		expect(qcHead).toContain("<style>html:root {");
+		expect(qcHead).not.toContain("<style>:root {");
+		expect(qcHead).toContain("--surface-dark: #021e49;");
+		expect(qcHead).toContain("--accent: #fb6405;");
+		expect(qcHead).toContain("--ink: #021e49;");
+
+		const housingNotFound = renderNotFoundHtml(cedarRapidsCrewLivingConfig);
+		expect(housingNotFound).toContain("<style>html:root {");
+		expect(housingNotFound).toContain("var(--accent, #fb6405)");
+		expect(housingNotFound).toContain("var(--ink, #021e49)");
 	});
 
 	it("lists every public housing page in the sitemap", () => {
