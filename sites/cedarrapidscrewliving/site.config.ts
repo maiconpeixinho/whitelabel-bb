@@ -12,7 +12,7 @@ export const cedarRapidsCrewLivingConfig: HousingSiteConfig = {
 	customDomains: ["cedarrapidscrewliving.com", "www.cedarrapidscrewliving.com"],
 	lastModified: "2026-12-30",
 	deploy: {
-		d1DatabaseId: "00000000-0000-4000-8000-0000000000c1",
+		d1DatabaseId: "2fef7e3b-a569-4b47-a017-07c781965def",
 		d1DatabaseName: "crewliving-leads",
 		migrationsDir: "./migrations/crewliving",
 		leadAlertFrom: "hello@cedarrapidscrewliving.com",

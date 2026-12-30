@@ -31,7 +31,9 @@ export function isHousingSite(site: AnySiteConfig): site is HousingSiteConfig {
 }
 
 export function resolveSiteSlug(mode?: string): string {
-	const envSlug = typeof process !== "undefined" ? process.env.SITE_SLUG?.trim() : undefined;
+	const runtimeProcess = (globalThis as { process?: { env?: Record<string, string | undefined> } })
+		.process;
+	const envSlug = runtimeProcess?.env?.SITE_SLUG?.trim();
 	if (envSlug && envSlug in SITE_REGISTRY) {
 		return envSlug;
 	}

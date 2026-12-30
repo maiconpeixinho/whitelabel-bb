@@ -92,7 +92,9 @@ export function trackFirstPartyEvent(
 	}).catch(() => undefined);
 }
 
-export function loadOptionalThirdPartyAnalytics(site: SiteConfig): void {
+export function loadOptionalThirdPartyAnalytics(site: {
+	analytics?: SiteConfig["analytics"];
+}): void {
 	if (typeof window === "undefined") {
 		return;
 	}
