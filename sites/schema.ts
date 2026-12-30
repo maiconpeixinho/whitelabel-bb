@@ -1,4 +1,21 @@
-export type EquipmentIconId = "fencing" | "mats" | "light-tower";
+export type EquipmentIconId =
+	| "fencing"
+	| "mats"
+	| "light-tower"
+	| "generator"
+	| "lift"
+	| "telehandler"
+	| "container"
+	| "toilet"
+	| "dumpster";
+
+export interface SiteDeployConfig {
+	d1DatabaseId: string;
+	d1DatabaseName: string;
+	migrationsDir: string;
+	leadAlertFrom: string;
+	leadAlertFromName: string;
+}
 
 export interface EquipmentCard {
 	id: string;
@@ -210,6 +227,9 @@ export interface SiteConfig {
 		timingOptions: Array<string>;
 		consentText: string;
 	};
+
+	/** Optional per-site Worker/D1/email settings. Omitted sites keep the original shared defaults. */
+	deploy?: SiteDeployConfig;
 
 	notFound: {
 		title: string;

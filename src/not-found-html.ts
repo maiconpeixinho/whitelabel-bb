@@ -1,4 +1,5 @@
-import type { SiteConfig } from "../sites/schema.ts";
+import { isHousingSite } from "../sites/registry.ts";
+import type { AnySiteConfig } from "../sites/registry.ts";
 import { renderHeadMeta } from "./seo/head.ts";
 
 function escapeHtml(input: string): string {
@@ -9,13 +10,18 @@ function escapeHtml(input: string): string {
 		.replaceAll('"', "&quot;");
 }
 
-export function renderNotFoundHtml(site: SiteConfig): string {
-	const links = (site.servicePages ?? [])
-		.map(
-			(page) =>
-				`<a class="not-found-card" href="/${escapeHtml(page.slug)}"><strong>${escapeHtml(page.navLabel)}</strong><span>${escapeHtml(page.seo.description)}</span></a>`,
-		)
-		.join("");
+export function renderNotFoundHtml(site: AnySiteConfig): string {
+	const links = isHousingSite(site)
+		? [
+				`<a class="not-found-card" href="/${escapeHtml(site.guidePage.slug)}"><strong>${escapeHtml(site.guidePage.navLabel)}</strong><span>${escapeHtml(site.guidePage.seo.description)}</span></a>`,
+				`<a class="not-found-card" href="/cedar-rapids"><strong>Cedar Rapids</strong><span>Crew housing requests for the main jobsite city.</span></a>`,
+			].join("")
+		: (site.servicePages ?? [])
+				.map(
+					(page) =>
+						`<a class="not-found-card" href="/${escapeHtml(page.slug)}"><strong>${escapeHtml(page.navLabel)}</strong><span>${escapeHtml(page.seo.description)}</span></a>`,
+				)
+				.join("");
 
 	return `<!doctype html>
 <html lang="en">

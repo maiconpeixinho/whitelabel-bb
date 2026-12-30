@@ -1,4 +1,5 @@
 import type { SiteConfig } from "../schema.ts";
+import { cedarRapidsCorridorPages } from "./corridor-pages.ts";
 
 /**
  * QC Jobsite Rentals — Quad Cities (IA/IL) lead-matching site configuration.
@@ -11,13 +12,13 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	workerName: "qcjobsiterentals",
 	primaryDomain: "qcjobsiterentals.com",
 	customDomains: ["qcjobsiterentals.com", "www.qcjobsiterentals.com"],
-	lastModified: "2026-12-29",
+	lastModified: "2026-12-30",
 
 	brand: {
 		name: "QC Jobsite Rentals",
 		shortMark: "QC",
-		tagline: "Quad Cities Temporary Fencing, Ground Protection Mats & Light Towers",
-		regionLabel: "Quad Cities (IA/IL) Rental Matching",
+		tagline: "Jobsite Rentals for the Quad Cities & Cedar Rapids Corridor",
+		regionLabel: "Quad Cities + Cedar Rapids Corridor",
 		contactEmail: "hello@qcjobsiterentals.com",
 		responseSla: "Local partners follow up",
 		logo: {
@@ -44,24 +45,29 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	},
 
 	seo: {
-		title: "Quad Cities Jobsite Rentals | Fence, Mats & Lights",
+		title: "Jobsite Rentals | Quad Cities & Cedar Rapids",
 		description:
-			"Request Quad Cities temporary fencing, ground mats, and light towers. Local rental partners in Davenport, Bettendorf, Moline, and Rock Island follow up.",
-		ogTitle: "Quad Cities Jobsite Rentals — Fence, Mats & Light Towers",
+			"Request fencing, mats, lights, lifts, and more for Quad Cities and Cedar Rapids corridor jobsites. Local rental providers follow up.",
+		ogTitle: "Jobsite Rentals — Quad Cities & Cedar Rapids Corridor",
 		ogDescription:
-			"Match with local rental providers for temporary fencing, HDPE mats, and light towers across Davenport, Bettendorf, Moline, Rock Island, and East Moline.",
+			"Match with local rental providers for fencing, mats, lights, generators, lifts, and site services across Eastern Iowa and the Quad Cities.",
 		ogImagePath: "https://qcjobsiterentals.com/og-image.png",
 		canonicalUrl: "https://qcjobsiterentals.com",
 	},
 
 	serviceArea: {
-		regionName: "Quad Cities",
-		shortLabel: "Quad Cities (IA/IL)",
+		regionName: "Quad Cities & Cedar Rapids Corridor",
+		shortLabel: "Quad Cities + Cedar Rapids Corridor",
 		states: ["IA", "IL"],
-		counties: ["Scott County, IA", "Rock Island County, IL"],
+		counties: [
+			"Scott County, IA",
+			"Rock Island County, IL",
+			"Linn County, IA",
+			"Johnson County, IA",
+		],
 		pageSlug: "quad-cities-service-area",
 		dispatchSummary:
-			"Request coverage on both sides of the Mississippi River—Iowa and Illinois jobsites in Scott County and Rock Island County. Local rental partners confirm availability and timing.",
+			"Request coverage across the Quad Cities and the Cedar Rapids corridor in Eastern Iowa, including Big Cedar Industrial Center data center construction, Palo, Marion, Hiawatha, North Liberty, and Iowa City. Local rental partners confirm availability and timing.",
 		coreCities: [
 			{
 				name: "Davenport",
@@ -98,10 +104,53 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				highlights:
 					"IL-92 industrial sites, Bend/riverfront builds, warehouse staging yards, and night utility restoration.",
 			},
+			{
+				name: "Cedar Rapids",
+				state: "IA",
+				role: "Data Center, Industrial & Municipal Jobsites",
+				highlights:
+					"Big Cedar Industrial Center / 76th Ave SW construction, Edgewood Rd SW, airport-area industrial work, and citywide commercial builds.",
+			},
+			{
+				name: "Palo",
+				state: "IA",
+				role: "North Corridor & Planned Campus Work",
+				highlights:
+					"Palo Marsh Rd and Power Plant Rd area, plus nearby Linn County industrial and utility jobsites.",
+			},
+			{
+				name: "Marion",
+				state: "IA",
+				role: "East Metro Commercial & Civil Work",
+				highlights:
+					"Marion commercial corridors, municipal projects, and jobsites serving the east side of the Cedar Rapids metro.",
+			},
+			{
+				name: "Hiawatha",
+				state: "IA",
+				role: "North Metro Industrial & Utility Sites",
+				highlights:
+					"Hiawatha industrial parks, north-metro commercial builds, and utility work adjoining Cedar Rapids.",
+			},
+			{
+				name: "North Liberty",
+				state: "IA",
+				role: "I-380 Corridor Commercial Builds",
+				highlights:
+					"North Liberty commercial and municipal projects between Cedar Rapids and Iowa City.",
+			},
+			{
+				name: "Iowa City",
+				state: "IA",
+				role: "Campus, Commercial & Civil Projects",
+				highlights: "Iowa City commercial, campus-adjacent, and Johnson County civil jobsites.",
+			},
 		],
 		corridors: [
 			"I-74 Bridge & Quad Cities Corridor",
 			"I-80 & Eastern Iowa Industrial Center",
+			"I-380 Cedar Rapids–Iowa City Corridor",
+			"Big Cedar Industrial Center / 76th Ave SW",
 			"I-280 & US-61 Beltway",
 			"IL-5 (John Deere Rd) & IL-92",
 			"Eldridge, Silvis, Milan, Coal Valley & LeClaire",
@@ -115,18 +164,18 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	},
 
 	hero: {
-		eyebrow: "QUAD CITIES (IA/IL) JOBSITE RENTALS",
-		headline: "Temporary Fencing, Ground Protection Mats & Light Towers for Quad Cities Jobsites.",
+		eyebrow: "QUAD CITIES + CEDAR RAPIDS CORRIDOR JOBSITE RENTALS",
+		headline: "Jobsite Equipment Requests for the Quad Cities & Cedar Rapids Corridor.",
 		subheadline:
-			"Tell us what you need in Davenport, Bettendorf, Moline, Rock Island, or East Moline. We match your request with local rental providers who contact you with availability and pricing.",
+			"Tell us what you need in the Quad Cities or Eastern Iowa, including Cedar Rapids, Big Cedar / 76th Ave SW, Palo, Marion, Hiawatha, North Liberty, and Iowa City. We match your request with local rental providers who contact you with availability and pricing.",
 		emailPlaceholder: "Work email",
 		ctaLabel: "Request Local Quotes",
 		microcopy:
 			"No spam. A local rental partner may contact you about this request with availability and pricing.",
 		metrics: [
-			{ value: "5 Cities", label: "Davenport to East Moline" },
-			{ value: "IA / IL", label: "Both Sides of the River" },
-			{ value: "3 Needs", label: "Fence, Mats & Lighting" },
+			{ value: "QC + CR", label: "Quad Cities & Cedar Rapids" },
+			{ value: "IA / IL", label: "Eastern Iowa & Illinois" },
+			{ value: "9 Needs", label: "Fence, Lifts, Power & More" },
 			{ value: "Local", label: "Rental Partners Follow Up" },
 		],
 		readinessCard: {
@@ -169,6 +218,12 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			"Temporary Fencing",
 			"Ground Protection Mats",
 			"Light Towers",
+			"Generators",
+			"Scissor / Boom Lifts",
+			"Telehandlers",
+			"Storage Containers",
+			"Portable Toilets",
+			"Dumpsters",
 			"Full Site Package",
 		],
 		timingOptions: ["ASAP / this week", "Within 2 weeks", "This month", "Later / still planning"],
@@ -179,20 +234,31 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 	notFound: {
 		title: "Page Not Found | QC Jobsite Rentals",
 		description:
-			"That page is not on QC Jobsite Rentals. Browse Quad Cities fencing, ground mats, light towers, or the service area.",
+			"That page is not on QC Jobsite Rentals. Browse equipment requests or Quad Cities and Cedar Rapids corridor coverage.",
 		heading: "This page is not available.",
-		body: "Use the links below to request temporary fencing, ground protection mats, or light towers for a Quad Cities jobsite.",
+		body: "Use the links below to request jobsite equipment for a Quad Cities or Cedar Rapids corridor site.",
 	},
 
 	disclaimer:
-		"QC Jobsite Rentals matches Quad Cities jobsites with local rental providers. We do not own or dispatch equipment.",
+		"QC Jobsite Rentals matches Quad Cities and Cedar Rapids corridor jobsites with local rental providers. We do not own or dispatch equipment.",
 
 	signupFollowUp: {
 		confirmedTitle: "Request received.",
 		confirmedSubtitle:
-			"A local rental partner may contact you with availability and pricing for this Quad Cities jobsite.",
+			"A local rental partner may contact you with availability and pricing for this Quad Cities or Cedar Rapids corridor jobsite.",
 		chipsPrompt: "Optional — add any other equipment for this request",
-		chips: ["Temporary Fencing", "Ground Protection Mats", "Light Towers", "Full Site Package"],
+		chips: [
+			"Temporary Fencing",
+			"Ground Protection Mats",
+			"Light Towers",
+			"Generators",
+			"Scissor / Boom Lifts",
+			"Telehandlers",
+			"Storage Containers",
+			"Portable Toilets",
+			"Dumpsters",
+			"Full Site Package",
+		],
 		notePlaceholder: "Optional: extra details such as quantity or access notes",
 		saveLabel: "Save details",
 		savedMessage: "Details saved — partners can use them when they follow up.",
@@ -200,9 +266,9 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 
 	equipmentSection: {
 		eyebrow: "COMMON JOBSITE RENTALS",
-		heading: "Three Jobsite Essentials Local Providers Quote.",
+		heading: "Jobsite Equipment Local Providers Quote.",
 		subheading:
-			"Request temporary fencing, ground protection mats, light towers, or a combined package. Local rental companies follow up with availability and pricing.",
+			"Request temporary fencing, ground protection mats, light towers, generators, lifts, telehandlers, storage containers, portable toilets, dumpsters, or a combined package. Local rental companies follow up with availability and pricing.",
 		items: [
 			{
 				id: "temporary-fencing",
@@ -306,6 +372,102 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				],
 				availabilityTag: "Single units or multi-tower fleets",
 			},
+			{
+				id: "generators",
+				category: "Temporary Power",
+				name: "Jobsite Generators",
+				icon: "generator",
+				summary:
+					"Towable and skid generators commonly requested for temporary power on commercial builds, night work, and sites waiting on permanent utility service.",
+				specs: [
+					{ label: "Typical Use", value: "Temporary site power and backup" },
+					{ label: "Common Pairing", value: "Light towers, trailers, and tools" },
+					{ label: "Fuel", value: "Diesel units are commonly quoted" },
+					{ label: "Placement", value: "Confirm pad, cable run, and runtime" },
+				],
+				idealFor: ["Ground-up builds", "Night shifts", "Outage backup", "Remote staging"],
+				availabilityTag: "Ask providers for kW and runtime",
+			},
+			{
+				id: "scissor-boom-lifts",
+				category: "Aerial Access",
+				name: "Scissor & Boom Lifts",
+				icon: "lift",
+				summary:
+					"Scissor lifts and boom lifts used for overhead install, facade work, and interior fit-out. Local providers confirm deck height, power type, and site access.",
+				specs: [
+					{ label: "Scissor Lifts", value: "Slab and rough-terrain models" },
+					{ label: "Boom Lifts", value: "Articulating and telescopic units" },
+					{ label: "Power", value: "Electric, diesel, or dual-fuel" },
+					{ label: "Access", value: "Confirm door width, slope, and slab" },
+				],
+				idealFor: ["Overhead MEP", "Facade work", "Interior fit-out", "Yard maintenance"],
+				availabilityTag: "Ask for height and power type",
+			},
+			{
+				id: "telehandlers",
+				category: "Material Handling",
+				name: "Telehandlers",
+				icon: "telehandler",
+				summary:
+					"Rough-terrain telehandlers used to place materials, set trusses, and support laydown yards. Providers confirm lift capacity, reach, and attachment needs.",
+				specs: [
+					{ label: "Typical Use", value: "Material placement and yard support" },
+					{ label: "Attachments", value: "Forks, buckets, and jibs as available" },
+					{ label: "Terrain", value: "Rough-terrain units common on builds" },
+					{ label: "Site Needs", value: "Confirm reach, capacity, and access" },
+				],
+				idealFor: ["Framing support", "Laydown yards", "Masonry supply", "Industrial sites"],
+				availabilityTag: "Ask for capacity and reach",
+			},
+			{
+				id: "storage-containers",
+				category: "Secure Storage",
+				name: "Storage Containers",
+				icon: "container",
+				summary:
+					"Ground-level storage containers used for tools, materials, and jobsite offices. Local providers confirm size, delivery access, and lockbox options.",
+				specs: [
+					{ label: "Common Sizes", value: "Ask about 20 ft and 40 ft units" },
+					{ label: "Use", value: "Tools, materials, and dry storage" },
+					{ label: "Delivery", value: "Needs truck access and a level pad" },
+					{ label: "Security", value: "Lockboxes commonly requested" },
+				],
+				idealFor: ["Tool storage", "Material laydown", "Long jobs", "Remote sites"],
+				availabilityTag: "Ask for size and delivery access",
+			},
+			{
+				id: "portable-toilets",
+				category: "Jobsite Sanitation",
+				name: "Portable Toilets",
+				icon: "toilet",
+				summary:
+					"Portable toilets and related sanitation units for crews on commercial, civil, and industrial jobsites. Providers confirm unit count, service frequency, and placement.",
+				specs: [
+					{ label: "Typical Use", value: "Crew sanitation on active sites" },
+					{ label: "Service", value: "Ask about pump-out frequency" },
+					{ label: "Add-ons", value: "Handwash stations often requested" },
+					{ label: "Placement", value: "Confirm access for service trucks" },
+				],
+				idealFor: ["Long jobs", "Remote sites", "Events", "Civil work"],
+				availabilityTag: "Ask for unit count and service",
+			},
+			{
+				id: "dumpsters",
+				category: "Debris & Waste",
+				name: "Dumpsters",
+				icon: "dumpster",
+				summary:
+					"Roll-off dumpsters for construction debris, packaging, and site cleanup. Local providers confirm size, weight limits, and swap timing.",
+				specs: [
+					{ label: "Typical Use", value: "Construction debris and cleanup" },
+					{ label: "Sizing", value: "Ask providers for yard size" },
+					{ label: "Materials", value: "Confirm accepted debris types" },
+					{ label: "Swaps", value: "Timing depends on the provider" },
+				],
+				idealFor: ["Demolition", "Tenant builds", "Roofing", "Site cleanup"],
+				availabilityTag: "Ask for size and haul timing",
+			},
 		],
 	},
 
@@ -319,14 +481,14 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				number: "01",
 				title: "Send Scope & Location",
 				description:
-					"Tell us your Quad Cities jobsite ZIP or city, the fencing, mats, or light towers you need, and when the job starts.",
+					"Tell us your Quad Cities or Cedar Rapids corridor jobsite ZIP or city, the equipment you need, and when the job starts.",
 				detail: "A local partner follows up with availability and pricing.",
 			},
 			{
 				number: "02",
 				title: "Local Providers Reach Out",
 				description:
-					"Rental companies that serve the Quad Cities review the request and contact you by phone, text, or email.",
+					"Rental companies that serve the Quad Cities or Cedar Rapids corridor review the request and contact you by phone, text, or email.",
 				detail: "You compare options and confirm details directly with the provider.",
 			},
 			{
@@ -341,9 +503,9 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 
 	industriesSection: {
 		eyebrow: "WHO THIS HELPS",
-		heading: "Built for Active Quad Cities Jobsites.",
+		heading: "Built for Quad Cities & Cedar Rapids Corridor Jobsites.",
 		subheading:
-			"Contractors, utilities, municipalities, and event producers use this site to request fencing, mats, and lighting from local rental providers.",
+			"Contractors, utilities, municipalities, and event producers use this site to request fencing, mats, lighting, lifts, and site services from local rental providers.",
 		items: [
 			{
 				title: "General & Commercial Contractors",
@@ -391,7 +553,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			{
 				question: "How quickly can equipment reach a Quad Cities jobsite?",
 				answer:
-					"Timing depends on the local rental provider, equipment type, and jobsite access. After you submit a request, a partner may contact you with current availability for Davenport, Bettendorf, Moline, Rock Island, or East Moline.",
+					"Timing depends on the local rental provider, equipment type, and jobsite access. After you submit a request, a partner may contact you with current availability for the Quad Cities or the Cedar Rapids corridor.",
 			},
 			{
 				question: "What rental terms should I expect?",
@@ -416,7 +578,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			{
 				question: "Who owns the equipment listed on this site?",
 				answer:
-					"QC Jobsite Rentals is a request and matching service. Local rental companies own the equipment and confirm inventory, delivery, insurance documents, and pricing.",
+					"QC Jobsite Rentals is a request and matching service. Local rental companies own the equipment and confirm inventory, delivery, insurance documents, and pricing. We do not own or operate a rental yard.",
 			},
 		],
 	},
@@ -808,16 +970,16 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			seo: {
 				title: "Quad Cities Service Area | QC Jobsite Rentals",
 				description:
-					"Request jobsite rentals across Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County.",
+					"Request jobsite rentals across Davenport, Bettendorf, Moline, Rock Island, and East Moline, plus Cedar Rapids corridor coverage.",
 				ogTitle: "Quad Cities (IA/IL) Jobsite Rental Requests",
 				ogDescription:
-					"Match with local providers for temporary fencing, HDPE mats, and light towers across the Quad Cities.",
+					"Match with local providers for fencing, mats, lights, lifts, and site services across the Quad Cities.",
 			},
 			hero: {
 				eyebrow: "QUAD CITIES COVERAGE · IOWA & ILLINOIS",
 				headline: "Quad Cities Jobsite Equipment Rental Requests (IA & IL).",
 				answerSummary:
-					"QC Jobsite Rentals collects requests from contractors, civil crews, utilities, municipalities, and event producers on both sides of the Mississippi River. Local rental providers follow up about temporary fencing, HDPE mats, and light towers in Davenport, Bettendorf, Moline, Rock Island, East Moline, and nearby communities.",
+					"QC Jobsite Rentals collects requests from contractors, civil crews, utilities, municipalities, and event producers on both sides of the Mississippi River. Local rental providers follow up about fencing, mats, lights, lifts, and site services in Davenport, Bettendorf, Moline, Rock Island, East Moline, and nearby communities. Cedar Rapids corridor jobsites are covered on the Eastern Iowa pages.",
 				ctaLabel: "Request Local Availability",
 				highlights: [
 					{ value: "5 Core Cities", label: "IA & IL Quad Cities" },
@@ -919,17 +1081,18 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 				{
 					question: "Can I request equipment outside the immediate Quad Cities metro?",
 					answer:
-						"Yes. For commercial, civil, utility, or solar builds in nearby Eastern Iowa and Western Illinois corridors, include the site ZIP so providers can confirm coverage.",
+						"Yes. Cedar Rapids, Palo, Marion, Hiawatha, North Liberty, and Iowa City have dedicated coverage pages. For other Eastern Iowa or Western Illinois jobsites, include the site ZIP so providers can confirm coverage.",
 				},
 			],
 			llmsSummary:
-				"Quad Cities (IA/IL) rental matching covering Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County. Local providers follow up on temporary fencing, HDPE mats, and LED light towers.",
+				"Quad Cities (IA/IL) rental matching covering Davenport, Bettendorf, Moline, Rock Island, East Moline, Scott County, and Rock Island County. Local providers follow up on fencing, mats, lights, lifts, and site services. Cedar Rapids corridor coverage is listed on separate Eastern Iowa pages.",
 		},
+		...cedarRapidsCorridorPages,
 	],
 
 	footerCta: {
-		eyebrow: "REQUEST QUAD CITIES AVAILABILITY",
-		heading: "Need Fencing, Mats, or Light Towers on Your Next Job?",
+		eyebrow: "REQUEST QUAD CITIES & CEDAR RAPIDS AVAILABILITY",
+		heading: "Need Jobsite Equipment on Your Next Quad Cities or Cedar Rapids Job?",
 		subheading:
 			"Share the jobsite and equipment. A local rental partner may contact you with availability and pricing.",
 		ctaLabel: "Request Local Quotes",
@@ -964,7 +1127,7 @@ export const qcJobsiteRentalsConfig: SiteConfig = {
 			sections: [
 				{
 					heading: "Matching Service",
-					body: "QC Jobsite Rentals is a lead-matching website. We do not own, warehouse, or dispatch rental equipment. Local rental companies confirm inventory, pricing, delivery, and contract terms.",
+					body: "QC Jobsite Rentals is a lead-matching website for Quad Cities and Cedar Rapids corridor jobsites. We do not own, warehouse, or dispatch rental equipment. Local rental companies confirm inventory, pricing, delivery, and contract terms.",
 				},
 				{
 					heading: "Informational Specifications",

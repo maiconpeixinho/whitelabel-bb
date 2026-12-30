@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
-import { getSiteConfig } from "../sites/registry.ts";
+import { getSiteConfig, isHousingSite } from "../sites/registry.ts";
+import { handleHousingSignup, handleProviderSignup } from "./housing-api.ts";
 import { queueLeadAlert } from "./lead-alert.ts";
 import { cleanEquipmentInterest, cleanString, validateLeadInput } from "./leads.ts";
 import type { LeadRecord } from "./leads.ts";
@@ -496,7 +497,17 @@ export default {
 			}
 
 			if (pathname === "/api/signup" && request.method === "POST") {
+				if (isHousingSite(site)) {
+					return await handleHousingSignup(request, ctx);
+				}
 				return await handleSignupCreate(request, ctx);
+			}
+
+			if (pathname === "/api/provider" && request.method === "POST") {
+				if (isHousingSite(site)) {
+					return await handleProviderSignup(request, ctx);
+				}
+				return jsonResponse({ ok: false, error: "Not found." }, 404);
 			}
 
 			if (pathname.startsWith("/api/signup/") && request.method === "PATCH") {

@@ -1380,6 +1380,10 @@ body {
 	gap: 20px;
 }
 
+.corridor-page-grid {
+	margin-top: 22px;
+}
+
 .related-card {
 	display: flex;
 	flex-direction: column;
@@ -1578,4 +1582,51 @@ body {
 		padding-left: 0;
 		border-left: 0;
 	}
+}
+
+/* Cedar Rapids Crew Living overrides — scoped so QC pages keep the original palette */
+.housing-site .signup-input,
+.housing-site .followup-input,
+.housing-site .chip-btn {
+	background: #122820;
+	border-color: #3d6758;
+}
+
+.housing-site .signup-input:focus,
+.housing-site .followup-input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(196, 163, 90, 0.28);
+}
+
+.housing-site .site-footer {
+	background: #122820;
+	border-top-color: #2d5346;
+}
+
+.housing-site .btn-header,
+.housing-site .btn-primary {
+	box-shadow: 0 2px 8px rgba(196, 163, 90, 0.28);
+}
+
+.housing-site .city-state-badge {
+	color: var(--accent-on-light);
+	background: #f6efd9;
+	border-color: #e4d3a4;
+}
+
+.housing-consent {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.signup-need-label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #d2deee;
+}
+
+.housing-site .city-card {
+	text-decoration: none;
+	color: inherit;
 }

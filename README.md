@@ -1,12 +1,13 @@
-# Smoke-Test Product Landing Pages (Cloudflare Workers + Static Assets + Shared D1)
+# Smoke-Test Product Landing Pages (Cloudflare Workers + Static Assets + D1)
 
-A $0, config-driven multi-site template for launching and comparing smoke-test product landing pages on Cloudflare. Every product site deploys as its own Worker + Static Assets bundle while writing leads and first-party funnel events into one shared Cloudflare D1 database (`smoke-test-leads`).
+A $0, config-driven multi-site template for launching lead-gen sites on Cloudflare. Every product site deploys as its own Worker + Static Assets bundle. `SITE_SLUG` selects the Worker name, domains, D1 binding, and from-address.
 
 ## Current Sites
 
-| Site Slug          | Brand              | Domain                         | Worker Name        | Config File                             |
-| ------------------ | ------------------ | ------------------------------ | ------------------ | --------------------------------------- |
-| `qcjobsiterentals` | QC Jobsite Rentals | `https://qcjobsiterentals.com` | `qcjobsiterentals` | `sites/qcjobsiterentals/site.config.ts` |
+| Site Slug               | Brand                    | Domain                              | Worker Name             | D1 Database        | Config File                                  |
+| ----------------------- | ------------------------ | ----------------------------------- | ----------------------- | ------------------ | -------------------------------------------- |
+| `qcjobsiterentals`      | QC Jobsite Rentals       | `https://qcjobsiterentals.com`      | `qcjobsiterentals`      | `smoke-test-leads` | `sites/qcjobsiterentals/site.config.ts`      |
+| `cedarrapidscrewliving` | Cedar Rapids Crew Living | `https://cedarrapidscrewliving.com` | `cedarrapidscrewliving` | `crewliving-leads` | `sites/cedarrapidscrewliving/site.config.ts` |
 
 ## Shared Cloudflare D1 Database
 
@@ -67,6 +68,7 @@ npm run deploy
 
 # Deploy a specific site by slug
 SITE_SLUG=qcjobsiterentals npm run deploy
+SITE_SLUG=cedarrapidscrewliving npm run deploy
 ```
 
 ## Querying Leads & Conversion Rates
@@ -87,6 +89,40 @@ Or run ad-hoc SQL directly via `cf`:
 npx cf d1 query da65533d-76c8-4042-8410-8460fc12527e --sql \
   "SELECT site_slug, utm_source, COUNT(*) AS leads FROM leads GROUP BY site_slug, utm_source ORDER BY leads DESC;"
 ```
+
+## Cedar Rapids Crew Living deploy (do not run until Maicon is ready)
+
+This Worker is independent of qcjobsiterentals.com. Do not create the remote D1 database or attach DNS until deploy time.
+
+1. Create the D1 database and copy the returned UUID:
+
+```bash
+npx cf d1 create crewliving-leads
+```
+
+2. Put that UUID in `sites/cedarrapidscrewliving/site.config.ts` as `deploy.d1DatabaseId` (it currently holds a placeholder).
+3. Apply migrations:
+
+```bash
+npx cf d1 migrations apply <CREWLIVING_D1_ID> --dir ./migrations/crewliving
+```
+
+4. Set the alert secret on the new Worker:
+
+```bash
+SITE_SLUG=cedarrapidscrewliving npx cf secret put LEAD_ALERT_TO
+```
+
+5. Confirm Email Routing can send from `hello@cedarrapidscrewliving.com`.
+6. Deploy:
+
+```bash
+SITE_SLUG=cedarrapidscrewliving npm run deploy
+```
+
+7. Attach custom domains for apex and www (`cedarrapidscrewliving.com` and `www.cedarrapidscrewliving.com`). The site config already lists those domains; `cf deploy` binds them when the zone is on Cloudflare.
+
+The crew-living footer cross-link `Need jobsite equipment? →` points to `https://qcjobsiterentals.com/cedar-rapids-jobsite-rentals`. Change `crossLinks` in the crew-living config if that URL should change.
 
 ## Adding a Second Smoke-Test Product Site
 

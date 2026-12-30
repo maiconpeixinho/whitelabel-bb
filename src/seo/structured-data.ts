@@ -1,6 +1,13 @@
 import type { ServicePageConfig, SiteConfig } from "../../sites/schema.ts";
 
-export function resolveCanonicalBaseUrl(site: SiteConfig, fallbackOrigin?: string): string {
+export function resolveCanonicalBaseUrl(
+	site: {
+		seo: { canonicalUrl?: string };
+		primaryDomain?: string;
+		workerName: string;
+	},
+	fallbackOrigin?: string,
+): string {
 	if (site.seo.canonicalUrl) {
 		return site.seo.canonicalUrl.replace(/\/+$/, "");
 	}
@@ -13,7 +20,10 @@ export function resolveCanonicalBaseUrl(site: SiteConfig, fallbackOrigin?: strin
 	return `https://${site.workerName}.workers.dev`;
 }
 
-export function resolvePrimaryDomain(site: SiteConfig): string | null {
+export function resolvePrimaryDomain(site: {
+	primaryDomain?: string;
+	seo: { canonicalUrl?: string };
+}): string | null {
 	if (site.primaryDomain) {
 		return site.primaryDomain
 			.trim()
